@@ -1,31 +1,188 @@
-
-import React,{useEffect,useState} from 'react'; import {Routes,Route,Link,useNavigate,useParams} from 'react-router-dom';
+import React,{useEffect,useState} from 'react';
+import {Routes,Route,Link,useNavigate,useLocation} from 'react-router-dom';
+import {MapContainer,TileLayer,Marker,Popup} from 'react-leaflet'; import L from 'leaflet'; import 'leaflet/dist/leaflet.css';
 import SahayChat from './components/SahayChat.jsx';
-import LanguageSwitcher from './components/LanguageSwitcher.jsx';
-import {MapContainer,TileLayer,Marker,Popup} from 'react-leaflet'; import L from 'leaflet';
-const API='http://localhost:4000/api'; const api=async(p,o)=>{const r=await fetch(API+p,o); return r.json()};
+const API='http://localhost:4000/api';
+const api=async(p,o)=>{const r=await fetch(API+p,o); return r.json()};
 const icon=new L.Icon({iconUrl:'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',iconSize:[25,41],iconAnchor:[12,41]});
-function Top(){return <header className="top"><Link className="logo" to="/">Winter<span>Care</span></Link><nav className="nav"><Link to="/report">Report Help</Link><Link to="/shelters">Find Shelter</Link><Link to="/dashboard">NGO Dashboard</Link><Link to="/aws-proof">AWS Proof</Link></nav><Link className="btn btn-orange" to="/report">Report someone in need →</Link></header>}
+const NEEDS=[['Blanket','🧣','Warm blanket tonight'],['Food','🍲','Hot meal nearby'],['Shelter','🏠','Safe place to sleep'],['Medical','🩺','Doctor / ambulance']];
+function ago(d){const s=(Date.now()-new Date(d))/1000; if(s<3600) return Math.max(1,Math.round(s/60))+' mins ago'; if(s<86400) return Math.round(s/3600)+' hrs ago'; if(s<172800) return 'Yesterday'; return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
+function Top(){const loc=useLocation(); const on=p=>loc.pathname===p?'nav-on':'';
+ return <><div className="alert-strip">🌡️ Cold wave tonight — KPHB 11°C • Delhi 9°C • Vijayawada 14°C &nbsp;•&nbsp; <Link to="/shelters">Find a warm place →</Link></div>
+ <header className="top"><Link className="logo" to="/">Winter<span>Care</span></Link>
+ <nav className="nav"><Link className={on('/report')} to="/report">Report Help</Link><Link className={on('/shelters')} to="/shelters">Find Shelter</Link><Link className={on('/dashboard')} to="/dashboard">NGO Dashboard</Link><Link className={on('/aws-proof')} to="/aws-proof">AWS Proof</Link></nav>
+ <Link className="btn btn-orange" to="/report">Report someone in need →</Link></header></>}
+function Foot(){return <footer className="foot"><div className="wrap foot-in"><div><div className="logo">Winter<span>Care</span></div><p>Winter help, in your language, in 30 seconds.</p></div>
+ <div><b>Help</b><Link to="/report">Report help</Link><Link to="/shelters">Find shelter</Link><Link to="/dashboard">NGO login</Link></div>
+ <div><b>Cities</b><span>Hyderabad</span><span>Vijayawada</span><span>Delhi</span></div>
+ <div><b>Emergency</b><span>Ambulance: 108</span><span>Emergency: 112</span><span>Sahay: chat below ↓</span></div></div>
+ <div className="foot-base">Winter Hacks 2026 • Team Quantum X • Built on AWS</div></footer>}
+function Beds({s}){const left=s.capacity-s.filled, pct=Math.round(s.filled/s.capacity*100);
+ return <><div className="beds-row"><b>{left} places left</b><small>{s.filled}/{s.capacity} filled</small></div>
+ <div className="bar"><div style={{width:pct+'%',background:left<=5?'#EA580C':'#14532D'}}/></div></>}
 function Home(){const [s,setS]=useState({}); const [reps,setR]=useState([]); const [sh,setSh]=useState([]);
- useEffect(()=>{api('/stats').then(setS); api('/reports').then(d=>setR(d.slice(0,5))); api('/shelters').then(setSh)},[]);
- return <><Top/><div className="wrap"><div style={{display:'grid',gridTemplateColumns:'1.2fr .8fr',gap:20}}><div><p style={{color:'#EA580C',fontWeight:700}}>WINTER HACKS • HYDERABAD • VIJAYAWADA • DELHI</p><h1 className="serif" style={{fontSize:52,lineHeight:1.05,margin:'8px 0'}}>Someone near you is cold tonight.<br/>You can help in 30 seconds.</h1><p style={{fontSize:17,color:'#57534E'}}>Report a person who needs a blanket, food, shelter or medical help. A nearby NGO volunteer will see it and act.</p><div style={{display:'flex',gap:12}}><Link className="btn btn-orange" to="/report">Report help needed</Link><Link className="btn btn-ghost" to="/shelters">Find a shelter near me</Link></div><p style={{fontSize:13,color:'#78716C',marginTop:14}}>No login needed to report. Your phone number is never shown publicly.</p></div><div className="card"><img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=900&q=80" style={{width:'100%',borderRadius:8,height:220,objectFit:'cover'}}/><p style={{fontSize:13}}><b>3 blankets left at KPHB shelter.</b> Reported 12 mins ago near Metro Pillar 742, Hyderabad. Volunteer on the way.</p></div></div>
- <div className="grid3" style={{marginTop:22}}><div className="card"><div className="kpi">{s.reportsToday||7}</div><div>Reports today</div><small>Across 3 cities</small></div><div className="card"><div className="kpi">{s.resolved||5}</div><div>People helped / resolved</div><small>Updated live from NGO dashboard</small></div><div className="card"><div className="kpi">{s.sheltersOpen||12}</div><div>Shelters open tonight</div><small>Blankets, food & beds</small></div></div>
- <h2 className="serif" style={{marginTop:28}}>Latest reports — NGOs are responding</h2><div className="card">{reps.map(r=><div key={r.id} style={{display:'flex',justifyContent:'space-between',padding:'10px 0',borderBottom:'1px solid #F5F0E8'}}><div><b>{r.id}</b> • {r.person} • {r.location}<br/><small>{r.need} • {r.city}</small></div><span className={"pill "+r.status}>{r.status}</span></div>)}</div>
- <div style={{display:'flex',gap:12,marginTop:18}}><Link className="btn" to="/dashboard">Open NGO Dashboard</Link><Link className="btn btn-ghost" to="/report">See all shelters →</Link></div></div></>}
-function Report(){const nav=useNavigate(); const [f,setF]=useState({person:'',location:'KPHB Colony, near Metro Pillar 742',city:'Hyderabad',need:'Blanket',urgency:'High',notes:'',lat:17.493,lng:17.493}); const [done,setDone]=useState(null);
- const submit=async e=>{e.preventDefault(); const r=await api('/reports',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...f,lng:78.391})}); setDone(r)};
- if(done) return <><Top/><div className="wrap"><div className="card" style={{maxWidth:620}}><h2 className="serif">Thank you. Report {done.id} is live.</h2><p>An NGO near {done.city} has been alerted by SMS / SNS. A volunteer will claim it shortly.</p><p><b>What happens next:</b> New → Claimed → Help On Way → Resolved. You can track it on the dashboard.</p><button className="btn" onClick={()=>nav('/dashboard')}>Track on dashboard →</button></div></div></>;
- return <><Top/><div className="wrap"><h1 className="serif">Report someone who needs help</h1><p>Takes about 30 seconds. No login needed.</p><form className="card" style={{maxWidth:680}} onSubmit={submit}><label>Who needs help?</label><input value={f.person} onChange={e=>setF({...f,person:e.target.value})} placeholder="e.g. Elderly man sitting near footpath, approx 60 yrs"/><label>Where? Be specific</label><input value={f.location} onChange={e=>setF({...f,location:e.target.value})} required/><label>City</label><select value={f.city} onChange={e=>setF({...f,city:e.target.value})}><option>Hyderabad</option><option>Vijayawada</option><option>Delhi</option></select><label>What do they need most?</label><div style={{display:'flex',gap:8}}>{['Blanket','Food','Shelter','Medical'].map(n=><button type="button" key={n} className={f.need===n?'btn':'btn btn-ghost'} onClick={()=>setF({...f,need:n})}>{n}</button>)}</div><label>Urgency</label><select value={f.urgency} onChange={e=>setF({...f,urgency:e.target.value})}><option>Urgent</option><option>High</option><option>Medium</option></select><label>Photo (optional)</label><input type="file" onChange={()=>{}}/><small>Demo: photo uploads to S3 in production via presigned URL. A sample photo is attached automatically.</small><label>Notes</label><textarea value={f.notes} onChange={e=>setF({...f,notes:e.target.value})} placeholder="What did you see? Is the person shivering, injured, alone?"/><button className="btn btn-orange" style={{marginTop:16}}>Submit report — alert nearby NGOs</button></form></div></>}
-function Shelters(){const [list,setL]=useState([]); const [city,setCity]=useState('All'); const [type,setType]=useState('All'); useEffect(()=>{api('/shelters').then(setL)},[]); const filt=list.filter(s=>(city==='All'||s.city===city)&&(type==='All'||s.type===type)); return <><Top/><div className="wrap"><h1 className="serif">Find a shelter, blanket or warm meal</h1><div style={{display:'flex',gap:10}}><select value={city} onChange={e=>setCity(e.target.value)} style={{maxWidth:220}}><option>All</option><option>Hyderabad</option><option>Vijayawada</option><option>Delhi</option></select><select value={type} onChange={e=>setType(e.target.value)} style={{maxWidth:220}}><option>All</option><option>Shelter</option><option>Blanket Drive</option><option>Warm Food</option></select></div><div className="grid3" style={{marginTop:16}}>{filt.map(s=><div key={s.id} className="card"><img src={s.photo} style={{width:'100%',height:150,objectFit:'cover',borderRadius:8}}/><h3 style={{margin:'10px 0 4px'}}>{s.name}</h3><p style={{fontSize:13,margin:0}}>{s.address}<br/>{s.timings} • {s.phone}</p><p style={{fontSize:13}}><b>{s.filled}/{s.capacity} filled</b> — {s.capacity-s.filled} places left</p><div style={{height:8,background:'#E7E0D6',borderRadius:4}}><div style={{width:(s.filled/s.capacity*100)+'%',height:8,background:'#14532D',borderRadius:4}}></div></div><span className="pill" style={{marginTop:10}}>{s.type} • {s.status}</span></div>)}</div><div className="card" style={{marginTop:16}}><h3>Map</h3><div className="map"><MapContainer center={[17.385,78.4867]} zoom={11} style={{height:'100%',width:'100%'}}><TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"/><Marker position={[17.493,78.391]} icon={icon}><Popup>KPHB Night Shelter — 18 beds left</Popup></Marker><Marker position={[16.506,80.648]} icon={icon}><Popup>Benz Circle Blanket Drive</Popup></Marker><Marker position={[28.643,77.219]} icon={icon}><Popup>Paharganj Night Shelter</Popup></Marker></MapContainer></div></div></div></>}
-function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState(''); const [status,setSt]=useState(''); const [sel,setSel]=useState(null); const [user,setU]=useState(null); const [email,setE]=useState('ngo@wintercare.in'); const [pw,setPw]=useState('demo123'); const load=()=>api('/reports').then(setL); useEffect(load,[]); const login=async e=>{e.preventDefault(); const r=await api('/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pw})}); if(r.ok) setU(r.user); else alert(r.error)};
- const act=async(id,action)=>{if(action==='claim') await api(`/reports/${id}/claim`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ngo:'Hope Foundation'})}); else await api(`/reports/${id}/status`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:action})}); load(); if(sel) {const d=await api(`/reports/${id}`); setSel(d)}};
- if(!user) return <><Top/><div className="wrap"><div className="card" style={{maxWidth:440}}><h2 className="serif">NGO / Volunteer login</h2><p style={{fontSize:13}}>Demo login is pre-filled. Citizens do <b>not</b> need to login to report.</p><form onSubmit={login}><label>Email</label><input value={email} onChange={e=>setE(e.target.value)}/><label>Password</label><input type="password" value={pw} onChange={e=>setPw(e.target.value)}/><button className="btn" style={{marginTop:14}}>Login as NGO</button></form><p style={{fontSize:12,color:'#78716C'}}>ngo@wintercare.in / demo123 • In production: AWS Cognito</p></div></div></>;
- const filt=list.filter(r=>(!status||r.status===status)&&(r.location+r.id+r.need).toLowerCase().includes(q.toLowerCase()));
- return <div className="layout"><aside className="side"><div className="logo">Winter<span>Care</span></div><p style={{fontSize:12,color:'#78716C'}}>Hope Foundation • Hyderabad</p><Link className="active" to="/dashboard">Overview</Link><Link to="/dashboard">Reports</Link><Link to="/shelters">Shelters</Link><Link to="/dashboard">Volunteers</Link><Link to="/dashboard">Alerts</Link><Link to="/dashboard">Settings</Link><div style={{marginTop:20,background:'#FAF7F2',padding:12,borderRadius:8}}><b>Elderly check-ins</b><p style={{fontSize:12}}>1 missed today — Lakshmi Amma, KPHB. Call family.</p></div></aside><main className="main"><div style={{display:'flex',justifyContent:'space-between'}}><div><h2 style={{margin:0}}>Good evening, Meera</h2><small>18 new reports today • 5 resolved • 2 urgent unclaimed</small></div><Link className="btn btn-orange" to="/report">+ New report</Link></div>
- <div className="grid3" style={{marginTop:16}}><div className="card"><div className="kpi">{list.length}</div>Total reports</div><div className="card"><div className="kpi">{list.filter(r=>r.status==='Resolved').length}</div>Resolved</div><div className="card"><div className="kpi">{list.filter(r=>r.status==='New').length}</div>Unclaimed — act now</div><div className="card"><div className="kpi">12</div>Shelters open</div></div>
- <div style={{display:'flex',gap:10,marginTop:16}}><input placeholder="Search by ID, location, need…" value={q} onChange={e=>setQ(e.target.value)} style={{maxWidth:360}}/><select value={status} onChange={e=>setSt(e.target.value)} style={{maxWidth:200}}><option value="">All statuses</option><option>New</option><option>Claimed</option><option>Help On Way</option><option>Resolved</option></select></div>
- <div className="card" style={{marginTop:14,padding:0,overflow:'auto'}}><table><thead><tr><th>Report ID</th><th>Person / Location</th><th>Need</th><th>Urgency</th><th>Status</th><th>Assigned NGO</th><th>Time</th><th>Action</th></tr></thead><tbody>{filt.map(r=><tr key={r.id}><td><b>{r.id}</b></td><td>{r.person}<br/><small>{r.location}</small></td><td>{r.need}</td><td>{r.urgency}</td><td><span className={"pill "+r.status}>{r.status}</span></td><td>{r.assignedTo}</td><td>{new Date(r.createdAt).toLocaleString('en-IN')}</td><td><button className="btn" onClick={()=>setSel(r)}>Open →</button></td></tr>)}</tbody></table></div>
- {sel&&<div className="card" style={{marginTop:16}}><h3>{sel.id} — {sel.person}</h3><p>{sel.location} • {sel.city} • {sel.need} • {sel.urgency}</p><img src={sel.photo} style={{width:320,borderRadius:8}}/><p><b>Timeline:</b> {sel.timeline?.map(t=>`${t.status} — ${new Date(t.at).toLocaleString('en-IN')}`).join(' → ')}</p><div style={{display:'flex',gap:8}}><button className="btn" onClick={()=>act(sel.id,'claim')}>Claim report</button><button className="btn btn-ghost" onClick={()=>act(sel.id,'Help On Way')}>Mark Help On Way</button><button className="btn btn-orange" onClick={()=>act(sel.id,'Resolved')}>Mark Resolved</button></div><p style={{fontSize:12}}>Status updates save live. Refresh shows the new status in the table.</p></div>}
+ useEffect(()=>{api('/stats').then(setS).catch(()=>{}); api('/reports').then(d=>setR(d.slice(0,5))).catch(()=>{}); api('/shelters').then(d=>setSh(d.slice(0,3))).catch(()=>{})},[]);
+ return <><Top/><div className="wrap">
+ <section className="hero"><div><p className="eyebrow">WINTER HACKS • HYDERABAD • VIJAYAWADA • DELHI</p>
+ <h1 className="serif">Someone near you is cold tonight.<br/><span className="hl">You can help in 30 seconds.</span></h1>
+ <p className="hero-sub">Report a person who needs a blanket, food, shelter or medical help. A nearby NGO volunteer will see it and act.</p>
+ <div className="row"><Link className="btn btn-orange btn-lg" to="/report">Report help needed</Link><Link className="btn btn-ghost btn-lg" to="/shelters">Find a shelter near me</Link></div>
+ <p className="note">✓ No login needed &nbsp; ✓ Phone never shown publicly &nbsp; ✓ Telugu / Hindi / English + 5 more</p></div>
+ <div className="hero-card"><img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=900&q=80" alt="Volunteer giving help"/>
+ <div className="hero-live"><span className="dot"/> LIVE &nbsp;<b>3 blankets left at KPHB shelter.</b> Reported 12 mins ago near Metro Pillar 742. Volunteer on the way.</div></div></section>
+ <section className="grid4">
+  <div className="card stat"><div className="kpi">{s.reportsToday??'—'}</div><b>Reports today</b><small>Across 3 cities</small></div>
+  <div className="card stat"><div className="kpi">{s.resolved??'—'}</div><b>People helped</b><small>Resolved by NGOs</small></div>
+  <div className="card stat"><div className="kpi">{s.sheltersOpen??'—'}</div><b>Shelters open tonight</b><small>Blankets, food & beds</small></div>
+  <div className="card stat"><div className="kpi">{s.activeVolunteers??'—'}</div><b>Active volunteers</b><small>Ready to respond</small></div></section>
+ <h2 className="serif sec">What do they need?</h2>
+ <section className="grid4">{NEEDS.map(([n,ic,d])=><Link key={n} to={'/report?need='+n} className="card need-card"><div className="need-ic">{ic}</div><b>{n}</b><small>{d}</small><span className="need-go">Report →</span></Link>)}</section>
+ <h2 className="serif sec">How it works</h2>
+ <section className="grid3">{[['1','You report','30 seconds. Location + need. No login.'],['2','NGO gets alert','Nearby NGO sees it on dashboard + SNS alert.'],['3','Help reaches','Volunteer claims, reaches, marks resolved.']].map(([n,t,d])=><div key={n} className="card step"><div className="step-n">{n}</div><b>{t}</b><p>{d}</p></div>)}</section>
+ <div className="sec-head"><h2 className="serif">Latest reports — NGOs are responding</h2><Link className="btn btn-ghost" to="/dashboard">Open dashboard →</Link></div>
+ <div className="card list-card">{reps.map(r=><Link key={r.id} to="/dashboard" className="list-row"><div><b>{r.id}</b> • {r.person}<br/><small>{r.location} • {r.need} • {r.city} • {ago(r.createdAt)}</small></div><span className={'pill '+r.status}>{r.status}</span></Link>)}</div>
+ <div className="sec-head"><h2 className="serif">Shelters open tonight</h2><Link className="btn btn-ghost" to="/shelters">See all shelters →</Link></div>
+ <section className="grid3">{sh.map(x=><div key={x.id} className="card shelter-card"><img src={x.photo} alt={x.name}/><h3>{x.name}</h3><p>{x.address}<br/><small>{x.timings} • {x.city}</small></p><Beds s={x}/>
+ <div className="row"><a className="btn" href={'tel:'+x.phone}>📞 Call</a><a className="btn btn-ghost" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.name+' '+x.address)}>Directions →</a></div></div>)}</section>
+
+ <h2 className="serif sec">We are live in 3 cities</h2>
+ <section className="grid3">
+  {[['Hyderabad','KPHB • Ameerpet • Madhapur','https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=900&q=80'],
+    ['Vijayawada','Benz Circle • Governorpet','https://images.unsplash.com/photo-1595658658481-d53d3f999875?w=900&q=80'],
+    ['Delhi','Paharganj • Kashmere Gate','https://images.unsplash.com/photo-1587474260584-136574528ed5?w=900&q=80']].map(([c,a,img])=>
+   <Link key={c} to="/shelters" className="city-card"><img src={img} alt={c}/>
+   <div className="city-info"><b>{c}</b><small>{a}</small><span>See shelters →</span></div></Link>)}
+ </section>
+ <section className="cta-band"><div><h2 className="serif">See someone cold tonight?</h2>
+ <p>One report. 30 seconds. A volunteer reaches them.</p></div>
+ <Link className="btn btn-orange btn-lg" to="/report">Report help needed →</Link></section>
+ </div><Foot/></>}
+function Report(){const nav=useNavigate(); const loc=useLocation();
+ const qNeed=new URLSearchParams(loc.search).get('need')||'Blanket';
+ const [f,setF]=useState({person:'',location:'KPHB Colony, near Metro Pillar 742',city:'Hyderabad',need:qNeed,urgency:'High',notes:''});
+ const [done,setDone]=useState(null); const [busy,setBusy]=useState(false);
+ const submit=async e=>{e.preventDefault(); setBusy(true);
+  try{const r=await api('/reports',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...f,lat:17.493,lng:78.391})}); setDone(r)}
+  catch{alert('Backend not running. Start: cd project/backend && npm run dev')} setBusy(false)};
+ if(done) return <><Top/><div className="wrap"><div className="card success"><div className="success-ic">✓</div>
+  <h2 className="serif">Thank you. Report {done.id} is live.</h2>
+  <p>An NGO near {done.city} has been alerted. A volunteer will claim it shortly.</p>
+  <div className="track"><span className="on">New</span>→<span>Claimed</span>→<span>Help On Way</span>→<span>Resolved</span></div>
+  <div className="row"><button className="btn" onClick={()=>nav('/dashboard')}>Track on dashboard →</button>
+  <button className="btn btn-ghost" onClick={()=>setDone(null)}>Report another</button></div></div></div><Foot/></>;
+ return <><Top/><div className="wrap"><h1 className="serif">Report someone who needs help</h1>
+ <p className="hero-sub">Takes about 30 seconds. No login needed.</p>
+ <form className="card form-card" onSubmit={submit}>
+ <label>What do they need most?</label>
+ <div className="chips">{NEEDS.map(([n,ic])=><button type="button" key={n} className={'chip'+(f.need===n?' chip-on':'')} onClick={()=>setF({...f,need:n})}>{ic} {n}</button>)}</div>
+ <label>Who needs help?</label>
+ <input value={f.person} onChange={e=>setF({...f,person:e.target.value})} placeholder="e.g. Elderly man near footpath, approx 60 yrs"/>
+ <label>Where? Be specific</label>
+ <input value={f.location} onChange={e=>setF({...f,location:e.target.value})} required/>
+ <label>City</label>
+ <div className="chips">{['Hyderabad','Vijayawada','Delhi'].map(c=><button type="button" key={c} className={'chip'+(f.city===c?' chip-on':'')} onClick={()=>setF({...f,city:c})}>{c}</button>)}</div>
+ <label>Urgency</label>
+ <div className="chips">{['Urgent','High','Medium'].map(u=><button type="button" key={u} className={'chip'+(f.urgency===u?' chip-on':'')} onClick={()=>setF({...f,urgency:u})}>{u==='Urgent'?'🔴':u==='High'?'🟠':'🟡'} {u}</button>)}</div>
+ <label>Notes</label>
+ <textarea rows="3" value={f.notes} onChange={e=>setF({...f,notes:e.target.value})} placeholder="What did you see? Shivering, injured, alone?"/>
+ <button className="btn btn-orange btn-lg" disabled={busy}>{busy?'Sending…':'Submit report — alert nearby NGOs'}</button>
+ <small>Photo upload goes to S3 in production. Your phone is never shown publicly.</small>
+ </form></div><Foot/></>}
+function Shelters(){const [list,setL]=useState([]); const [city,setCity]=useState('All'); const [type,setType]=useState('All'); const [q,setQ]=useState('');
+ useEffect(()=>{api('/shelters').then(setL).catch(()=>{})},[]);
+ const filt=list.filter(s=>(city==='All'||s.city===city)&&(type==='All'||s.type===type)&&(s.name+s.address).toLowerCase().includes(q.toLowerCase()))
+  .sort((a,b)=>(b.capacity-b.filled)-(a.capacity-a.filled));
+ return <><Top/><div className="wrap"><h1 className="serif">Find a shelter, blanket or warm meal</h1>
+ <input className="search" placeholder="🔍 Search area or shelter name… e.g. KPHB, Paharganj" value={q} onChange={e=>setQ(e.target.value)}/>
+ <div className="chips" style={{marginTop:14}}>{['All','Hyderabad','Vijayawada','Delhi'].map(c=><button key={c} className={'chip'+(city===c?' chip-on':'')} onClick={()=>setCity(c)}>{c}</button>)}
+ {['All','Shelter','Blanket Drive','Warm Food'].map(t=><button key={t} className={'chip'+(type===t?' chip-on':'')} onClick={()=>setType(t)}>{t}</button>)}</div>
+ <p><small>{filt.length} places • sorted by most places left</small></p>
+ <div className="grid3">{filt.map(s=><div key={s.id} className="card shelter-card"><img src={s.photo} alt={s.name}/>
+ <span className="pill">{s.type} • {s.status}</span><h3>{s.name}</h3>
+ <p>{s.address}<br/><small>{s.timings} • {s.phone}</small></p><Beds s={s}/>
+ <div className="row"><a className="btn" href={'tel:'+s.phone}>📞 Call</a>
+ <a className="btn btn-ghost" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+s.address)}>Directions →</a></div></div>)}</div>
+ {filt.length===0&&<div className="card">No places match. Try another city or clear search.</div>}
+ <div className="card" style={{marginTop:20}}><h3>Map</h3><div className="map">
+ <MapContainer center={[17.493,78.391]} zoom={12} scrollWheelZoom={false} style={{height:'100%',width:'100%'}}>
+ <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"/>
+ <Marker position={[17.493,78.391]} icon={icon}><Popup>KPHB Night Shelter — 18 beds left</Popup></Marker>
+ <Marker position={[17.441,78.448]} icon={icon}><Popup>Ameerpet Warm Hall — 9 beds left</Popup></Marker>
+ <Marker position={[17.448,78.391]} icon={icon}><Popup>Madhapur Food Seva — hot meals</Popup></Marker>
+ </MapContainer></div></div></div><Foot/></>}
+function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState(''); const [status,setSt]=useState('');
+ const [need,setNeed]=useState(''); const [urgentFirst,setUF]=useState(true);
+ const [sel,setSel]=useState(null); const [user,setU]=useState(null);
+ const [email,setE]=useState('ngo@wintercare.in'); const [pw,setPw]=useState('demo123');
+ const load=()=>api('/reports').then(setL).catch(()=>{}); useEffect(load,[]);
+ const login=async e=>{e.preventDefault(); const r=await api('/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pw})});
+  if(r.ok) setU(r.user); else alert(r.error||'Login failed')};
+ const act=async(id,action)=>{if(action==='claim') await api('/reports/'+id+'/claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ngo:'Hope Foundation'})});
+  else await api('/reports/'+id+'/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:action})});
+  load(); const d=await api('/reports/'+id); setSel(d)};
+ if(!user) return <><Top/><div className="wrap"><div className="card form-card" style={{maxWidth:440}}>
+  <h2 className="serif">NGO / Volunteer login</h2><p>Demo login is pre-filled. Citizens do <b>not</b> need to login to report.</p>
+  <form onSubmit={login}><label>Email</label><input value={email} onChange={e=>setE(e.target.value)}/>
+  <label>Password</label><input type="password" value={pw} onChange={e=>setPw(e.target.value)}/>
+  <button className="btn btn-lg" style={{marginTop:16}}>Login as NGO</button></form>
+  <small>ngo@wintercare.in / demo123 • In production: AWS Cognito</small></div></div><Foot/></>;
+ const rank={Urgent:0,High:1,Medium:2};
+ let filt=list.filter(r=>(!status||r.status===status)&&(!need||r.need===need)&&(r.location+r.id+r.need+r.person).toLowerCase().includes(q.toLowerCase()));
+ if(urgentFirst) filt=[...filt].sort((a,b)=>(rank[a.urgency]??3)-(rank[b.urgency]??3));
+ const unclaimed=list.filter(r=>r.status==='New').length;
+ return <div className="layout"><aside className="side"><Link className="logo" to="/">Winter<span>Care</span></Link>
+ <p><small>Hope Foundation • Hyderabad</small></p>
+ <Link className="active" to="/dashboard">📊 Overview</Link><Link to="/dashboard">📍 Reports ({list.length})</Link>
+ <Link to="/shelters">🏠 Shelters</Link><Link to="/report">➕ New report</Link><Link to="/aws-proof">☁️ AWS Proof</Link>
+ <div className="side-alert"><b>👵 Elderly check-ins</b><p>1 missed today — Lakshmi Amma, KPHB. Call family.</p></div>
+ <button className="btn btn-ghost" onClick={()=>setU(null)}>Logout</button></aside>
+ <main className="main"><div className="sec-head"><div><h2 className="serif" style={{margin:0}}>Good evening, Meera</h2>
+ <small>{list.length} total reports • {list.filter(r=>r.status==='Resolved').length} resolved • {unclaimed} unclaimed</small></div>
+ <Link className="btn btn-orange" to="/report">+ New report</Link></div>
+ <div className="grid4">
+  <button className="card stat click" onClick={()=>setSt('')}><div className="kpi">{list.length}</div><b>Total reports</b><small>Click: show all</small></button>
+  <button className="card stat click" onClick={()=>setSt('Resolved')}><div className="kpi">{list.filter(r=>r.status==='Resolved').length}</div><b>Resolved</b><small>Click: filter</small></button>
+  <button className="card stat click" onClick={()=>setSt('New')}><div className="kpi" style={{color:'#EA580C'}}>{unclaimed}</div><b>Unclaimed — act now</b><small>Click: filter</small></button>
+  <Link className="card stat click" to="/shelters"><div className="kpi">12</div><b>Shelters open</b><small>Click: view</small></Link></div>
+ <div className="filters"><input placeholder="🔍 Search ID, person, location, need…" value={q} onChange={e=>setQ(e.target.value)}/>
+ <select value={status} onChange={e=>setSt(e.target.value)}><option value="">All statuses</option><option>New</option><option>Claimed</option><option>Help On Way</option><option>Resolved</option></select>
+ <select value={need} onChange={e=>setNeed(e.target.value)}><option value="">All needs</option><option>Blanket</option><option>Food</option><option>Shelter</option><option>Medical</option></select>
+ <button className={'chip'+(urgentFirst?' chip-on':'')} onClick={()=>setUF(!urgentFirst)}>🔴 Urgent first</button></div>
+ <div className="card table-card"><table><thead><tr><th>Report</th><th>Need</th><th>Urgency</th><th>Status</th><th>NGO</th><th>Time</th><th></th></tr></thead>
+ <tbody>{filt.map(r=><tr key={r.id} onClick={()=>setSel(r)} className="click-row">
+ <td><b>{r.id}</b><br/>{r.person}<br/><small>{r.location}</small></td><td>{r.need}</td>
+ <td><span className={'pill urg-'+r.urgency}>{r.urgency}</span></td>
+ <td><span className={'pill '+r.status}>{r.status}</span></td><td>{r.assignedTo}</td><td>{ago(r.createdAt)}</td>
+ <td><button className="btn btn-ghost">Open →</button></td></tr>)}</tbody></table>
+ {filt.length===0&&<p style={{padding:16}}>No reports match these filters.</p>}</div>
+ {sel&&<div className="card detail"><div className="sec-head"><h3 style={{margin:0}}>{sel.id} — {sel.person}</h3>
+ <button className="btn btn-ghost" onClick={()=>setSel(null)}>✕ Close</button></div>
+ <p>{sel.location} • {sel.city} • {sel.need} • {sel.urgency} • <span className={'pill '+sel.status}>{sel.status}</span></p>
+ {sel.photo&&<img src={sel.photo} alt="" className="detail-img"/>}
+ <p><b>Timeline:</b> {[...new Map((sel.timeline||[]).map(t=>[t.status,t])).values()].map(t=>t.status+' — '+ago(t.at)).join(' → ')}</p>
+ <div className="row"><button className="btn" onClick={()=>act(sel.id,'claim')}>Claim report</button>
+ <button className="btn btn-ghost" onClick={()=>act(sel.id,'Help On Way')}>Mark Help On Way</button>
+ <button className="btn btn-orange" onClick={()=>act(sel.id,'Resolved')}>Mark Resolved ✓</button></div>
+ <small>Status updates save live. Refresh shows the new status.</small></div>}
  </main></div>}
-function AwsProof(){const [h,setH]=useState({}); useEffect(()=>{api('/health').then(setH)},[]); return <><Top/><div className="wrap"><h1 className="serif">AWS Proof — for judges</h1><p>This page is shown in the demo video. In production these connect to real AWS; locally they run on the JSON fallback with the same table / bucket names.</p><div className="card"><table><tbody><tr><td><b>Frontend</b></td><td>S3 + CloudFront — wintercare-frontend (S3) → CloudFront distribution</td></tr><tr><td><b>Backend</b></td><td>AWS Lambda + API Gateway — wintercare-api</td></tr><tr><td><b>DynamoDB</b></td><td>Reports, Shelters, Users</td></tr><tr><td><b>S3 Photos</b></td><td>wintercare-report-photos — presigned upload</td></tr><tr><td><b>SNS</b></td><td>wintercare-new-report-alerts</td></tr><tr><td><b>Cognito</b></td><td>wintercare-ngo-pool — NGO login</td></tr><tr><td><b>Last SNS alert</b></td><td>{h.lastSnsAlert?.message} • {h.lastSnsAlert?.at}</td></tr></tbody></table></div><div className="card" style={{marginTop:14}}><h3>Architecture</h3><p>Browser → CloudFront → S3 (frontend) → API Gateway → Lambda → DynamoDB / S3 / SNS → Cognito auth for NGOs. See <code>/aws/architecture.md</code> for Mermaid diagram.</p></div></div></>}
-export default function App(){ const [lang,setLang]=React.useState('en'); return <><div style={{position:'fixed',top:70,right:16,zIndex:40}}><LanguageSwitcher lang={lang} setLang={setLang}/></div><Routes><Route path="/" element={<Home/>}/><Route path="/report" element={<Report/>}/><Route path="/shelters" element={<Shelters/>}/><Route path="/dashboard" element={<Dashboard/>}/><Route path="/aws-proof" element={<AwsProof/>}/><Route path="*" element={<Home/>}/></Routes><SahayChat/></>}
+function AwsProof(){const [h,setH]=useState({}); useEffect(()=>{api('/health').then(setH).catch(()=>{})},[]);
+ const rows=[['🌐 Frontend','S3 + CloudFront','wintercare-frontend → CloudFront distribution'],
+ ['⚡ Backend','Lambda + API Gateway','wintercare-api'],
+ ['🗄️ Database','DynamoDB','Reports, Shelters, Users tables'],
+ ['📸 Photos','S3','wintercare-report-photos, presigned upload'],
+ ['📩 Alerts','SNS','wintercare-new-report-alerts'],
+ ['🔐 NGO Login','Cognito','wintercare-ngo-pool'],
+ ['🤖 Sahay AI','Bedrock + Translate','8 languages, voice + WhatsApp + Telegram']];
+ return <><Top/><div className="wrap"><h1 className="serif">AWS Proof — for judges</h1>
+ <p className="hero-sub">Production connects to real AWS. Locally the same names run on JSON fallback so the demo never fails.</p>
+ <div className="card" style={{marginBottom:16}}><b>Backend status:</b> {h.ok?'✅ Live — '+h.service:'⏳ Checking…'}
+ {h.lastSnsAlert&&<><br/><small>Last SNS alert: {h.lastSnsAlert.message}</small></>}</div>
+ <section className="grid3">{rows.map(([t,a,d])=><div key={t} className="card aws-card"><b>{t}</b><div className="aws-name">{a}</div><small>{d}</small></div>)}</section>
+ <div className="card" style={{marginTop:16}}><h3>Architecture</h3>
+ <p className="arch">Browser → CloudFront → S3 frontend → API Gateway → Lambda → DynamoDB / S3 / SNS → Cognito for NGOs → Bedrock for Sahay</p></div>
+ </div><Foot/></>}
+export default function App(){return <><Routes>
+ <Route path="/" element={<Home/>}/><Route path="/report" element={<Report/>}/>
+ <Route path="/shelters" element={<Shelters/>}/><Route path="/dashboard" element={<Dashboard/>}/>
+ <Route path="/aws-proof" element={<AwsProof/>}/><Route path="*" element={<Home/>}/>
+ </Routes><SahayChat/></>}

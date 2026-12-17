@@ -26,4 +26,3 @@ export function translateMock(text, toLang){
   const map={en:{'blanket':'blanket','shelter':'shelter','medical':'medical'},te:{'blanket':'blanket (బ్లాంకెట్)','shelter':'shelter (షెల్టర్)'}};
   return text;
 }
-

@@ -1,0 +1,29 @@
+{
+  "en": {
+    "report_help": "Report someone in need",
+    "find_shelter": "Find a shelter near me",
+    "dashboard": "NGO Dashboard",
+    "hero_title": "Someone near you is cold tonight.",
+    "hero_sub": "Report in 30 seconds. A nearby NGO will act.",
+    "cta_report": "Report help needed",
+    "cta_shelter": "Find shelter"
+  },
+  "te": {
+    "report_help": "Sahayam kavalsina vyakthini report cheyandi",
+    "find_shelter": "Deggara shelter vetakandi",
+    "dashboard": "NGO Dashboard",
+    "hero_title": "Mee deggara evaroo challilo unnaru.",
+    "hero_sub": "30 seconds lo report cheyandi. Deggara NGO sahayam chesthundi.",
+    "cta_report": "Sahayam report cheyandi",
+    "cta_shelter": "Shelter vetakandi"
+  },
+  "hi": {
+    "report_help": "Madad chahne wale ko report karein",
+    "find_shelter": "Paas ka shelter dhoondhein",
+    "dashboard": "NGO Dashboard",
+    "hero_title": "Aapke paas koi thand me hai.",
+    "hero_sub": "30 second me report karein. Paas ka NGO madad karega.",
+    "cta_report": "Madad report karein",
+    "cta_shelter": "Shelter dhoondhein"
+  }
+}

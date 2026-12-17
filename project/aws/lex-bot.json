@@ -1,0 +1,36 @@
+{
+  "botName": "SahayVoice",
+  "locale": "en-IN",
+  "intents": [
+    {
+      "name": "FindShelter",
+      "utterances": [
+        "shelter near me",
+        "KPHB shelter",
+        "shelter kavali"
+      ]
+    },
+    {
+      "name": "ReportHelp",
+      "utterances": [
+        "report someone",
+        "kambal chahiye",
+        "blanket kavali"
+      ]
+    },
+    {
+      "name": "CheckStatus",
+      "utterances": [
+        "status WC-1042",
+        "report status"
+      ]
+    },
+    {
+      "name": "SetReminder",
+      "utterances": [
+        "medicine reminder",
+        "Amma reminder"
+      ]
+    }
+  ]
+}

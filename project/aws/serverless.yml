@@ -1,0 +1,23 @@
+service: wintercare
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ap-south-1
+  environment:
+    REPORTS_TABLE: Reports
+    SHELTERS_TABLE: Shelters
+    USERS_TABLE: Users
+    PHOTOS_BUCKET: wintercare-report-photos
+    SNS_TOPIC: wintercare-new-report-alerts
+functions:
+  api:
+    handler: backend/server.handler
+    events:
+      - httpApi: '*'
+resources:
+  Resources:
+    ReportsTable: {Type: AWS::DynamoDB::Table, Properties: {TableName: Reports, BillingMode: PAY_PER_REQUEST, AttributeDefinitions: [{AttributeName: id, AttributeType: S}], KeySchema: [{AttributeName: id, KeyType: HASH}]}}
+    SheltersTable: {Type: AWS::DynamoDB::Table, Properties: {TableName: Shelters, BillingMode: PAY_PER_REQUEST, AttributeDefinitions: [{AttributeName: id, AttributeType: S}], KeySchema: [{AttributeName: id, KeyType: HASH}]}}
+    UsersTable: {Type: AWS::DynamoDB::Table, Properties: {TableName: Users, BillingMode: PAY_PER_REQUEST, AttributeDefinitions: [{AttributeName: email, AttributeType: S}], KeySchema: [{AttributeName: email, KeyType: HASH}]}}
+    PhotosBucket: {Type: AWS::S3::Bucket, Properties: {BucketName: wintercare-report-photos, CorsConfiguration: {CorsRules: [{AllowedOrigins: ['*'], AllowedMethods: [GET, PUT, POST]}]}}}
+    AlertTopic: {Type: AWS::SNS::Topic, Properties: {TopicName: wintercare-new-report-alerts, DisplayName: 'WinterCare new report'}}

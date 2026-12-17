@@ -1,0 +1,27 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:Converse",
+        "translate:TranslateText",
+        "rekognition:DetectLabels",
+        "comprehend:DetectSentiment",
+        "polly:SynthesizeSpeech",
+        "transcribe:StartTranscriptionJob",
+        "geo:SearchPlaceIndexForText",
+        "sns:Publish",
+        "ses:SendEmail",
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "s3:PutObject",
+        "s3:GetObject"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

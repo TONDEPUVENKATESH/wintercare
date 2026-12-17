@@ -6,6 +6,8 @@ const API='http://localhost:4000/api';
 const api=async(p,o)=>{const r=await fetch(API+p,o); return r.json()};
 const icon=new L.Icon({iconUrl:'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',iconSize:[25,41],iconAnchor:[12,41]});
 const NEEDS=[['Blanket','🧣','Warm blanket tonight'],['Food','🍲','Hot meal nearby'],['Shelter','🏠','Safe place to sleep'],['Medical','🩺','Doctor / ambulance']];
+const PHOTOS=["https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=900&q=80", "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&q=80", "https://images.unsplash.com/photo-1593113598332-cd288d649433?w=900&q=80", "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=900&q=80", "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=900&q=80", "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=900&q=80", "https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=900&q=80", "https://images.unsplash.com/photo-1524069290683-0457abfe42c3?w=900&q=80", "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=900&q=80", "https://images.unsplash.com/photo-1542810634-71277d95dcbb?w=900&q=80", "https://images.unsplash.com/photo-1594708767771-a7502209ff51?w=900&q=80", "https://images.unsplash.com/photo-1609220136736-443140cffec6?w=900&q=80"];
+const photoFor=s=>PHOTOS[Math.abs([...String(s.id||s.name)].reduce((a,c)=>a+c.charCodeAt(0),0))%PHOTOS.length];
 function ago(d){const s=(Date.now()-new Date(d))/1000; if(s<3600) return Math.max(1,Math.round(s/60))+' mins ago'; if(s<86400) return Math.round(s/3600)+' hrs ago'; if(s<172800) return 'Yesterday'; return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
 function Top(){const loc=useLocation(); const [theme,setTheme]=useState(()=>localStorage.getItem('wc-theme')||'dark'); useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem('wc-theme',theme)},[theme]); const on=p=>loc.pathname===p?'nav-on':'';
  return <><div className="alert-strip">🌡️ Cold wave tonight — KPHB 11°C • Delhi 9°C • Vijayawada 14°C &nbsp;•&nbsp; <Link to="/shelters">Find a warm place →</Link></div>
@@ -42,7 +44,7 @@ function Home(){const [s,setS]=useState({}); const [reps,setR]=useState([]); con
  <div className="sec-head"><h2 className="serif">Latest reports — NGOs are responding</h2><Link className="btn btn-ghost" to="/dashboard">Open dashboard →</Link></div>
  <div className="card list-card">{reps.map(r=><Link key={r.id} to="/dashboard" className="list-row"><div><b>{r.id}</b> • {r.person}<br/><small>{r.location} • {r.need} • {r.city} • {ago(r.createdAt)}</small></div><span className={'pill '+r.status}>{r.status}</span></Link>)}</div>
  <div className="sec-head"><h2 className="serif">Shelters open tonight</h2><Link className="btn btn-ghost" to="/shelters">See all shelters →</Link></div>
- <section className="grid3">{sh.map(x=><div key={x.id} className="card shelter-card"><a className="shelter-img" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.name+' '+x.address)}><img src={x.photo} alt={x.name}/><span>📍 View location</span></a><h3>{x.name}</h3><p>{x.address}<br/><small>{x.timings} • {x.city}</small></p><Beds s={x}/>
+ <section className="grid3">{sh.map(x=><div key={x.id} className="card shelter-card"><a className="shelter-img" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.name+' '+x.address)}><img src={photoFor(x)} alt=""/><span>📍 View location</span></a><h3>{x.name}</h3><p>{x.address}<br/><small>{x.timings} • {x.city}</small></p><Beds s={x}/>
  <div className="row"><a className="btn" href={'tel:'+x.phone}>📞 Call</a><a className="btn btn-ghost" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.name+' '+x.address)}>Directions →</a></div></div>)}</section>
 
  <h2 className="serif sec">We are live in 3 cities</h2>
@@ -97,9 +99,9 @@ function Shelters(){const [list,setL]=useState([]); const [city,setCity]=useStat
  <div className="chips" style={{marginTop:14}}>{['All','Hyderabad','Vijayawada','Delhi'].map(c=><button key={c} className={'chip'+(city===c?' chip-on':'')} onClick={()=>setCity(c)}>{c}</button>)}
  {['All','Shelter','Blanket Drive','Warm Food'].map(t=><button key={t} className={'chip'+(type===t?' chip-on':'')} onClick={()=>setType(t)}>{t}</button>)}</div>
  <p><small>{filt.length} places • sorted by most places left</small></p>
- <div className="grid3">{filt.map(s=><div key={s.id} className="card shelter-card"><a className="shelter-img" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+s.address)}><img src={s.photo} alt={s.name}/><span>📍 View location</span></a>
- <span className="pill">{s.type} • {s.status}</span><h3>{s.name}</h3>
- <p>{s.address}<br/><small>{s.timings} • {s.phone}</small></p><Beds s={s}/>
+ <div className="grid3">{filt.map(s=><div key={s.id} className="card shelter-card"><a className="shelter-img" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+s.address)}><img src={photoFor(s)} alt=""/><span>📍 View location</span></a>
+ <h3>{s.name}</h3>
+ <p>{s.address}<br/><small>{s.type} • {s.timings} • {s.phone}</small></p><Beds s={s}/>
  <div className="row"><a className="btn" href={'tel:'+s.phone}>📞 Call</a>
  <a className="btn btn-ghost" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+s.address)}>Directions →</a></div></div>)}</div>
  {filt.length===0&&<div className="card">No places match. Try another city or clear search.</div>}

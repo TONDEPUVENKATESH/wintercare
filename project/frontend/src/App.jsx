@@ -11,7 +11,7 @@ function Top(){const loc=useLocation(); const [theme,setTheme]=useState(()=>loca
  return <><div className="alert-strip">🌡️ Cold wave tonight — KPHB 11°C • Delhi 9°C • Vijayawada 14°C &nbsp;•&nbsp; <Link to="/shelters">Find a warm place →</Link></div>
  <header className="top"><Link className="logo" to="/">Winter<span>Care</span></Link>
  <nav className="nav"><Link className={on('/report')} to="/report">Report Help</Link><Link className={on('/shelters')} to="/shelters">Find Shelter</Link><Link className={on('/dashboard')} to="/dashboard">NGO Dashboard</Link><Link className={on('/aws-proof')} to="/aws-proof">AWS Proof</Link></nav>
- <div className="row"><button className="theme-btn" title="Dark / Light mode" onClick={()=>setTheme(theme==='dark'?'light':'dark')}>{theme==='dark'?'☀️ Light':'🌙 Dark'}</button><Link className="btn btn-orange" to="/report">Report someone in need →</Link></div></header></>}
+ <div className="row"><button className="theme-btn" onClick={()=>setTheme(theme==='dark'?'light':'dark')}>{theme==='dark'?'☀️ Light':'🌙 Dark'}</button><Link className="btn btn-orange" to="/report">Report someone in need →</Link></div></header></>}
 function Foot(){return <footer className="foot"><div className="wrap foot-in"><div><div className="logo">Winter<span>Care</span></div><p>Winter help, in your language, in 30 seconds.</p></div>
  <div><b>Help</b><Link to="/report">Report help</Link><Link to="/shelters">Find shelter</Link><Link to="/dashboard">NGO login</Link></div>
  <div><b>Cities</b><span>Hyderabad</span><span>Vijayawada</span><span>Delhi</span></div>
@@ -42,7 +42,7 @@ function Home(){const [s,setS]=useState({}); const [reps,setR]=useState([]); con
  <div className="sec-head"><h2 className="serif">Latest reports — NGOs are responding</h2><Link className="btn btn-ghost" to="/dashboard">Open dashboard →</Link></div>
  <div className="card list-card">{reps.map(r=><Link key={r.id} to="/dashboard" className="list-row"><div><b>{r.id}</b> • {r.person}<br/><small>{r.location} • {r.need} • {r.city} • {ago(r.createdAt)}</small></div><span className={'pill '+r.status}>{r.status}</span></Link>)}</div>
  <div className="sec-head"><h2 className="serif">Shelters open tonight</h2><Link className="btn btn-ghost" to="/shelters">See all shelters →</Link></div>
- <section className="grid3">{sh.map(x=><div key={x.id} className="card shelter-card"><a className="shelter-img" target="_blank" rel="noreferrer" title="Open location in Google Maps" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.name+' '+x.address)}><img src={x.photo} alt={x.name}/><span>📍 View location</span></a><h3>{x.name}</h3><p>{x.address}<br/><small>{x.timings} • {x.city}</small></p><Beds s={x}/>
+ <section className="grid3">{sh.map(x=><div key={x.id} className="card shelter-card"><a className="shelter-img" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.name+' '+x.address)}><img src={x.photo} alt={x.name}/><span>📍 View location</span></a><h3>{x.name}</h3><p>{x.address}<br/><small>{x.timings} • {x.city}</small></p><Beds s={x}/>
  <div className="row"><a className="btn" href={'tel:'+x.phone}>📞 Call</a><a className="btn btn-ghost" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.name+' '+x.address)}>Directions →</a></div></div>)}</section>
 
  <h2 className="serif sec">We are live in 3 cities</h2>
@@ -97,7 +97,7 @@ function Shelters(){const [list,setL]=useState([]); const [city,setCity]=useStat
  <div className="chips" style={{marginTop:14}}>{['All','Hyderabad','Vijayawada','Delhi'].map(c=><button key={c} className={'chip'+(city===c?' chip-on':'')} onClick={()=>setCity(c)}>{c}</button>)}
  {['All','Shelter','Blanket Drive','Warm Food'].map(t=><button key={t} className={'chip'+(type===t?' chip-on':'')} onClick={()=>setType(t)}>{t}</button>)}</div>
  <p><small>{filt.length} places • sorted by most places left</small></p>
- <div className="grid3">{filt.map(s=><div key={s.id} className="card shelter-card"><a className="shelter-img" target="_blank" rel="noreferrer" title="Open location in Google Maps" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+s.address)}><img src={s.photo} alt={s.name}/><span>📍 View location</span></a>
+ <div className="grid3">{filt.map(s=><div key={s.id} className="card shelter-card"><a className="shelter-img" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+s.address)}><img src={s.photo} alt={s.name}/><span>📍 View location</span></a>
  <span className="pill">{s.type} • {s.status}</span><h3>{s.name}</h3>
  <p>{s.address}<br/><small>{s.timings} • {s.phone}</small></p><Beds s={s}/>
  <div className="row"><a className="btn" href={'tel:'+s.phone}>📞 Call</a>
@@ -132,7 +132,7 @@ function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState('')
  const unclaimed=list.filter(r=>r.status==='New').length;
  return <div className="layout"><aside className="side"><Link className="logo" to="/">Winter<span>Care</span></Link>
  <p><small>Hope Foundation • Hyderabad</small></p>
- <Link className="active" to="/dashboard">📊 Overview</Link><Link to="/dashboard">📍 Reports ({list.length})</Link>
+ <Link className="active" to="/dashboard">📊 Overview</Link><button className="side-link" onClick={()=>{setSt('');setNeed('');setQ('');document.getElementById('reports-table')?.scrollIntoView({behavior:'smooth'})}}>📍 Reports ({list.length})</button>
  <Link to="/shelters">🏠 Shelters</Link><Link to="/report">➕ New report</Link><Link to="/aws-proof">☁️ AWS Proof</Link>
  <div className="side-alert"><b>👵 Elderly check-ins</b><p>1 missed today — Lakshmi Amma, KPHB. Call family.</p></div>
  <button className="btn btn-ghost" onClick={()=>setU(null)}>Logout</button></aside>
@@ -148,14 +148,14 @@ function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState('')
  <select value={status} onChange={e=>setSt(e.target.value)}><option value="">All statuses</option><option>New</option><option>Claimed</option><option>Help On Way</option><option>Resolved</option></select>
  <select value={need} onChange={e=>setNeed(e.target.value)}><option value="">All needs</option><option>Blanket</option><option>Food</option><option>Shelter</option><option>Medical</option></select>
  <button className={'chip'+(urgentFirst?' chip-on':'')} onClick={()=>setUF(!urgentFirst)}>🔴 Urgent first</button></div>
- <div className="card table-card"><table><thead><tr><th>Report</th><th>Need</th><th>Urgency</th><th>Status</th><th>NGO</th><th>Time</th><th></th></tr></thead>
+ <div className="card table-card" id="reports-table"><table><thead><tr><th>Report</th><th>Need</th><th>Urgency</th><th>Status</th><th>NGO</th><th>Time</th><th></th></tr></thead>
  <tbody>{filt.map(r=><tr key={r.id} onClick={()=>setSel(r)} className="click-row">
  <td><b>{r.id}</b><br/>{r.person}<br/><small>{r.location}</small></td><td>{r.need}</td>
  <td><span className={'pill urg-'+r.urgency}>{r.urgency}</span></td>
  <td><span className={'pill '+r.status}>{r.status}</span></td><td>{r.assignedTo}</td><td>{ago(r.createdAt)}</td>
- <td><button className="btn btn-ghost">Open →</button></td></tr>)}</tbody></table>
+ <td><button className="btn btn-ghost"><button className="btn btn-ghost" onClick={e=>{e.stopPropagation();setSel(r);setTimeout(()=>document.getElementById('report-detail')?.scrollIntoView({behavior:'smooth'}),50)}}>Open →</button></button></td></tr>)}</tbody></table>
  {filt.length===0&&<p style={{padding:16}}>No reports match these filters.</p>}</div>
- {sel&&<div className="card detail"><div className="sec-head"><h3 style={{margin:0}}>{sel.id} — {sel.person}</h3>
+ {sel&&<div className="card detail" id="report-detail"><div className="sec-head"><h3 style={{margin:0}}>{sel.id} — {sel.person}</h3>
  <button className="btn btn-ghost" onClick={()=>setSel(null)}>✕ Close</button></div>
  <p>{sel.location} • {sel.city} • {sel.need} • {sel.urgency} • <span className={'pill '+sel.status}>{sel.status}</span></p>
  {sel.photo&&<img src={sel.photo} alt="" className="detail-img"/>}

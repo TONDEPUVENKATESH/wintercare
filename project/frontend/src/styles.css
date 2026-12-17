@@ -179,3 +179,5 @@ html,body{overflow-x:hidden;max-width:100vw}
 [data-theme="dark"] .track span{background:#0E3524;color:#CFC7B4}
 [data-theme="dark"] .foot{background:#05170F}
 body,.top,.card{transition:background .3s,color .3s}
+
+.side-link{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:8px 12px;border-radius:10px;cursor:pointer}.side-link:hover{background:rgba(201,162,39,.18)}

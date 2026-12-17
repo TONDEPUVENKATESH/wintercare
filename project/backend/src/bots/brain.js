@@ -14,7 +14,7 @@ const session=new Map();
 function S(id){if(!session.has(id))session.set(id,{});return session.get(id)}
 function R(lang){ return REPLIES[lang]||REPLIES.en; }
 export async function handleMessage({userId='guest',channel='web',text='',language='',location=null,imageUrl='',audioUrl=''}={}){
-  const detected=detectLang(text); let lang=detected!=='en'?detected:(language||userLang.get(userId)||'en');
+  let lang=language||userLang.get(userId)||detectLang(text);
   if(language) userLang.set(userId,language);
   else userLang.set(userId,lang);
   const t=(text||'').trim();
@@ -26,8 +26,16 @@ export async function handleMessage({userId='guest',channel='web',text='',langua
 
   // ---- Real conversation: name, small talk, follow-ups ----
   const ses=S(userId); const nm=ses.name?(' '+ses.name):'';
+
+  if(/fuck|shit|bitch|bastard|asshole|lanja|dengu|puka|modda/.test(lower))
+    return {lang, reply: lang==='te'?`Parvaledu${nm}, nenu kopam teesukonu. Nenu meeku help cheyyadanike unna. Shelter, blanket, food — em kavalo cheppandi, chestha.`
+      : lang==='hi'?`Koi baat nahi${nm}, main bura nahi manta. Main aapki madad ke liye hoon. Shelter, kambal, khana — kya chahiye, bataiye.`
+      : `No worries${nm}, I don't take it personally. I'm here to help you. Shelter, blanket, food — tell me what you need and I'll sort it.`, cards:[]};
+  if(ses.name && new RegExp('^(i\\s+)?'+ses.name+'$','i').test(t.trim()))
+    return {lang, reply: lang==='te'?`Cheppandi ${ses.name}, em kavali?` : lang==='hi'?`Bataiye ${ses.name}, kya chahiye?`
+      : `Yes ${ses.name}, tell me — what do you need?`, cards:[], quickReplies: LANGS[lang]?.chips||LANGS.en.chips};
   const nameMatch=t.match(/(?:i'?m|i am|my name is|naa peru|mera naam(?: hai)?)\s+([a-zA-Z]{2,20})/i);
-  if(nameMatch && !/sahay|fine|good|ok|here|cold|hungry/i.test(nameMatch[1])){
+  if(nameMatch && !/sahay|fine|good|ok|here|cold|hungry|fuck|shit|bitch/i.test(nameMatch[1])){
     ses.name=nameMatch[1][0].toUpperCase()+nameMatch[1].slice(1).toLowerCase();
     return {lang, reply: lang==='te'?`Namaste ${ses.name}! Nenu Sahay. Shelter, blanket, food, leda evarikaina help report cheyyala? Cheppandi, nenu chestha.`
       : lang==='hi'?`Namaste ${ses.name}! Main Sahay hoon. Shelter, kambal, khana, ya kisi ki madad report karni hai? Bataiye, main karta hoon.`

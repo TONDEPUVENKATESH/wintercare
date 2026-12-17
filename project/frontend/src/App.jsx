@@ -7,11 +7,11 @@ const api=async(p,o)=>{const r=await fetch(API+p,o); return r.json()};
 const icon=new L.Icon({iconUrl:'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',iconSize:[25,41],iconAnchor:[12,41]});
 const NEEDS=[['Blanket','🧣','Warm blanket tonight'],['Food','🍲','Hot meal nearby'],['Shelter','🏠','Safe place to sleep'],['Medical','🩺','Doctor / ambulance']];
 function ago(d){const s=(Date.now()-new Date(d))/1000; if(s<3600) return Math.max(1,Math.round(s/60))+' mins ago'; if(s<86400) return Math.round(s/3600)+' hrs ago'; if(s<172800) return 'Yesterday'; return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
-function Top(){const loc=useLocation(); const on=p=>loc.pathname===p?'nav-on':'';
+function Top(){const loc=useLocation(); const [theme,setTheme]=useState(()=>localStorage.getItem('wc-theme')||'dark'); useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem('wc-theme',theme)},[theme]); const on=p=>loc.pathname===p?'nav-on':'';
  return <><div className="alert-strip">🌡️ Cold wave tonight — KPHB 11°C • Delhi 9°C • Vijayawada 14°C &nbsp;•&nbsp; <Link to="/shelters">Find a warm place →</Link></div>
  <header className="top"><Link className="logo" to="/">Winter<span>Care</span></Link>
  <nav className="nav"><Link className={on('/report')} to="/report">Report Help</Link><Link className={on('/shelters')} to="/shelters">Find Shelter</Link><Link className={on('/dashboard')} to="/dashboard">NGO Dashboard</Link><Link className={on('/aws-proof')} to="/aws-proof">AWS Proof</Link></nav>
- <Link className="btn btn-orange" to="/report">Report someone in need →</Link></header></>}
+ <div className="row"><button className="theme-btn" title="Dark / Light mode" onClick={()=>setTheme(theme==='dark'?'light':'dark')}>{theme==='dark'?'☀️ Light':'🌙 Dark'}</button><Link className="btn btn-orange" to="/report">Report someone in need →</Link></div></header></>}
 function Foot(){return <footer className="foot"><div className="wrap foot-in"><div><div className="logo">Winter<span>Care</span></div><p>Winter help, in your language, in 30 seconds.</p></div>
  <div><b>Help</b><Link to="/report">Report help</Link><Link to="/shelters">Find shelter</Link><Link to="/dashboard">NGO login</Link></div>
  <div><b>Cities</b><span>Hyderabad</span><span>Vijayawada</span><span>Delhi</span></div>

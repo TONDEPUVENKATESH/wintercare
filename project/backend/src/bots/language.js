@@ -11,7 +11,7 @@ export function detectLang(text=''){
   if(/[\u0980-\u09FF]/.test(t)) return 'bn';
   if(/[\u0A00-\u0A7F]/.test(t)) return 'pa';
   const l=t.toLowerCase();
-  if(/(naaku|nenu|kavali|enti|daggara|chey|vachada|amma|gurthu)/.test(l)) return 'te';
+  if(/(naaku|nenu|kavali|ekkada|undi|chali|daggaralo|enti|daggara|chey|vachada|amma|gurthu)/.test(l)) return 'te';
   if(/(mujhe|chahiye|paas|kahan|bhai|aadmi|buddha|thand|madad)/.test(l)) return 'hi';
   if(/(enakku|venum|pakathil|saapadu|kedaikkuma)/.test(l)) return 'ta';
   if(/(mala|pahije|kuthe|madat)/.test(l)) return 'mr';
@@ -26,3 +26,4 @@ export function translateMock(text, toLang){
   const map={en:{'blanket':'blanket','shelter':'shelter','medical':'medical'},te:{'blanket':'blanket (బ్లాంకెట్)','shelter':'shelter (షెల్టర్)'}};
   return text;
 }
+

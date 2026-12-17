@@ -1,4 +1,4 @@
-
+﻿
 import {detectLang, userLang, LANGS} from './language.js';
 import {tools, detectNeed, detectUrgency, coordsForArea} from './tools.js';
 // Bedrock: if AWS_BEDROCK_MODEL_ID + keys present, prod path would call Bedrock Converse with tool calling.
@@ -12,7 +12,7 @@ const REPLIES={
 };
 function R(lang){ return REPLIES[lang]||REPLIES.en; }
 export async function handleMessage({userId='guest',channel='web',text='',language='',location=null,imageUrl='',audioUrl=''}={}){
-  let lang=language||detectLang(text)||userLang.get(userId)||'en';
+  const detected=detectLang(text); let lang=detected!=='en'?detected:(language||userLang.get(userId)||'en');
   if(language) userLang.set(userId,language);
   else userLang.set(userId,lang);
   const t=(text||'').trim();
@@ -46,7 +46,7 @@ export async function handleMessage({userId='guest',channel='web',text='',langua
   // Tamil food: உணவு / kedaikkuma
   if(lang==='ta' && /கிடைக்குமா|உணவு|சாப்பாடு/.test(t)){ const shelters=tools.search_shelters({area:'KPHB',need:'Food'}); return {lang, reply:'Pakathil 3 unavu idangal inga. Call / Directions azhuthunga: Tonight in KPHB: 11°C', cards:[{type:'shelters',shelters}]}; }
   // Shelter / food / blanket drive
-  if(/shelter|షెల్టర్|aashray|thang|stay|food|saapadu|khaana|उணவு|भोजन|saapadu/.test(lower)||(/kahan|ekkada|where|daggara|paas|arugil|near/.test(lower)&&/shelter|food/.test(lower))){
+  if(/shelter|kambal|blanket|షెల్టర్|aashray|thang|stay|food|saapadu|khaana|उணவு|भोजन|saapadu/.test(lower)||(/kahan|ekkada|where|daggara|paas|arugil|near/.test(lower)&&/shelter|food/.test(lower))){
     const areaMatch=t.match(/kphb|ameerpet|kukatpally|vijayawada|delhi|benz circle|dilsukhnagar|madhapur|secunderabad|paharganj/i);
     const area=areaMatch?areaMatch[0]:'KPHB';
     const need=detectNeed(t);
@@ -69,3 +69,5 @@ export async function handleMessage({userId='guest',channel='web',text='',langua
   if(/hi|hello|hey|namaste|vanakkam|namaskar/.test(lower)) return {lang, reply: LANGS[lang]?.welcome||LANGS.en.welcome, cards:[]};
   return {lang, reply: LANGS[lang]?.welcome||LANGS.en.welcome, cards:[], quickReplies: LANGS[lang]?.chips||LANGS.en.chips};
 }
+
+

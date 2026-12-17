@@ -132,7 +132,7 @@ function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState('')
  const unclaimed=list.filter(r=>r.status==='New').length;
  return <div className="layout"><aside className="side"><Link className="logo" to="/">Winter<span>Care</span></Link>
  <p><small>Hope Foundation • Hyderabad</small></p>
- <Link className="active" to="/dashboard">📊 Overview</Link><button className="side-link" onClick={()=>{setSt('');setNeed('');setQ('');document.getElementById('reports-table')?.scrollIntoView({behavior:'smooth'})}}>📍 Reports ({list.length})</button>
+ <button className="side-link active" onClick={()=>window.scrollTo({top:0,behavior:'smooth'})}>📊 Overview</button><button className="side-link" onClick={()=>{setSt('');setNeed('');setQ('');document.getElementById('reports-table')?.scrollIntoView({behavior:'smooth'})}}>📍 Reports ({list.length})</button>
  <Link to="/shelters">🏠 Shelters</Link><Link to="/report">➕ New report</Link><Link to="/aws-proof">☁️ AWS Proof</Link>
  <div className="side-alert"><b>👵 Elderly check-ins</b><p>1 missed today — Lakshmi Amma, KPHB. Call family.</p></div>
  <button className="btn btn-ghost" onClick={()=>setU(null)}>Logout</button></aside>
@@ -153,7 +153,7 @@ function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState('')
  <td><b>{r.id}</b><br/>{r.person}<br/><small>{r.location}</small></td><td>{r.need}</td>
  <td><span className={'pill urg-'+r.urgency}>{r.urgency}</span></td>
  <td><span className={'pill '+r.status}>{r.status}</span></td><td>{r.assignedTo}</td><td>{ago(r.createdAt)}</td>
- <td><button className="btn btn-ghost"><button className="btn btn-ghost" onClick={e=>{e.stopPropagation();setSel(r);setTimeout(()=>document.getElementById('report-detail')?.scrollIntoView({behavior:'smooth'}),50)}}>Open →</button></button></td></tr>)}</tbody></table>
+ <td><button className="btn btn-ghost">Open →</button></td></tr>)}</tbody></table>
  {filt.length===0&&<p style={{padding:16}}>No reports match these filters.</p>}</div>
  {sel&&<div className="card detail" id="report-detail"><div className="sec-head"><h3 style={{margin:0}}>{sel.id} — {sel.person}</h3>
  <button className="btn btn-ghost" onClick={()=>setSel(null)}>✕ Close</button></div>

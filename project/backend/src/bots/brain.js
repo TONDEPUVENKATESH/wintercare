@@ -1,4 +1,4 @@
-
+﻿
 import {detectLang, userLang, LANGS} from './language.js';
 import {tools, detectNeed, detectUrgency, coordsForArea} from './tools.js';
 // Bedrock: if AWS_BEDROCK_MODEL_ID + keys present, prod path would call Bedrock Converse with tool calling.
@@ -107,8 +107,19 @@ export async function handleMessage({userId='guest',channel='web',text='',langua
     const rem=tools.set_reminder({type:'medicine',time,personName:person,language:lang});
     return {lang, reply:R(lang).reminderDone(person,time)+` Reminder ID: ${rem.id}`, cards:[{type:'reminder',reminder:rem}]};
   }
+  // Weather FIRST (all 8 languages, script + roman) - before shelter/report
+  if(/చలి|ठंड|थंडी|குளிர்|ಚಳಿ|തണുപ്പ്|ঠান্ডা|weather|thand|chali|how cold|cold tonight|temperature|temp|🌡/.test(lower)){
+    const areaMatch=t.match(/kphb|ameerpet|kukatpally|vijayawada|delhi|benz circle|dilsukhnagar|madhapur|secunderabad|paharganj/i);
+    const area=areaMatch?areaMatch[0]:'KPHB';
+    const w=tools.get_weather_alert({area});
+    const cw=w.coldWave?(lang==='te'?' Cold wave alert undi!':lang==='hi'?' Cold wave alert hai!':' Cold wave alert!'):'';
+    const reply= lang==='te'?`Ee roju ${w.area} lo ${w.tempC}°C undi${nm}.${cw} Chali ekkuva, blanket leda shelter kavala? Daggara shelter chupinchana?`
+      : lang==='hi'?`Aaj ${w.area} me ${w.tempC}°C hai${nm}.${cw} Thand zyada hai, kambal ya shelter chahiye? Paas ka shelter dikhaun?`
+      : `Tonight in ${w.area} it's ${w.tempC}°C${nm}.${cw} ${w.advice||''} Want a blanket or the nearest shelter?`;
+    return {lang, reply, cards:[{type:'weather',weather:w}], weather:w, quickReplies: LANGS[lang]?.chips||LANGS.en.chips};
+  }
   // Shelter / food / blanket drive
-  if(/shelter|kambal|blanket|షెల్టర్|shelter|aashray|thang|stay|food|saapadu|khaana|blanket|kambal|kambal|porvai|comb|porva|கம்பள|போர்வை|उணவு|भोजन/.test(lower)||/kahan|ekkada|where|daggara|paas|arugil/.test(lower)){
+  if(/బ్లాంకెట్|భోజనం|అన్నం|కంబళి|कंबल|खाना|आश्रय|போர்வை|உணவு|ಕಂಬಳಿ|ಊಟ|പുതപ്പ്|ഭക്ഷണം|কম্বল|খাবার|ब्लँकेट|shelter|kambal|blanket|షెల్టర్|shelter|aashray|thang|stay|food|saapadu|khaana|blanket|kambal|kambal|porvai|comb|porva|கம்பள|போர்வை|उணவு|भोजन/.test(lower)||/kahan|ekkada|where|daggara|paas|arugil/.test(lower)){
     const areaMatch=t.match(/kphb|ameerpet|kukatpally|vijayawada|delhi|benz circle|dilsukhnagar|madhapur|secunderabad|paharganj/i);
     const area=areaMatch?areaMatch[0]:'KPHB';
     const need=detectNeed(t);
@@ -117,7 +128,7 @@ export async function handleMessage({userId='guest',channel='web',text='',langua
     return {lang, reply:R(lang).shelterFound+` Tonight in ${area}: ${weather.tempC}°C${weather.coldWave?' — Cold wave!':''}`, cards:[{type:'shelters',shelters}], weather};
   }
   // Report - need + area present
-  if(/report|madad|help|thand|cold|buddha|old man|aadmi|man|amma|person|kavali|chahiye|venum|beku|venam|chai/.test(lower)){
+  if(/రిపోర్ట్|సహాయం|रिपोर्ट|मदद|அறிக்கை|ವರದಿ|റിപ്പോർട്ട്|রিপোর্ট|report|madad|help|thand|cold|buddha|old man|aadmi|man|amma|person|kavali|chahiye|venum|beku|venam|chai/.test(lower)){
     const need=detectNeed(t);
     const areaMatch=t.match(/kphb|ameerpet|kukatpally|vijayawada|delhi|benz circle|dilsukhnagar|madhapur|secunderabad|paharganj|station|metro/i);
     const area=areaMatch?(areaMatch[0].toLowerCase().includes('station')?'Vijayawada Station':areaMatch[0]):'Ameerpet';
@@ -131,3 +142,4 @@ export async function handleMessage({userId='guest',channel='web',text='',langua
   if(/hi|hello|hey|namaste|vanakkam|namaskar/.test(lower)) return {lang, reply: LANGS[lang]?.welcome||LANGS.en.welcome, cards:[]};
   return {lang, reply: LANGS[lang]?.welcome||LANGS.en.welcome, cards:[], quickReplies: LANGS[lang]?.chips||LANGS.en.chips};
 }
+

@@ -7,10 +7,14 @@ export default function LanguageSwitcher({ lang, setLang }) {
       value={lang}
       onChange={e => setLang(e.target.value)}
       style={{
-        width: 'auto',
-        minWidth: 130,
+        width: '170px',
+        minWidth: '170px',
+        maxWidth: '170px',
+        boxSizing: 'border-box',
         padding: '8px 10px',
-        borderRadius: 8
+        borderRadius: 8,
+        flexShrink: 0,
+        whiteSpace: 'nowrap'
       }}
     >
       <option value="en">English</option>

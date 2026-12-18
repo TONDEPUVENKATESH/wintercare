@@ -335,3 +335,11 @@ html[data-theme="light"] .foot a,html[data-theme="light"] .foot p,html[data-them
 html:not([data-theme="light"]) .foot{background:linear-gradient(180deg,#263A2C,#1F2D23)!important;color:#F6F3E4!important}
 html:not([data-theme="light"]) .foot .logo,html:not([data-theme="light"]) .foot b{color:#F6F3E4!important}
 html:not([data-theme="light"]) .foot a,html:not([data-theme="light"]) .foot p,html:not([data-theme="light"]) .foot span,html:not([data-theme="light"]) .foot small,html:not([data-theme="light"]) .foot-base{color:#D5DEC8!important}
+/* BUTTON VISIBILITY BOTH THEMES */
+html:not([data-theme="light"]) .btn-ghost{background:rgba(246,243,228,.10)!important;color:#F0CD72!important;border:1px solid #C9A45C!important}
+html[data-theme="light"] .btn-ghost{background:#FFFDF4!important;color:#7A5A00!important;border:1px solid #B99745!important}
+html:not([data-theme="light"]) .theme-btn{background:rgba(246,243,228,.10);color:#F0CD72;border-color:#C9A45C}
+html[data-theme="light"] .theme-btn{background:#FFFDF4;color:#7A5A00;border-color:#B99745}
+html:not([data-theme="light"]) .chip{background:rgba(246,243,228,.10);color:#F6F3E4;border-color:rgba(190,220,180,.35)}
+html[data-theme="light"] .chip{background:#FFFDF4;color:#2C3A2E;border-color:#DCE5C4}
+.btn-ghost:hover{filter:brightness(1.08)}

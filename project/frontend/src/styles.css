@@ -140,3 +140,17 @@ td{padding:15px 10px;border-bottom:1px solid var(--line);vertical-align:top}.cli
 [data-theme="light"] .side a.active,[data-theme="light"] .side-link.active{background:#14532D;color:#fff}
 [data-theme="light"] .side-alert{background:#FAF3DF;color:#1C1917}
 [data-theme="light"] .layout{background:#FAF6EE}
+
+/* NGO DASHBOARD PROFESSIONAL */
+.layout{background:linear-gradient(135deg,rgba(20,83,45,.08),rgba(212,175,55,.08))}
+.side{box-shadow:18px 0 45px rgba(5,23,15,.18);z-index:2}
+.main{max-width:1280px;width:100%;margin:0 auto}
+.layout .stat{border-top:4px solid #D4AF37;text-align:left}
+.priority-card{border-radius:20px;padding:18px 20px;margin:18px 0;border:1px solid rgba(234,88,12,.45);box-shadow:0 16px 38px rgba(234,88,12,.12)}
+.priority-row{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}
+.priority-row:last-child{border-bottom:0}
+.layout thead th{position:sticky;top:0;background:var(--card,#fff);z-index:1}
+.pill{display:inline-block;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap}
+.st-New{background:#7F1D1D;color:#FECACA}.st-Claimed{background:#713F12;color:#FDE68A}.st-Help-On-Way{background:#1E3A5F;color:#BFDBFE}.st-Resolved{background:#14532D;color:#BBF7D0}
+.filters{align-items:center}.filters .chip{padding:10px 14px;border-radius:99px}
+@media(max-width:800px){.priority-row{flex-wrap:wrap}}

@@ -117,10 +117,10 @@ function Shelters(){const [list,setL]=useState([]); const [city,setCity]=useStat
  <Marker position={[17.448,78.391]} icon={icon}><Popup>Madhapur Food Seva — hot meals</Popup></Marker>
  </MapContainer></div></div></div><Foot/></>}
 function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState(''); const [status,setSt]=useState('');
- const [need,setNeed]=useState(''); const [urgentFirst,setUF]=useState(false);
+ const [need,setNeed]=useState(''); const [city,setCity]=useState(''); const [sh,setSh]=useState([]); const [urgentFirst,setUF]=useState(true);
  const [sel,setSel]=useState(null); const [user,setU]=useState(null);
  const [email,setE]=useState('ngo@wintercare.in'); const [pw,setPw]=useState('demo123');
- const load=()=>api('/reports').then(setL).catch(()=>{}); useEffect(()=>{load()},[]);
+ const load=()=>{api('/reports').then(setL).catch(()=>{}); api('/shelters').then(d=>setSh(Array.isArray(d)?d:(d.shelters||[]))).catch(()=>{})}; useEffect(()=>{load(); const i=setInterval(load,30000); return ()=>clearInterval(i)},[]); const claimOnly=async id=>{await api('/reports/'+id+'/claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ngo:'Hope Foundation'})}); load()};
  const login=async e=>{e.preventDefault(); const r=await api('/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pw})});
   if(r.ok) setU(r.user); else alert(r.error||'Login failed')};
  const act=async(id,action)=>{if(action==='claim') await api('/reports/'+id+'/claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ngo:'Hope Foundation'})});
@@ -143,7 +143,7 @@ function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState('')
  <button className="btn btn-orange" onClick={()=>act(sel.id,'Resolved')}>Mark Resolved ✓</button>
  <a className="btn btn-ghost" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/dir/?api=1&destination='+sel.lat+','+sel.lng}>📍 Directions</a></div>
  <small>Status updates save live.</small></div></main></div>; const rank={Urgent:0,High:1,Medium:2};
- let filt=list.filter(r=>(!status||r.status===status)&&(!need||r.need===need)&&(r.location+r.id+r.need+r.person).toLowerCase().includes(q.toLowerCase()));
+ let filt=list.filter(r=>(!status||r.status===status)&&(!need||r.need===need)&&(!city||r.city===city)&&(r.location+r.id+r.need+r.person).toLowerCase().includes(q.toLowerCase()));
  filt=[...filt].sort((a,b)=>urgentFirst?((rank[a.urgency]??3)-(rank[b.urgency]??3)||b.createdAt.localeCompare(a.createdAt)):b.createdAt.localeCompare(a.createdAt));
  const unclaimed=list.filter(r=>r.status==='New').length;
  return <div className="layout"><aside className="side"><Link className="logo" to="/">Winter<span>Care</span></Link>
@@ -154,22 +154,22 @@ function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState('')
  <button className="btn btn-ghost" onClick={()=>setU(null)}>Logout</button></aside>
  <main className="main"><div className="sec-head"><div><h2 className="serif" style={{margin:0}}>Good evening, Meera</h2>
  <small>{list.length} total reports • {list.filter(r=>r.status==='Resolved').length} resolved • {unclaimed} unclaimed</small></div>
- <Link className="btn btn-orange" to="/report">+ New report</Link></div>
+ <div className="row"><button className="btn btn-ghost" onClick={load}>↻ Refresh</button><Link className="btn btn-orange" to="/report">+ New report</Link></div></div>
  <div className="grid4">
   <button className="card stat click" onClick={()=>setSt('')}><div className="kpi">{list.length}</div><b>Total reports</b><small>Click: show all</small></button>
   <button className="card stat click" onClick={()=>setSt('Resolved')}><div className="kpi">{list.filter(r=>r.status==='Resolved').length}</div><b>Resolved</b><small>Click: filter</small></button>
   <button className="card stat click" onClick={()=>{setSt('New');setUF(false)}}><div className="kpi" style={{color:'#EA580C'}}>{unclaimed}</div><b>Unclaimed — act now</b><small>Click: filter</small></button>
-  <Link className="card stat click" to="/shelters"><div className="kpi">12</div><b>Shelters open</b><small>Click: view</small></Link></div>
- <div className="card dash-progress"><div className="row" style={{justifyContent:'space-between'}}><b>🎯 Tonight progress</b><small>{list.length?Math.round(list.filter(r=>r.status==='Resolved').length/list.length*100):0}% resolved</small></div><div className="progress"><span style={{width:(list.length?list.filter(r=>r.status==='Resolved').length/list.length*100:0)+'%'}}/></div><div className="row" style={{flexWrap:'wrap'}}>{['Blanket','Food','Shelter','Medical'].map(n=><button key={n} className="chip" onClick={()=>setNeed(need===n?'':n)}>{n}: {list.filter(r=>r.need===n).length}</button>)}</div></div><div className="filters"><input placeholder="🔍 Search ID, person, location, need…" value={q} onChange={e=>setQ(e.target.value)}/>
+  <Link className="card stat click" to="/shelters"><div className="kpi">{sh.length||19}</div><b>Shelters open</b><small>Click: view</small></Link></div>
+ <div className="card priority-card"><div className="row" style={{justifyContent:'space-between'}}><b>🚨 Priority queue — urgent &amp; unclaimed</b><small>Act on these first</small></div>{list.filter(r=>r.status==='New'&&(r.urgency==='Urgent'||r.urgency==='High')).slice(0,3).map(r=><div key={r.id} className="priority-row"><div><b>{r.id} • {r.person}</b><br/><small>{r.location} • {r.city} • {r.need} • {ago(r.createdAt)}</small></div><span className={'pill urg-'+r.urgency}>{r.urgency}</span><button className="btn btn-orange" onClick={()=>claimOnly(r.id)}>Claim</button></div>)}{list.filter(r=>r.status==='New'&&(r.urgency==='Urgent'||r.urgency==='High')).length===0&&<p>✅ No urgent unclaimed reports. Great work!</p>}</div><div className="card dash-progress"><div className="row" style={{justifyContent:'space-between'}}><b>🎯 Tonight progress</b><small>{list.length?Math.round(list.filter(r=>r.status==='Resolved').length/list.length*100):0}% resolved</small></div><div className="progress"><span style={{width:(list.length?list.filter(r=>r.status==='Resolved').length/list.length*100:0)+'%'}}/></div><div className="row" style={{flexWrap:'wrap'}}>{['Blanket','Food','Shelter','Medical'].map(n=><button key={n} className="chip" onClick={()=>setNeed(need===n?'':n)}>{n}: {list.filter(r=>r.need===n).length}</button>)}</div></div><div className="filters"><input placeholder="🔍 Search ID, person, location, need…" value={q} onChange={e=>setQ(e.target.value)}/>
  <select value={status} onChange={e=>setSt(e.target.value)}><option value="">All statuses</option><option>New</option><option>Claimed</option><option>Help On Way</option><option>Resolved</option></select>
  <select value={need} onChange={e=>setNeed(e.target.value)}><option value="">All needs</option><option>Blanket</option><option>Food</option><option>Shelter</option><option>Medical</option></select>
  <button className={'chip'+(urgentFirst?' chip-on':'')} onClick={()=>setUF(!urgentFirst)}>🔴 Urgent first</button></div>
  <div className="card table-card" id="reports-table"><table><thead><tr><th>Report</th><th>Need</th><th>Urgency</th><th>Status</th><th>NGO</th><th>Time</th><th></th></tr></thead>
  <tbody>{filt.map(r=><tr key={r.id} onClick={()=>setSel(r)} className="click-row">
- <td><b>{r.id}</b><br/>{r.person}<br/><small>{r.location}</small></td><td>{r.need}</td>
+ <td><b>{r.id}</b><br/>{r.person}<br/><small>{r.location} • {r.city}</small></td><td>{r.need}</td>
  <td><span className={'pill urg-'+r.urgency}>{r.urgency}</span></td>
- <td><span className={'pill '+r.status}>{r.status}</span></td><td>{r.assignedTo}</td><td>{ago(r.createdAt)}</td>
- <td><button className="btn btn-ghost">Open →</button></td></tr>)}</tbody></table>
+ <td><span className={'pill st-'+r.status.replaceAll(' ','-')}>{r.status}</span></td><td>{r.assignedTo}</td><td>{ago(r.createdAt)}</td>
+ <td><div className="row">{r.status==='New'&&<button className="btn btn-orange" onClick={e=>{e.stopPropagation();claimOnly(r.id)}}>Claim</button>}<button className="btn btn-ghost">Open →</button></div></td></tr>)}</tbody></table>
  {filt.length===0&&<p style={{padding:16}}>No reports match these filters.</p>}</div>
  {sel&&<div className="card detail" id="report-detail"><div className="sec-head"><h3 style={{margin:0}}>{sel.id} — {sel.person}</h3>
  <button className="btn btn-ghost" onClick={()=>setSel(null)}>✕ Close</button></div>
@@ -233,6 +233,7 @@ export default function App(){useEffect(()=>{document.documentElement.dataset.th
  <Route path="/shelters" element={<Shelters/>}/><Route path="/dashboard" element={<Dashboard/>}/>
  <Route path="/aws-proof" element={<AwsProof/>}/><Route path="*" element={<Home/>}/>
  </Routes><SahayChat/></LangCtx.Provider>}
+
 
 
 

@@ -1,4 +1,4 @@
-﻿import React,{useEffect,useState} from 'react';
+import React,{useEffect,useState} from 'react';
 import {Routes,Route,Link,useNavigate,useLocation} from 'react-router-dom';
 import {MapContainer,TileLayer,Marker,Popup} from 'react-leaflet'; import L from 'leaflet'; import 'leaflet/dist/leaflet.css';
 import SahayChat from './components/SahayChat.jsx';
@@ -9,6 +9,26 @@ const t=(lang,key)=>translations[lang]?.[key]||translations.en[key]||key;
 const API='http://localhost:4000/api';
 const api=async(p,o)=>{const r=await fetch(API+p,o); return r.json()};
 const icon=new L.Icon({iconUrl:'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',iconSize:[25,41],iconAnchor:[12,41]});
+const statusColors = {
+  'New': '#dc2626',
+  'Claimed': '#f97316',
+  'Help On Way': '#2563eb',
+  'Resolved': '#16a34a'
+};
+
+const reportIcon = (status) => L.divIcon({
+  className: '',
+  html: `<div style="
+    width: 18px;
+    height: 18px;
+    background: ${statusColors[status] || '#64748b'};
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: 0 1px 5px #555;
+  "></div>`,
+  iconSize: [24, 24],
+  iconAnchor: [12, 12]
+});
 const NEEDS=[['Blanket','🧣','Warm blanket tonight'],['Food','🍲','Hot meal nearby'],['Shelter','🏠','Safe place to sleep'],['Medical','🩺','Doctor / ambulance']];
 const PHOTOS=["https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=900&q=80", "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&q=80", "https://images.unsplash.com/photo-1593113598332-cd288d649433?w=900&q=80", "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=900&q=80", "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=900&q=80", "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=900&q=80", "https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=900&q=80", "https://images.unsplash.com/photo-1524069290683-0457abfe42c3?w=900&q=80", "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=900&q=80", "https://images.unsplash.com/photo-1542810634-71277d95dcbb?w=900&q=80", "https://images.unsplash.com/photo-1594708767771-a7502209ff51?w=900&q=80", "https://images.unsplash.com/photo-1609220136736-443140cffec6?w=900&q=80"];
 const photoFor=s=>PHOTOS[Math.abs([...String(s.id||s.name)].reduce((a,c)=>a+c.charCodeAt(0),0))%PHOTOS.length];
@@ -112,9 +132,24 @@ function Shelters(){const [list,setL]=useState([]); const [city,setCity]=useStat
  <div className="card" style={{marginTop:20}}><h3>Map</h3><div className="map">
  <MapContainer center={[17.493,78.391]} zoom={12} scrollWheelZoom={false} style={{height:'100%',width:'100%'}}>
  <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"/>
- <Marker position={[17.493,78.391]} icon={icon}><Popup>KPHB Night Shelter — 18 beds left</Popup></Marker>
- <Marker position={[17.441,78.448]} icon={icon}><Popup>Ameerpet Warm Hall — 9 beds left</Popup></Marker>
- <Marker position={[17.448,78.391]} icon={icon}><Popup>Madhapur Food Seva — hot meals</Popup></Marker>
+ {filt
+  .filter(s => Number.isFinite(Number(s.lat)) &&
+               Number.isFinite(Number(s.lng)))
+  .map(s => (
+    <Marker
+      key={s.id}
+      position={[Number(s.lat), Number(s.lng)]}
+      icon={icon}
+    >
+      <Popup>
+        <strong>{s.name}</strong>
+        <br />
+        {s.address}
+        <br />
+        {s.capacity - s.filled} beds available / {s.capacity} total
+      </Popup>
+    </Marker>
+  ))}
  </MapContainer></div></div></div><Foot/></>}
 function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState(''); const [status,setSt]=useState('');
  const [need,setNeed]=useState(''); const [city,setCity]=useState(''); const [sh,setSh]=useState([]); const [urgentFirst,setUF]=useState(true);
@@ -164,7 +199,45 @@ function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState('')
  <select value={status} onChange={e=>setSt(e.target.value)}><option value="">All statuses</option><option>New</option><option>Claimed</option><option>Help On Way</option><option>Resolved</option></select>
  <select value={need} onChange={e=>setNeed(e.target.value)}><option value="">All needs</option><option>Blanket</option><option>Food</option><option>Shelter</option><option>Medical</option></select>
  <button className={'chip'+(urgentFirst?' chip-on':'')} onClick={()=>setUF(!urgentFirst)}>🔴 Urgent first</button><select value={city} onChange={e=>setCity(e.target.value)}><option value="">All cities</option><option>Hyderabad</option><option>Vijayawada</option><option>Delhi</option></select><span className="chip">{filt.length} shown</span></div>
- <div className="card table-card" id="reports-table"><table><thead><tr><th>Report</th><th>Need</th><th>Urgency</th><th>Status</th><th>NGO</th><th>Time</th><th></th></tr></thead>
+ <div className="card table-card" id="reports-table"><div className="card" style={{marginBottom:20}}>
+  <h3>Emergency Report Map</h3>
+
+  <div className="map">
+    <MapContainer
+      center={[17.493,78.391]}
+      zoom={11}
+      scrollWheelZoom={false}
+      style={{height:'100%',width:'100%'}}
+    >
+      <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"/>
+
+      {list
+        .filter(r =>
+          Number.isFinite(Number(r.lat)) &&
+          Number.isFinite(Number(r.lng))
+        )
+        .map(r => (
+          <Marker
+            key={r.id}
+            position={[Number(r.lat),Number(r.lng)]}
+            icon={reportIcon(r.status)}
+          >
+            <Popup>
+              <strong>{r.id} — {r.person}</strong>
+              <br/>
+              {r.location}
+              <br/>
+              Need: {r.need}
+              <br/>
+              Urgency: {r.urgency}
+              <br/>
+              Status: {r.status}
+            </Popup>
+          </Marker>
+        ))}
+    </MapContainer>
+  </div>
+</div><table><thead><tr><th>Report</th><th>Need</th><th>Urgency</th><th>Status</th><th>NGO</th><th>Time</th><th></th></tr></thead>
  <tbody>{filt.map(r=><tr key={r.id} onClick={()=>setSel(r)} className="click-row">
  <td><b>{r.id}</b><br/>{r.person}<br/><small>{r.location} • {r.city}</small></td><td>{r.need}</td>
  <td><span className={'pill urg-'+r.urgency}>{r.urgency}</span></td>

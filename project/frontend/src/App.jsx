@@ -1,3 +1,4 @@
+import LanguageSwitcher from './components/LanguageSwitcher.jsx';
 import translations from './translations.js';import React,{useEffect,useState} from 'react';
 import {Routes,Route,Link,useNavigate,useLocation} from 'react-router-dom';
 import {MapContainer,TileLayer,Marker,Popup} from 'react-leaflet'; import L from 'leaflet'; import 'leaflet/dist/leaflet.css';

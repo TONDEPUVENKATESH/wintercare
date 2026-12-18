@@ -113,7 +113,7 @@ function Shelters(){const [list,setL]=useState([]); const [city,setCity]=useStat
  <Marker position={[17.448,78.391]} icon={icon}><Popup>Madhapur Food Seva — hot meals</Popup></Marker>
  </MapContainer></div></div></div><Foot/></>}
 function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState(''); const [status,setSt]=useState('');
- const [need,setNeed]=useState(''); const [urgentFirst,setUF]=useState(true);
+ const [need,setNeed]=useState(''); const [urgentFirst,setUF]=useState(false);
  const [sel,setSel]=useState(null); const [user,setU]=useState(null);
  const [email,setE]=useState('ngo@wintercare.in'); const [pw,setPw]=useState('demo123');
  const load=()=>api('/reports').then(setL).catch(()=>{}); useEffect(()=>{load()},[]);
@@ -154,7 +154,7 @@ function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState('')
  <div className="grid4">
   <button className="card stat click" onClick={()=>setSt('')}><div className="kpi">{list.length}</div><b>Total reports</b><small>Click: show all</small></button>
   <button className="card stat click" onClick={()=>setSt('Resolved')}><div className="kpi">{list.filter(r=>r.status==='Resolved').length}</div><b>Resolved</b><small>Click: filter</small></button>
-  <button className="card stat click" onClick={()=>setSt('New')}><div className="kpi" style={{color:'#EA580C'}}>{unclaimed}</div><b>Unclaimed — act now</b><small>Click: filter</small></button>
+  <button className="card stat click" onClick={()=>{setSt('New');setUF(false)}}><div className="kpi" style={{color:'#EA580C'}}>{unclaimed}</div><b>Unclaimed — act now</b><small>Click: filter</small></button>
   <Link className="card stat click" to="/shelters"><div className="kpi">12</div><b>Shelters open</b><small>Click: view</small></Link></div>
  <div className="card dash-progress"><div className="row" style={{justifyContent:'space-between'}}><b>🎯 Tonight progress</b><small>{list.length?Math.round(list.filter(r=>r.status==='Resolved').length/list.length*100):0}% resolved</small></div><div className="progress"><span style={{width:(list.length?list.filter(r=>r.status==='Resolved').length/list.length*100:0)+'%'}}/></div><div className="row" style={{flexWrap:'wrap'}}>{['Blanket','Food','Shelter','Medical'].map(n=><button key={n} className="chip" onClick={()=>setNeed(need===n?'':n)}>{n}: {list.filter(r=>r.need===n).length}</button>)}</div></div><div className="filters"><input placeholder="🔍 Search ID, person, location, need…" value={q} onChange={e=>setQ(e.target.value)}/>
  <select value={status} onChange={e=>setSt(e.target.value)}><option value="">All statuses</option><option>New</option><option>Claimed</option><option>Help On Way</option><option>Resolved</option></select>
@@ -199,6 +199,7 @@ export default function App(){return <><ScrollTop/><Routes>
  <Route path="/shelters" element={<Shelters/>}/><Route path="/dashboard" element={<Dashboard/>}/>
  <Route path="/aws-proof" element={<AwsProof/>}/><Route path="*" element={<Home/>}/>
  </Routes><SahayChat/></>}
+
 
 
 

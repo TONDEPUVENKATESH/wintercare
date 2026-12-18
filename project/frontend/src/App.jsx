@@ -90,18 +90,18 @@ function Report(){const nav=useNavigate(); const loc=useLocation();
  <button className="btn btn-orange btn-lg" disabled={busy}>{busy?'Sending…':'Submit report — alert nearby NGOs'}</button>
  <small>Photo upload goes to S3 in production. Your phone is never shown publicly.</small>
  </form></div><Foot/></>}
-function Shelters(){const [list,setL]=useState([]); const [city,setCity]=useState('All'); const [type,setType]=useState('All'); const [q,setQ]=useState('');
+function Shelters(){const [list,setL]=useState([]); const [city,setCity]=useState('All'); const [type,setType]=useState('All'); const [q,setQ]=useState(''); const [pos,setPos]=useState(null); const distKm=s=>pos?Math.round(Math.hypot(s.lat-pos[0],s.lng-pos[1])*111*10)/10:null; const nearMe=()=>navigator.geolocation?.getCurrentPosition(p=>setPos([p.coords.latitude,p.coords.longitude]),()=>alert('Location permission ivvandi'),{enableHighAccuracy:true});
  useEffect(()=>{api('/shelters').then(setL).catch(()=>{})},[]);
  const filt=list.filter(s=>(city==='All'||s.city===city)&&(type==='All'||s.type===type)&&(s.name+s.address).toLowerCase().includes(q.toLowerCase()))
-  .sort((a,b)=>(b.capacity-b.filled)-(a.capacity-a.filled));
+  .sort((a,b)=>pos?distKm(a)-distKm(b):(b.capacity-b.filled)-(a.capacity-a.filled));
  return <><Top/><div className="wrap"><h1 className="serif">Find a shelter, blanket or warm meal</h1>
  <input className="search" placeholder="🔍 Search area or shelter name… e.g. KPHB, Paharganj" value={q} onChange={e=>setQ(e.target.value)}/>
  <div className="chips" style={{marginTop:14}}>{['All','Hyderabad','Vijayawada','Delhi'].map(c=><button key={c} className={'chip'+(city===c?' chip-on':'')} onClick={()=>setCity(c)}>{c}</button>)}
  {['All','Shelter','Blanket Drive','Warm Food'].map(t=><button key={t} className={'chip'+(type===t?' chip-on':'')} onClick={()=>setType(t)}>{t}</button>)}</div>
- <p><small>{filt.length} places • sorted by most places left</small></p>
+ <p><small>{filt.length} places • {pos?'sorted by nearest to you':'sorted by most places left'}</small></p><div className="row"><button className="btn btn-orange" onClick={nearMe}>📍 Near me — nearest first</button>{pos&&<small>✅ Location set</small>}</div>
  <div className="grid3">{filt.map(s=><div key={s.id} className="card shelter-card"><a className="shelter-img" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/dir/?api=1&destination='+s.lat+','+s.lng}><img src={photoFor(s)} alt=""/><span>📍 View location</span></a>
  <h3>{s.name}</h3>
- <p>{s.address}<br/><small>{s.type} • {s.timings} • {s.phone}</small></p><Beds s={s}/>
+ <p>{s.address}<br/><small>{s.type} • {s.timings} • {s.phone}{pos?' • 📍 '+distKm(s)+' km away':''}</small></p><Beds s={s}/>
  <div className="row"><a className="btn" href={'tel:'+s.phone}>📞 Call</a>
  <a className="btn btn-ghost" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/dir/?api=1&destination='+s.lat+','+s.lng}>Directions →</a></div></div>)}</div>
  {filt.length===0&&<div className="card">No places match. Try another city or clear search.</div>}
@@ -199,6 +199,7 @@ export default function App(){return <><ScrollTop/><Routes>
  <Route path="/shelters" element={<Shelters/>}/><Route path="/dashboard" element={<Dashboard/>}/>
  <Route path="/aws-proof" element={<AwsProof/>}/><Route path="*" element={<Home/>}/>
  </Routes><SahayChat/></>}
+
 
 
 

@@ -343,3 +343,8 @@ html[data-theme="light"] .theme-btn{background:#FFFDF4;color:#7A5A00;border-colo
 html:not([data-theme="light"]) .chip{background:rgba(246,243,228,.10);color:#F6F3E4;border-color:rgba(190,220,180,.35)}
 html[data-theme="light"] .chip{background:#FFFDF4;color:#2C3A2E;border-color:#DCE5C4}
 .btn-ghost:hover{filter:brightness(1.08)}
+/* LOGO ICON */
+.logo{display:inline-flex!important;align-items:center;gap:9px;white-space:nowrap!important;line-height:1}
+.logo-ic{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:13px;font-size:20px;background:linear-gradient(145deg,#EFF5DF,#A8C3A0);border:1px solid rgba(185,151,69,.55);box-shadow:0 8px 20px rgba(79,125,99,.25)}
+html:not([data-theme="light"]) .logo-ic{background:linear-gradient(145deg,#3E5C47,#6FA287)}
+.foot .logo{font-size:30px}

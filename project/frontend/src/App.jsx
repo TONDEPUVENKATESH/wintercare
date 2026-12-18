@@ -26,28 +26,28 @@ function Foot(){return <footer className="foot"><div className="wrap foot-in"><d
 function Beds({s}){const left=s.capacity-s.filled, pct=Math.round(s.filled/s.capacity*100);
  return <><div className="beds-row"><b>{left} places left</b><small>{s.filled}/{s.capacity} filled</small></div>
  <div className="bar"><div style={{width:pct+'%',background:left<=5?'#EA580C':'#14532D'}}/></div></>}
-function Home(){const [s,setS]=useState({}); const [reps,setR]=useState([]); const [sh,setSh]=useState([]);
+function Home(){const {lang}=React.useContext(LangCtx); const [s,setS]=useState({}); const [reps,setR]=useState([]); const [sh,setSh]=useState([]);
  useEffect(()=>{api('/stats').then(setS).catch(()=>{}); api('/reports').then(d=>setR(d.slice(0,5))).catch(()=>{}); api('/shelters').then(d=>setSh(d.slice(0,3))).catch(()=>{})},[]);
  return <><Top/><div className="wrap">
  <section className="hero"><div><p className="eyebrow">WINTER HACKS • HYDERABAD • VIJAYAWADA • DELHI</p>
- <h1 className="serif">Someone near you is cold tonight.<br/><span className="hl">You can help in 30 seconds.</span></h1>
- <p className="hero-sub">Report a person who needs a blanket, food, shelter or medical help. A nearby NGO volunteer will see it and act.</p>
- <div className="row"><Link className="btn btn-orange btn-lg" to="/report">Report help needed</Link><Link className="btn btn-ghost btn-lg" to="/shelters">Find a shelter near me</Link></div>
- <p className="note">✓ No login needed &nbsp; ✓ Phone never shown publicly &nbsp; ✓ Telugu / Hindi / English + 5 more</p></div>
+ <h1 className="serif">{t(lang,'heroTitle')}</h1>
+ <p className="hero-sub">{t(lang,'heroDesc')}</p>
+ <div className="row"><Link className="btn btn-orange btn-lg" to="/report">{t(lang,'reportNeeded')}</Link><Link className="btn btn-ghost btn-lg" to="/shelters">{t(lang,'findNearMe')}</Link></div>
+ <p className="note">✓ {t(lang,'noLogin')} &nbsp;•&nbsp; తెలుగు • हिन्दी • தமிழ் • ಕನ್ನಡ • മലയാളം • मराठी • বাংলা • اردو</p></div>
  <div className="hero-card"><img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=900&q=80" alt="Volunteer giving help"/>
  <div className="hero-live"><span className="dot"/> LIVE &nbsp;<b>3 blankets left at KPHB shelter.</b> Reported 12 mins ago near Metro Pillar 742. Volunteer on the way.</div></div></section>
  <section className="grid4">
-  <div className="card stat"><div className="kpi">{s.reportsToday??'—'}</div><b>Reports today</b><small>Across 3 cities</small></div>
-  <div className="card stat"><div className="kpi">{s.resolved??'—'}</div><b>People helped</b><small>Resolved by NGOs</small></div>
-  <div className="card stat"><div className="kpi">{s.sheltersOpen??'—'}</div><b>Shelters open tonight</b><small>Blankets, food & beds</small></div>
+  <div className="card stat"><div className="kpi">{s.reportsToday??'—'}</div><b>{t(lang,'reportsToday')}</b><small>Across 3 cities</small></div>
+  <div className="card stat"><div className="kpi">{s.resolved??'—'}</div><b>{t(lang,'peopleHelped')}</b><small>Resolved by NGOs</small></div>
+  <div className="card stat"><div className="kpi">{s.sheltersOpen??'—'}</div><b>{t(lang,'sheltersOpen')}</b><small>Blankets, food & beds</small></div>
   <div className="card stat"><div className="kpi">{s.activeVolunteers??'—'}</div><b>Active volunteers</b><small>Ready to respond</small></div></section>
  <h2 className="serif sec">What do they need?</h2>
  <section className="grid4">{NEEDS.map(([n,ic,d])=><Link key={n} to={'/report?need='+n} className="card need-card"><div className="need-ic">{ic}</div><b>{n}</b><small>{d}</small><span className="need-go">Report →</span></Link>)}</section>
  <h2 className="serif sec">How it works</h2>
  <section className="grid3">{[['1','You report','30 seconds. Location + need. No login.'],['2','NGO gets alert','Nearby NGO sees it on dashboard + SNS alert.'],['3','Help reaches','Volunteer claims, reaches, marks resolved.']].map(([n,t,d])=><div key={n} className="card step"><div className="step-n">{n}</div><b>{t}</b><p>{d}</p></div>)}</section>
- <div className="sec-head"><h2 className="serif">Latest reports — NGOs are responding</h2><Link className="btn btn-ghost" to="/dashboard">Open dashboard →</Link></div>
+ <div className="sec-head"><h2 className="serif">{t(lang,'latestReports')}</h2><Link className="btn btn-ghost" to="/dashboard">{t(lang,'openDashboard')}</Link></div>
  <div className="card list-card">{reps.map(r=><Link key={r.id} to="/dashboard" className="list-row"><div><b>{r.id}</b> • {r.person}<br/><small>{r.location} • {r.need} • {r.city} • {ago(r.createdAt)}</small></div><span className={'pill '+r.status}>{r.status}</span></Link>)}</div>
- <div className="sec-head"><h2 className="serif">Shelters open tonight</h2><Link className="btn btn-ghost" to="/shelters">See all shelters →</Link></div>
+ <div className="sec-head"><h2 className="serif">Shelters open tonight</h2><Link className="btn btn-ghost" to="/shelters">{t(lang,'seeShelters')}</Link></div>
  <section className="grid3">{sh.map(x=><div key={x.id} className="card shelter-card"><a className="shelter-img" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/dir/?api=1&destination='+x.lat+','+x.lng}><img src={photoFor(x)} alt=""/><span>📍 View location</span></a><h3>{x.name}</h3><p>{x.address}<br/><small>{x.timings} • {x.city}</small></p><Beds s={x}/>
  <div className="row"><a className="btn" href={'tel:'+x.phone}>📞 Call</a><a className="btn btn-ghost" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/dir/?api=1&destination='+x.lat+','+x.lng}>Directions →</a></div></div>)}</section>
 
@@ -207,8 +207,8 @@ function AwsProof(){const [h,setH]=useState(null); const [err,setErr]=useState('
  <p><small>Report in 30 seconds → NGO alerted → volunteer claims → help reaches → resolved. Sahay helps in the citizen's own language at every step.</small></p></div>
  <h2 className="serif sec">Live demo numbers</h2>
  <section className="grid4">
-  <div className="card stat"><div className="kpi">{st.reportsToday??'—'}</div><b>Reports today</b><small>Across 3 cities</small></div>
-  <div className="card stat"><div className="kpi">{st.resolved??'—'}</div><b>People helped</b><small>Resolved by NGOs</small></div>
+  <div className="card stat"><div className="kpi">{st.reportsToday??'—'}</div><b>{t(lang,'reportsToday')}</b><small>Across 3 cities</small></div>
+  <div className="card stat"><div className="kpi">{st.resolved??'—'}</div><b>{t(lang,'peopleHelped')}</b><small>Resolved by NGOs</small></div>
   <div className="card stat"><div className="kpi">{st.sheltersOpen??'—'}</div><b>Shelters open</b><small>Blankets, food & beds</small></div>
   <div className="card stat"><div className="kpi">{st.activeVolunteers??'—'}</div><b>Active volunteers</b><small>Ready to respond</small></div>
  </section>
@@ -233,6 +233,7 @@ export default function App(){useEffect(()=>{document.documentElement.dataset.th
  <Route path="/shelters" element={<Shelters/>}/><Route path="/dashboard" element={<Dashboard/>}/>
  <Route path="/aws-proof" element={<AwsProof/>}/><Route path="*" element={<Home/>}/>
  </Routes><SahayChat/></LangCtx.Provider>}
+
 
 
 

@@ -1,4 +1,4 @@
-import React,{useEffect,useState} from 'react';
+﻿import React,{useEffect,useState} from 'react';
 import {Routes,Route,Link,useNavigate,useLocation} from 'react-router-dom';
 import {MapContainer,TileLayer,Marker,Popup} from 'react-leaflet'; import L from 'leaflet'; import 'leaflet/dist/leaflet.css';
 import SahayChat from './components/SahayChat.jsx';
@@ -44,8 +44,8 @@ function Home(){const [s,setS]=useState({}); const [reps,setR]=useState([]); con
  <div className="sec-head"><h2 className="serif">Latest reports — NGOs are responding</h2><Link className="btn btn-ghost" to="/dashboard">Open dashboard →</Link></div>
  <div className="card list-card">{reps.map(r=><Link key={r.id} to="/dashboard" className="list-row"><div><b>{r.id}</b> • {r.person}<br/><small>{r.location} • {r.need} • {r.city} • {ago(r.createdAt)}</small></div><span className={'pill '+r.status}>{r.status}</span></Link>)}</div>
  <div className="sec-head"><h2 className="serif">Shelters open tonight</h2><Link className="btn btn-ghost" to="/shelters">See all shelters →</Link></div>
- <section className="grid3">{sh.map(x=><div key={x.id} className="card shelter-card"><a className="shelter-img" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.name+' '+x.address)}><img src={photoFor(x)} alt=""/><span>📍 View location</span></a><h3>{x.name}</h3><p>{x.address}<br/><small>{x.timings} • {x.city}</small></p><Beds s={x}/>
- <div className="row"><a className="btn" href={'tel:'+x.phone}>📞 Call</a><a className="btn btn-ghost" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.name+' '+x.address)}>Directions →</a></div></div>)}</section>
+ <section className="grid3">{sh.map(x=><div key={x.id} className="card shelter-card"><a className="shelter-img" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/dir/?api=1&destination='+x.lat+','+x.lng}><img src={photoFor(x)} alt=""/><span>📍 View location</span></a><h3>{x.name}</h3><p>{x.address}<br/><small>{x.timings} • {x.city}</small></p><Beds s={x}/>
+ <div className="row"><a className="btn" href={'tel:'+x.phone}>📞 Call</a><a className="btn btn-ghost" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/dir/?api=1&destination='+x.lat+','+x.lng}>Directions →</a></div></div>)}</section>
 
  <h2 className="serif sec">We are live in 3 cities</h2>
  <section className="grid3">
@@ -99,11 +99,11 @@ function Shelters(){const [list,setL]=useState([]); const [city,setCity]=useStat
  <div className="chips" style={{marginTop:14}}>{['All','Hyderabad','Vijayawada','Delhi'].map(c=><button key={c} className={'chip'+(city===c?' chip-on':'')} onClick={()=>setCity(c)}>{c}</button>)}
  {['All','Shelter','Blanket Drive','Warm Food'].map(t=><button key={t} className={'chip'+(type===t?' chip-on':'')} onClick={()=>setType(t)}>{t}</button>)}</div>
  <p><small>{filt.length} places • sorted by most places left</small></p>
- <div className="grid3">{filt.map(s=><div key={s.id} className="card shelter-card"><a className="shelter-img" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+s.address)}><img src={photoFor(s)} alt=""/><span>📍 View location</span></a>
+ <div className="grid3">{filt.map(s=><div key={s.id} className="card shelter-card"><a className="shelter-img" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/dir/?api=1&destination='+s.lat+','+s.lng}><img src={photoFor(s)} alt=""/><span>📍 View location</span></a>
  <h3>{s.name}</h3>
  <p>{s.address}<br/><small>{s.type} • {s.timings} • {s.phone}</small></p><Beds s={s}/>
  <div className="row"><a className="btn" href={'tel:'+s.phone}>📞 Call</a>
- <a className="btn btn-ghost" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+s.address)}>Directions →</a></div></div>)}</div>
+ <a className="btn btn-ghost" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/dir/?api=1&destination='+s.lat+','+s.lng}>Directions →</a></div></div>)}</div>
  {filt.length===0&&<div className="card">No places match. Try another city or clear search.</div>}
  <div className="card" style={{marginTop:20}}><h3>Map</h3><div className="map">
  <MapContainer center={[17.493,78.391]} zoom={12} scrollWheelZoom={false} style={{height:'100%',width:'100%'}}>
@@ -189,3 +189,4 @@ export default function App(){return <><ScrollTop/><Routes>
  <Route path="/shelters" element={<Shelters/>}/><Route path="/dashboard" element={<Dashboard/>}/>
  <Route path="/aws-proof" element={<AwsProof/>}/><Route path="*" element={<Home/>}/>
  </Routes><SahayChat/></>}
+

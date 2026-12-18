@@ -223,3 +223,27 @@ html,body{width:100%;max-width:100%;overflow-x:hidden!important}
 input,select,textarea{max-width:100%}
 @media(max-width:1250px){.nav a{padding:7px 8px;font-size:13px}.theme-btn{padding:8px 11px}.top .btn{padding:9px 13px}}
 @media(max-width:1050px){.top{flex-wrap:wrap}.nav{order:3;width:100%;justify-content:center;flex-wrap:wrap}}
+
+/* POSH CREAMY COLORS - NO DARK GREEN */
+:root{--bg:#2B2118;--panel:rgba(59,42,28,.94);--card:linear-gradient(145deg,#4A3423,#38271B);--line:rgba(232,197,120,.32);--ink:#FFF6E5;--muted:#EADFC8;--gold:#F0CD72;--gold2:#D9A441}
+[data-theme="light"]{--bg:#FFF6E8;--panel:rgba(255,251,242,.96);--card:linear-gradient(145deg,#FFFFFF,#FFF3DC);--line:#EBD9B4;--ink:#33261A;--muted:#756552;--gold:#A87400;--gold2:#C9972B}
+body{background:radial-gradient(900px 520px at 12% -5%,rgba(217,164,65,.28),transparent 60%),radial-gradient(820px 520px at 96% 0%,rgba(234,120,80,.20),transparent 55%),var(--bg)}
+.alert-strip{background:linear-gradient(90deg,#8A5A18,#C46A2D);color:#FFF6E5}
+[data-theme="light"] .alert-strip{background:linear-gradient(90deg,#A87400,#D97742);color:#fff}
+.btn{background:linear-gradient(135deg,#D97742,#B45309);border-color:#C46A2D;color:#fff;box-shadow:0 12px 26px rgba(180,83,9,.28)}
+.btn-orange{background:linear-gradient(135deg,#F2C14E,#EA7A35);color:#fff}
+.btn-ghost{background:rgba(255,246,229,.55);color:var(--gold);border-color:var(--gold2)}
+[data-theme="light"] .btn-ghost{background:#FFFDF7}
+.nav a:hover,.nav a.nav-on{background:rgba(217,164,65,.18);color:var(--gold)}
+.side{background:linear-gradient(180deg,#3B2A1C,#2B2118);color:#FFF6E5}
+[data-theme="light"] .side{background:linear-gradient(180deg,#FFFDF7,#FFF1D6);color:#33261A}
+.side a:hover,.side-link:hover{background:rgba(217,164,65,.20);color:var(--gold)}
+.side a.active,.side-link.active{background:linear-gradient(135deg,#D97742,#B45309);color:#fff}
+.side-alert{background:rgba(217,164,65,.16);border-color:var(--gold2)}
+[data-theme="light"] .side-alert{background:#FFF3DC;color:#33261A}
+.progress span{background:linear-gradient(90deg,#D97742,#F2C14E)}
+.pill{background:#FDE8C8;color:#8A4B00}
+.st-Resolved{background:#E7D8A8;color:#6B4E00}
+.login-ic{background:linear-gradient(135deg,#F2C14E,#D97742)}
+.arch-chip{background:rgba(217,164,65,.22)}
+.card{border-color:var(--line)}

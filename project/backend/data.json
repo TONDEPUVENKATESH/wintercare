@@ -1,947 +1,1059 @@
-{
-  "reports": [
-    {
-      "id": "WC-1062",
-      "person": "Report an old man near Vijayawada statio",
-      "location": "Vijayawada",
-      "area": "Vijayawada",
-      "city": "Vijayawada",
-      "need": "Medical",
-      "urgency": "Urgent",
-      "status": "New",
-      "assignedTo": "Unassigned",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "web user",
-      "photo": "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800&q=80",
-      "notes": "Report an old man near Vijayawada station, needs medical help urgently",
-      "description_original": "Report an old man near Vijayawada station, needs medical help urgently",
-      "description_en": "Report an old man near Vijayawada station, needs medical help urgently",
-      "language_detected": "en",
-      "rekognitionTags": [
-        "person",
-        "outdoor",
-        "night"
-      ],
-      "comprehend": {
-        "sentiment": "NEGATIVE - needs help",
-        "urgency": "HIGH"
-      },
-      "lat": 16.506,
-      "lng": 80.648,
-      "createdAt": "2026-12-16T17:51:08.301Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-16T17:51:08.301Z",
-          "by": "Sahay (web)"
-        }
-      ]
-    },
-    {
-      "id": "WC-1061",
-      "person": "Mujhe ek kambal chahiye, main Ameerpet m",
-      "location": "Ameerpet",
-      "area": "Ameerpet",
-      "city": "Hyderabad",
-      "need": "Blanket",
-      "urgency": "Medium",
-      "status": "New",
-      "assignedTo": "Unassigned",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "web user",
-      "photo": "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800&q=80",
-      "notes": "Mujhe ek kambal chahiye, main Ameerpet mein hoon",
-      "description_original": "Mujhe ek kambal chahiye, main Ameerpet mein hoon",
-      "description_en": "Mujhe ek kambal chahiye, main Ameerpet mein hoon",
-      "language_detected": "hi",
-      "rekognitionTags": [
-        "person",
-        "outdoor",
-        "night"
-      ],
-      "comprehend": {
-        "sentiment": "NEGATIVE - needs help",
-        "urgency": "Medium"
-      },
-      "lat": 17.437,
-      "lng": 78.448,
-      "createdAt": "2026-12-16T17:51:08.298Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-16T17:51:08.298Z",
-          "by": "Sahay (web)"
-        }
-      ]
-    },
-    {
-      "id": "WC-1060",
-      "person": "Report an old man near Vijayawada statio",
-      "location": "Vijayawada",
-      "area": "Vijayawada",
-      "city": "Vijayawada",
-      "need": "Medical",
-      "urgency": "Urgent",
-      "status": "New",
-      "assignedTo": "Unassigned",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "web user",
-      "photo": "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800&q=80",
-      "notes": "Report an old man near Vijayawada station, needs medical help urgently",
-      "description_original": "Report an old man near Vijayawada station, needs medical help urgently",
-      "description_en": "Report an old man near Vijayawada station, needs medical help urgently",
-      "language_detected": "te",
-      "rekognitionTags": [
-        "person",
-        "outdoor",
-        "night"
-      ],
-      "comprehend": {
-        "sentiment": "NEGATIVE - needs help",
-        "urgency": "HIGH"
-      },
-      "lat": 16.506,
-      "lng": 80.648,
-      "createdAt": "2026-12-16T17:50:53.536Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-16T17:50:53.536Z",
-          "by": "Sahay (web)"
-        }
-      ]
-    },
-    {
-      "id": "WC-1042",
-      "person": "Ramesh, 62",
-      "location": "KPHB Colony, near Metro Pillar 742",
-      "area": "KPHB Colony",
-      "city": "Hyderabad",
-      "need": "Blanket",
-      "urgency": "Urgent",
-      "status": "New",
-      "assignedTo": "Unassigned",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "Anonymous citizen",
-      "photo": "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800&q=80",
-      "notes": "Needs blanket urgently. Shivering, sitting near footpath since evening. Please reach before 11 PM.",
-      "lat": 17.493,
-      "lng": 78.391,
-      "createdAt": "2026-12-17T10:00:00.000Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-17T10:00:00.000Z",
-          "by": "Citizen report"
-        },
-        {
-          "status": "New",
-          "at": "2026-12-18T11:00:00.000Z",
-          "by": "NGO volunteer"
-        }
-      ]
-    },
-    {
-      "id": "WC-1043",
-      "person": "Lakshmi Amma, 71",
-      "location": "Ameerpet, near Metro Station Gate 2",
-      "area": "Ameerpet",
-      "city": "Hyderabad",
-      "need": "Food",
-      "urgency": "High",
-      "status": "Claimed",
-      "assignedTo": "Seva Bharathi",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "Priya S. (citizen)",
-      "photo": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=80",
-      "notes": "Needs warm food and a safe place for tonight.",
-      "lat": 17.437,
-      "lng": 78.448,
-      "createdAt": "2026-12-18T11:07:00.000Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-17T10:00:00.000Z",
-          "by": "Citizen report"
-        },
-        {
-          "status": "Claimed",
-          "at": "2026-12-18T11:00:00.000Z",
-          "by": "NGO volunteer"
-        }
-      ]
-    },
-    {
-      "id": "WC-1044",
-      "person": "Unnamed man, ~40",
-      "location": "Secunderabad Railway Station, Platform 1",
-      "area": "Secunderabad Railway Station",
-      "city": "Hyderabad",
-      "need": "Shelter",
-      "urgency": "Medium",
-      "status": "Help On Way",
-      "assignedTo": "Warm Hands NGO",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "Anonymous citizen",
-      "photo": "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800&q=80",
-      "notes": "Needs warm food and a safe place for tonight.",
-      "lat": 17.433,
-      "lng": 79,
-      "createdAt": "2026-12-19T12:14:00.000Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-17T10:00:00.000Z",
-          "by": "Citizen report"
-        },
-        {
-          "status": "Help On Way",
-          "at": "2026-12-18T11:00:00.000Z",
-          "by": "NGO volunteer"
-        }
-      ]
-    },
-    {
-      "id": "WC-1045",
-      "person": "Suresh, 48",
-      "location": "Dilsukhnagar, near Bus Stop",
-      "area": "Dilsukhnagar",
-      "city": "Hyderabad",
-      "need": "Medical",
-      "urgency": "Urgent",
-      "status": "Resolved",
-      "assignedTo": "Uday Foundation",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "Priya S. (citizen)",
-      "photo": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=80",
-      "notes": "Needs warm food and a safe place for tonight.",
-      "lat": 17.368,
-      "lng": 78.524,
-      "createdAt": "2026-12-17T13:21:00.000Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-17T10:00:00.000Z",
-          "by": "Citizen report"
-        },
-        {
-          "status": "Resolved",
-          "at": "2026-12-18T11:00:00.000Z",
-          "by": "NGO volunteer"
-        }
-      ]
-    },
-    {
-      "id": "WC-1046",
-      "person": "Kamala, 68",
-      "location": "Banjara Hills Road No. 12",
-      "area": "Banjara Hills Road No. 12",
-      "city": "Hyderabad",
-      "need": "Blanket",
-      "urgency": "High",
-      "status": "New",
-      "assignedTo": "Unassigned",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "Anonymous citizen",
-      "photo": "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800&q=80",
-      "notes": "Needs blanket urgently. Shivering, sitting near footpath since evening. Please reach before 11 PM.",
-      "lat": 17.415,
-      "lng": 78.434,
-      "createdAt": "2026-12-18T14:28:00.000Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-17T10:00:00.000Z",
-          "by": "Citizen report"
-        },
-        {
-          "status": "New",
-          "at": "2026-12-18T11:00:00.000Z",
-          "by": "NGO volunteer"
-        }
-      ]
-    },
-    {
-      "id": "WC-1047",
-      "person": "Family of 3",
-      "location": "Madhapur, near Ayyappa Society",
-      "area": "Madhapur",
-      "city": "Hyderabad",
-      "need": "Food",
-      "urgency": "Medium",
-      "status": "Claimed",
-      "assignedTo": "Seva Bharathi",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "Priya S. (citizen)",
-      "photo": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=80",
-      "notes": "Needs warm food and a safe place for tonight.",
-      "lat": 17.448,
-      "lng": 78.391,
-      "createdAt": "2026-12-19T15:35:00.000Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-17T10:00:00.000Z",
-          "by": "Citizen report"
-        },
-        {
-          "status": "Claimed",
-          "at": "2026-12-18T11:00:00.000Z",
-          "by": "NGO volunteer"
-        }
-      ]
-    },
-    {
-      "id": "WC-1048",
-      "person": "Venkata Rao, 59",
-      "location": "Benz Circle, near PVP Square",
-      "area": "Benz Circle",
-      "city": "Vijayawada",
-      "need": "Shelter",
-      "urgency": "Urgent",
-      "status": "Resolved",
-      "assignedTo": "Warm Hands NGO",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "Anonymous citizen",
-      "photo": "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800&q=80",
-      "notes": "Needs warm food and a safe place for tonight.",
-      "lat": 16.506,
-      "lng": 80.648,
-      "createdAt": "2026-12-17T16:42:00.000Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-17T10:00:00.000Z",
-          "by": "Citizen report"
-        },
-        {
-          "status": "Resolved",
-          "at": "2026-12-18T11:00:00.000Z",
-          "by": "NGO volunteer"
-        }
-      ]
-    },
-    {
-      "id": "WC-1049",
-      "person": "Anita, 34",
-      "location": "Railway Station East Entrance",
-      "area": "Railway Station East Entrance",
-      "city": "Vijayawada",
-      "need": "Blanket",
-      "urgency": "High",
-      "status": "Help On Way",
-      "assignedTo": "Uday Foundation",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "Priya S. (citizen)",
-      "photo": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=80",
-      "notes": "Needs blanket urgently. Shivering, sitting near footpath since evening. Please reach before 11 PM.",
-      "lat": 16.516,
-      "lng": 80.621,
-      "createdAt": "2026-12-18T17:49:00.000Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-17T10:00:00.000Z",
-          "by": "Citizen report"
-        },
-        {
-          "status": "Help On Way",
-          "at": "2026-12-18T11:00:00.000Z",
-          "by": "NGO volunteer"
-        }
-      ]
-    },
-    {
-      "id": "WC-1050",
-      "person": "Old couple, 70+",
-      "location": "Governorpet, MG Road",
-      "area": "Governorpet",
-      "city": "Vijayawada",
-      "need": "Medical",
-      "urgency": "Medium",
-      "status": "New",
-      "assignedTo": "Unassigned",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "Anonymous citizen",
-      "photo": "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800&q=80",
-      "notes": "Needs warm food and a safe place for tonight.",
-      "lat": 16.508,
-      "lng": 80.638,
-      "createdAt": "2026-12-19T10:56:00.000Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-17T10:00:00.000Z",
-          "by": "Citizen report"
-        },
-        {
-          "status": "New",
-          "at": "2026-12-18T11:00:00.000Z",
-          "by": "NGO volunteer"
-        }
-      ]
-    },
-    {
-      "id": "WC-1051",
-      "person": "Man sleeping on footpath",
-      "location": "New Delhi Railway Station, Paharganj side",
-      "area": "New Delhi Railway Station",
-      "city": "Delhi",
-      "need": "Food",
-      "urgency": "Urgent",
-      "status": "Resolved",
-      "assignedTo": "Seva Bharathi",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "Priya S. (citizen)",
-      "photo": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=80",
-      "notes": "Needs warm food and a safe place for tonight.",
-      "lat": 28.643,
-      "lng": 77.219,
-      "createdAt": "2026-12-17T11:03:00.000Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-17T10:00:00.000Z",
-          "by": "Citizen report"
-        },
-        {
-          "status": "Resolved",
-          "at": "2026-12-18T11:00:00.000Z",
-          "by": "NGO volunteer"
-        }
-      ]
-    },
-    {
-      "id": "WC-1052",
-      "person": "Savitri, 75",
-      "location": "AIIMS Flyover, near Safdarjung",
-      "area": "AIIMS Flyover",
-      "city": "Delhi",
-      "need": "Blanket",
-      "urgency": "High",
-      "status": "Claimed",
-      "assignedTo": "Warm Hands NGO",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "Anonymous citizen",
-      "photo": "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800&q=80",
-      "notes": "Needs blanket urgently. Shivering, sitting near footpath since evening. Please reach before 11 PM.",
-      "lat": 28.567,
-      "lng": 77.209,
-      "createdAt": "2026-12-18T12:10:00.000Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-17T10:00:00.000Z",
-          "by": "Citizen report"
-        },
-        {
-          "status": "Claimed",
-          "at": "2026-12-18T11:00:00.000Z",
-          "by": "NGO volunteer"
-        }
-      ]
-    },
-    {
-      "id": "WC-1053",
-      "person": "Young boy with mother",
-      "location": "Connaught Place, Block F",
-      "area": "Connaught Place",
-      "city": "Delhi",
-      "need": "Shelter",
-      "urgency": "Medium",
-      "status": "New",
-      "assignedTo": "Unassigned",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "Priya S. (citizen)",
-      "photo": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=80",
-      "notes": "Needs warm food and a safe place for tonight.",
-      "lat": 28.631,
-      "lng": 77.216,
-      "createdAt": "2026-12-19T13:17:00.000Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-17T10:00:00.000Z",
-          "by": "Citizen report"
-        },
-        {
-          "status": "New",
-          "at": "2026-12-18T11:00:00.000Z",
-          "by": "NGO volunteer"
-        }
-      ]
-    },
-    {
-      "id": "WC-1054",
-      "person": "Mohammed, 52",
-      "location": "L.B. Nagar, near Metro Pillar 101",
-      "area": "L.B. Nagar",
-      "city": "Hyderabad",
-      "need": "Food",
-      "urgency": "Urgent",
-      "status": "Help On Way",
-      "assignedTo": "Hope Foundation",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "Anonymous citizen",
-      "photo": "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800&q=80",
-      "notes": "Needs warm food and a safe place for tonight.",
-      "lat": 17.345,
-      "lng": 78.552,
-      "createdAt": "2026-12-17T14:24:00.000Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-17T10:00:00.000Z",
-          "by": "Citizen report"
-        },
-        {
-          "status": "Help On Way",
-          "at": "2026-12-18T11:00:00.000Z",
-          "by": "NGO volunteer"
-        }
-      ]
-    },
-    {
-      "id": "WC-1055",
-      "person": "Elderly woman, 66",
-      "location": "Kukatpally, near Forum Mall",
-      "area": "Kukatpally",
-      "city": "Hyderabad",
-      "need": "Blanket",
-      "urgency": "High",
-      "status": "Resolved",
-      "assignedTo": "Seva Bharathi",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "Priya S. (citizen)",
-      "photo": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=80",
-      "notes": "Needs blanket urgently. Shivering, sitting near footpath since evening. Please reach before 11 PM.",
-      "lat": 17.484,
-      "lng": 78.387,
-      "createdAt": "2026-12-18T15:31:00.000Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-17T10:00:00.000Z",
-          "by": "Citizen report"
-        },
-        {
-          "status": "Resolved",
-          "at": "2026-12-18T11:00:00.000Z",
-          "by": "NGO volunteer"
-        }
-      ]
-    },
-    {
-      "id": "WC-1056",
-      "person": "Construction worker, 38",
-      "location": "Eluru Road, near Benz Circle",
-      "area": "Eluru Road",
-      "city": "Vijayawada",
-      "need": "Medical",
-      "urgency": "Medium",
-      "status": "New",
-      "assignedTo": "Unassigned",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "Anonymous citizen",
-      "photo": "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800&q=80",
-      "notes": "Needs warm food and a safe place for tonight.",
-      "lat": 16.512,
-      "lng": 80.635,
-      "createdAt": "2026-12-19T16:38:00.000Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-17T10:00:00.000Z",
-          "by": "Citizen report"
-        },
-        {
-          "status": "New",
-          "at": "2026-12-18T11:00:00.000Z",
-          "by": "NGO volunteer"
-        }
-      ]
-    },
-    {
-      "id": "WC-1057",
-      "person": "Man near auto stand",
-      "location": "Kashmere Gate ISBT, Gate 4",
-      "area": "Kashmere Gate ISBT",
-      "city": "Delhi",
-      "need": "Blanket",
-      "urgency": "Urgent",
-      "status": "Claimed",
-      "assignedTo": "Uday Foundation",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "Priya S. (citizen)",
-      "photo": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=80",
-      "notes": "Needs blanket urgently. Shivering, sitting near footpath since evening. Please reach before 11 PM.",
-      "lat": 28.667,
-      "lng": 77.228,
-      "createdAt": "2026-12-17T17:45:00.000Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-17T10:00:00.000Z",
-          "by": "Citizen report"
-        },
-        {
-          "status": "Claimed",
-          "at": "2026-12-18T11:00:00.000Z",
-          "by": "NGO volunteer"
-        }
-      ]
-    },
-    {
-      "id": "WC-1058",
-      "person": "Parvati, 70",
-      "location": "Begumpet, near Airport Road",
-      "area": "Begumpet",
-      "city": "Hyderabad",
-      "need": "Food",
-      "urgency": "High",
-      "status": "Resolved",
-      "assignedTo": "Hope Foundation",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "Anonymous citizen",
-      "photo": "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800&q=80",
-      "notes": "Needs warm food and a safe place for tonight.",
-      "lat": 17.443,
-      "lng": 78.461,
-      "createdAt": "2026-12-18T10:52:00.000Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-17T10:00:00.000Z",
-          "by": "Citizen report"
-        },
-        {
-          "status": "Resolved",
-          "at": "2026-12-18T11:00:00.000Z",
-          "by": "NGO volunteer"
-        }
-      ]
-    },
-    {
-      "id": "WC-1059",
-      "person": "Raju, 45",
-      "location": "Lajpat Nagar, Central Market",
-      "area": "Lajpat Nagar",
-      "city": "Delhi",
-      "need": "Shelter",
-      "urgency": "Medium",
-      "status": "New",
-      "assignedTo": "Unassigned",
-      "phoneMasked": "+91 98XXX XXXXX",
-      "reporter": "Priya S. (citizen)",
-      "photo": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=80",
-      "notes": "Needs warm food and a safe place for tonight.",
-      "lat": 28.568,
-      "lng": 77.243,
-      "createdAt": "2026-12-19T11:59:00.000Z",
-      "timeline": [
-        {
-          "status": "New",
-          "at": "2026-12-17T10:00:00.000Z",
-          "by": "Citizen report"
-        },
-        {
-          "status": "New",
-          "at": "2026-12-18T11:00:00.000Z",
-          "by": "NGO volunteer"
-        }
-      ]
-    }
-  ],
-  "shelters": [
-    {
-      "id": "SH-01",
-      "name": "KPHB Night Shelter",
-      "city": "Hyderabad",
-      "area": "KPHB Colony",
-      "address": "Road No. 1, KPHB Colony, Hyderabad",
-      "capacity": 60,
-      "filled": 42,
-      "status": "Open",
-      "timings": "7 PM - 7 AM",
-      "phone": "+91 40 2300 1122",
-      "lat": 17.493,
-      "lng": 78.391,
-      "type": "Shelter",
-      "photo": "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800&q=80"
-    },
-    {
-      "id": "SH-02",
-      "name": "Ameerpet Warm Hall",
-      "city": "Hyderabad",
-      "area": "Ameerpet",
-      "address": "Near Metro Station, Ameerpet",
-      "capacity": 40,
-      "filled": 31,
-      "status": "Open",
-      "timings": "6 PM - 8 AM",
-      "phone": "+91 40 2345 7788",
-      "lat": 17.437,
-      "lng": 78.448,
-      "type": "Shelter",
-      "photo": "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=800&q=80"
-    },
-    {
-      "id": "SH-03",
-      "name": "Secunderabad Railway Shelter",
-      "city": "Hyderabad",
-      "area": "Secunderabad",
-      "address": "Station Road, Secunderabad",
-      "capacity": 80,
-      "filled": 58,
-      "status": "Open",
-      "timings": "24 hrs",
-      "phone": "+91 40 2781 2233",
-      "lat": 17.433,
-      "lng": 78.5,
-      "type": "Shelter",
-      "photo": "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=800&q=80"
-    },
-    {
-      "id": "SH-04",
-      "name": "Benz Circle Blanket Drive",
-      "city": "Vijayawada",
-      "area": "Benz Circle",
-      "address": "PVP Square Parking, Benz Circle",
-      "capacity": 120,
-      "filled": 86,
-      "status": "Open",
-      "timings": "6 PM - 10 PM",
-      "phone": "+91 866 242 1100",
-      "lat": 16.506,
-      "lng": 80.648,
-      "type": "Blanket Drive",
-      "photo": "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=800&q=80"
-    },
-    {
-      "id": "SH-05",
-      "name": "Governorpet Food Point",
-      "city": "Vijayawada",
-      "area": "Governorpet",
-      "address": "MG Road, Governorpet",
-      "capacity": 200,
-      "filled": 142,
-      "status": "Open",
-      "timings": "7 PM - 9:30 PM",
-      "phone": "+91 866 257 8899",
-      "lat": 16.508,
-      "lng": 80.638,
-      "type": "Warm Food",
-      "photo": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=80"
-    },
-    {
-      "id": "SH-06",
-      "name": "Paharganj Night Shelter",
-      "city": "Delhi",
-      "area": "Paharganj",
-      "address": "Near New Delhi Railway Station",
-      "capacity": 100,
-      "filled": 74,
-      "status": "Open",
-      "timings": "24 hrs",
-      "phone": "+91 11 2358 9900",
-      "lat": 28.643,
-      "lng": 77.219,
-      "type": "Shelter",
-      "photo": "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800&q=80"
-    },
-    {
-      "id": "SH-07",
-      "name": "Connaught Place Warm Point",
-      "city": "Delhi",
-      "area": "Connaught Place",
-      "address": "Block F, Inner Circle",
-      "capacity": 90,
-      "filled": 45,
-      "status": "Open",
-      "timings": "6 PM - 11 PM",
-      "phone": "+91 11 2334 5566",
-      "lat": 28.631,
-      "lng": 77.216,
-      "type": "Blanket Drive",
-      "photo": "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=800&q=80"
-    },
-    {
-      "id": "SH-08",
-      "name": "Dilsukhnagar Community Hall",
-      "city": "Hyderabad",
-      "area": "Dilsukhnagar",
-      "address": "Near Bus Stop, Dilsukhnagar",
-      "capacity": 50,
-      "filled": 38,
-      "status": "Open",
-      "timings": "7 PM - 7 AM",
-      "phone": "+91 40 2406 3344",
-      "lat": 17.368,
-      "lng": 78.524,
-      "type": "Shelter",
-      "photo": "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=800&q=80"
-    },
-    {
-      "id": "SH-09",
-      "name": "Madhapur Food Seva",
-      "city": "Hyderabad",
-      "area": "Madhapur",
-      "address": "Ayyappa Society Road",
-      "capacity": 150,
-      "filled": 98,
-      "status": "Open",
-      "timings": "7:30 PM - 9:30 PM",
-      "phone": "+91 40 4855 2211",
-      "lat": 17.448,
-      "lng": 78.391,
-      "type": "Warm Food",
-      "photo": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=80"
-    },
-    {
-      "id": "SH-10",
-      "name": "Kashmere Gate Shelter",
-      "city": "Delhi",
-      "area": "Kashmere Gate",
-      "address": "ISBT Complex, Kashmere Gate",
-      "capacity": 120,
-      "filled": 92,
-      "status": "Open",
-      "timings": "24 hrs",
-      "phone": "+91 11 2396 7788",
-      "lat": 28.667,
-      "lng": 77.228,
-      "type": "Shelter",
-      "photo": "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800&q=80"
-    },
-    {
-      "id": "SH-11",
-      "name": "Lajpat Nagar Blanket Point",
-      "city": "Delhi",
-      "area": "Lajpat Nagar",
-      "address": "Central Market, Lajpat Nagar",
-      "capacity": 80,
-      "filled": 29,
-      "status": "Open",
-      "timings": "6 PM - 10 PM",
-      "phone": "+91 11 2983 4455",
-      "lat": 28.568,
-      "lng": 77.243,
-      "type": "Blanket Drive",
-      "photo": "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=800&q=80"
-    },
-    {
-      "id": "SH-12",
-      "name": "Vijayawada Station Shelter",
-      "city": "Vijayawada",
-      "area": "Railway Station",
-      "address": "East Entrance, Vijayawada Station",
-      "capacity": 70,
-      "filled": 51,
-      "status": "Open",
-      "timings": "24 hrs",
-      "phone": "+91 866 257 1122",
-      "lat": 16.516,
-      "lng": 80.621,
-      "type": "Shelter",
-      "photo": "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=800&q=80"
-    }
-  ],
-  "ngos": [
-    {
-      "name": "Hope Foundation",
-      "city": "Hyderabad",
-      "volunteers": 18,
-      "resolved": 42,
-      "contact": "Meera Reddy"
-    },
-    {
-      "name": "Seva Bharathi",
-      "city": "Hyderabad",
-      "volunteers": 22,
-      "resolved": 38,
-      "contact": "Kiran Kumar"
-    },
-    {
-      "name": "Warm Hands NGO",
-      "city": "Vijayawada",
-      "volunteers": 12,
-      "resolved": 27,
-      "contact": "Anitha V."
-    },
-    {
-      "name": "Uday Foundation",
-      "city": "Delhi",
-      "volunteers": 25,
-      "resolved": 51,
-      "contact": "Arjun Mehta"
-    },
-    {
-      "name": "Seva Sangam",
-      "city": "Delhi",
-      "volunteers": 15,
-      "resolved": 19,
-      "contact": "Neha Sharma"
-    },
-    {
-      "name": "Manam Foundation",
-      "city": "Hyderabad",
-      "volunteers": 9,
-      "resolved": 14,
-      "contact": "Sai Teja"
-    },
-    {
-      "name": "Karuna Trust",
-      "city": "Vijayawada",
-      "volunteers": 11,
-      "resolved": 22,
-      "contact": "Padma Rao"
-    },
-    {
-      "name": "Delhi Cares",
-      "city": "Delhi",
-      "volunteers": 20,
-      "resolved": 33,
-      "contact": "Vikram Singh"
-    }
-  ],
-  "checkins": [
-    {
-      "name": "Lakshmi Amma, 71",
-      "area": "KPHB, Hyderabad",
-      "family": "Daughter — Sunitha",
-      "status": "Missed today",
-      "lastCheckin": "Yesterday, 8:04 PM",
-      "phone": "+91 98XXX XXXXX"
-    },
-    {
-      "name": "Venkata Rao, 68",
-      "area": "Benz Circle, Vijayawada",
-      "family": "Son — Ramesh",
-      "status": "Checked in",
-      "lastCheckin": "Today, 7:58 AM",
-      "phone": "+91 98XXX XXXXX"
-    },
-    {
-      "name": "Kamala Devi, 74",
-      "area": "Lajpat Nagar, Delhi",
-      "family": "Grandson — Aditya",
-      "status": "Checked in",
-      "lastCheckin": "Today, 8:12 AM",
-      "phone": "+91 98XXX XXXXX"
-    }
-  ],
-  "lastSnsAlert": {
-    "at": "2026-12-16T17:51:08.301Z",
-    "message": "New Medical report WC-1062 in Vijayawada via Sahay (web). SNS sent to NGO volunteers."
-  },
-  "reminders": [
-    {
-      "id": "RM-100",
-      "type": "medicine",
-      "time": "9 ki",
-      "personName": "Amma",
-      "language": "te",
-      "createdAt": "2026-12-16T17:50:53.537Z"
-    }
-  ]
+﻿{
+    "reports":  [
+                    {
+                        "id":  "WC-1062",
+                        "person":  "Report an old man near Vijayawada statio",
+                        "location":  "Vijayawada",
+                        "area":  "Vijayawada",
+                        "city":  "Vijayawada",
+                        "need":  "Medical",
+                        "urgency":  "Urgent",
+                        "status":  "New",
+                        "assignedTo":  "Unassigned",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "web user",
+                        "photo":  "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800\u0026q=80",
+                        "notes":  "Report an old man near Vijayawada station, needs medical help urgently",
+                        "description_original":  "Report an old man near Vijayawada station, needs medical help urgently",
+                        "description_en":  "Report an old man near Vijayawada station, needs medical help urgently",
+                        "language_detected":  "en",
+                        "rekognitionTags":  [
+                                                "person",
+                                                "outdoor",
+                                                "night"
+                                            ],
+                        "comprehend":  {
+                                           "sentiment":  "NEGATIVE - needs help",
+                                           "urgency":  "HIGH"
+                                       },
+                        "lat":  16.506,
+                        "lng":  80.648,
+                        "createdAt":  "2026-12-16T17:51:08.301Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-16T17:51:08.301Z",
+                                             "by":  "Sahay (web)"
+                                         }
+                                     ]
+                    },
+                    {
+                        "id":  "WC-1061",
+                        "person":  "Mujhe ek kambal chahiye, main Ameerpet m",
+                        "location":  "Ameerpet",
+                        "area":  "Ameerpet",
+                        "city":  "Hyderabad",
+                        "need":  "Blanket",
+                        "urgency":  "Medium",
+                        "status":  "New",
+                        "assignedTo":  "Unassigned",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "web user",
+                        "photo":  "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800\u0026q=80",
+                        "notes":  "Mujhe ek kambal chahiye, main Ameerpet mein hoon",
+                        "description_original":  "Mujhe ek kambal chahiye, main Ameerpet mein hoon",
+                        "description_en":  "Mujhe ek kambal chahiye, main Ameerpet mein hoon",
+                        "language_detected":  "hi",
+                        "rekognitionTags":  [
+                                                "person",
+                                                "outdoor",
+                                                "night"
+                                            ],
+                        "comprehend":  {
+                                           "sentiment":  "NEGATIVE - needs help",
+                                           "urgency":  "Medium"
+                                       },
+                        "lat":  17.437,
+                        "lng":  78.448,
+                        "createdAt":  "2026-12-16T17:51:08.298Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-16T17:51:08.298Z",
+                                             "by":  "Sahay (web)"
+                                         }
+                                     ]
+                    },
+                    {
+                        "id":  "WC-1060",
+                        "person":  "Report an old man near Vijayawada statio",
+                        "location":  "Vijayawada",
+                        "area":  "Vijayawada",
+                        "city":  "Vijayawada",
+                        "need":  "Medical",
+                        "urgency":  "Urgent",
+                        "status":  "New",
+                        "assignedTo":  "Unassigned",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "web user",
+                        "photo":  "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800\u0026q=80",
+                        "notes":  "Report an old man near Vijayawada station, needs medical help urgently",
+                        "description_original":  "Report an old man near Vijayawada station, needs medical help urgently",
+                        "description_en":  "Report an old man near Vijayawada station, needs medical help urgently",
+                        "language_detected":  "te",
+                        "rekognitionTags":  [
+                                                "person",
+                                                "outdoor",
+                                                "night"
+                                            ],
+                        "comprehend":  {
+                                           "sentiment":  "NEGATIVE - needs help",
+                                           "urgency":  "HIGH"
+                                       },
+                        "lat":  16.506,
+                        "lng":  80.648,
+                        "createdAt":  "2026-12-16T17:50:53.536Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-16T17:50:53.536Z",
+                                             "by":  "Sahay (web)"
+                                         }
+                                     ]
+                    },
+                    {
+                        "id":  "WC-1042",
+                        "person":  "Ramesh, 62",
+                        "location":  "KPHB Colony, near Metro Pillar 742",
+                        "area":  "KPHB Colony",
+                        "city":  "Hyderabad",
+                        "need":  "Blanket",
+                        "urgency":  "Urgent",
+                        "status":  "New",
+                        "assignedTo":  "Unassigned",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "Anonymous citizen",
+                        "photo":  "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800\u0026q=80",
+                        "notes":  "Needs blanket urgently. Shivering, sitting near footpath since evening. Please reach before 11 PM.",
+                        "lat":  17.493,
+                        "lng":  78.391,
+                        "createdAt":  "2026-12-17T10:00:00.000Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-17T10:00:00.000Z",
+                                             "by":  "Citizen report"
+                                         },
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-18T11:00:00.000Z",
+                                             "by":  "NGO volunteer"
+                                         }
+                                     ]
+                    },
+                    {
+                        "id":  "WC-1043",
+                        "person":  "Lakshmi Amma, 71",
+                        "location":  "Ameerpet, near Metro Station Gate 2",
+                        "area":  "Ameerpet",
+                        "city":  "Hyderabad",
+                        "need":  "Food",
+                        "urgency":  "High",
+                        "status":  "Claimed",
+                        "assignedTo":  "Seva Bharathi",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "Priya S. (citizen)",
+                        "photo":  "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800\u0026q=80",
+                        "notes":  "Needs warm food and a safe place for tonight.",
+                        "lat":  17.437,
+                        "lng":  78.448,
+                        "createdAt":  "2026-12-18T11:07:00.000Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-17T10:00:00.000Z",
+                                             "by":  "Citizen report"
+                                         },
+                                         {
+                                             "status":  "Claimed",
+                                             "at":  "2026-12-18T11:00:00.000Z",
+                                             "by":  "NGO volunteer"
+                                         }
+                                     ]
+                    },
+                    {
+                        "id":  "WC-1044",
+                        "person":  "Unnamed man, ~40",
+                        "location":  "Secunderabad Railway Station, Platform 1",
+                        "area":  "Secunderabad Railway Station",
+                        "city":  "Hyderabad",
+                        "need":  "Shelter",
+                        "urgency":  "Medium",
+                        "status":  "Help On Way",
+                        "assignedTo":  "Warm Hands NGO",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "Anonymous citizen",
+                        "photo":  "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800\u0026q=80",
+                        "notes":  "Needs warm food and a safe place for tonight.",
+                        "lat":  17.433,
+                        "lng":  79,
+                        "createdAt":  "2026-12-19T12:14:00.000Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-17T10:00:00.000Z",
+                                             "by":  "Citizen report"
+                                         },
+                                         {
+                                             "status":  "Help On Way",
+                                             "at":  "2026-12-18T11:00:00.000Z",
+                                             "by":  "NGO volunteer"
+                                         }
+                                     ]
+                    },
+                    {
+                        "id":  "WC-1045",
+                        "person":  "Suresh, 48",
+                        "location":  "Dilsukhnagar, near Bus Stop",
+                        "area":  "Dilsukhnagar",
+                        "city":  "Hyderabad",
+                        "need":  "Medical",
+                        "urgency":  "Urgent",
+                        "status":  "Resolved",
+                        "assignedTo":  "Uday Foundation",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "Priya S. (citizen)",
+                        "photo":  "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800\u0026q=80",
+                        "notes":  "Needs warm food and a safe place for tonight.",
+                        "lat":  17.368,
+                        "lng":  78.524,
+                        "createdAt":  "2026-12-17T13:21:00.000Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-17T10:00:00.000Z",
+                                             "by":  "Citizen report"
+                                         },
+                                         {
+                                             "status":  "Resolved",
+                                             "at":  "2026-12-18T11:00:00.000Z",
+                                             "by":  "NGO volunteer"
+                                         }
+                                     ]
+                    },
+                    {
+                        "id":  "WC-1046",
+                        "person":  "Kamala, 68",
+                        "location":  "Banjara Hills Road No. 12",
+                        "area":  "Banjara Hills Road No. 12",
+                        "city":  "Hyderabad",
+                        "need":  "Blanket",
+                        "urgency":  "High",
+                        "status":  "New",
+                        "assignedTo":  "Unassigned",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "Anonymous citizen",
+                        "photo":  "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800\u0026q=80",
+                        "notes":  "Needs blanket urgently. Shivering, sitting near footpath since evening. Please reach before 11 PM.",
+                        "lat":  17.415,
+                        "lng":  78.434,
+                        "createdAt":  "2026-12-18T14:28:00.000Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-17T10:00:00.000Z",
+                                             "by":  "Citizen report"
+                                         },
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-18T11:00:00.000Z",
+                                             "by":  "NGO volunteer"
+                                         }
+                                     ]
+                    },
+                    {
+                        "id":  "WC-1047",
+                        "person":  "Family of 3",
+                        "location":  "Madhapur, near Ayyappa Society",
+                        "area":  "Madhapur",
+                        "city":  "Hyderabad",
+                        "need":  "Food",
+                        "urgency":  "Medium",
+                        "status":  "Claimed",
+                        "assignedTo":  "Seva Bharathi",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "Priya S. (citizen)",
+                        "photo":  "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800\u0026q=80",
+                        "notes":  "Needs warm food and a safe place for tonight.",
+                        "lat":  17.448,
+                        "lng":  78.391,
+                        "createdAt":  "2026-12-19T15:35:00.000Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-17T10:00:00.000Z",
+                                             "by":  "Citizen report"
+                                         },
+                                         {
+                                             "status":  "Claimed",
+                                             "at":  "2026-12-18T11:00:00.000Z",
+                                             "by":  "NGO volunteer"
+                                         }
+                                     ]
+                    },
+                    {
+                        "id":  "WC-1048",
+                        "person":  "Venkata Rao, 59",
+                        "location":  "Benz Circle, near PVP Square",
+                        "area":  "Benz Circle",
+                        "city":  "Vijayawada",
+                        "need":  "Shelter",
+                        "urgency":  "Urgent",
+                        "status":  "Resolved",
+                        "assignedTo":  "Warm Hands NGO",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "Anonymous citizen",
+                        "photo":  "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800\u0026q=80",
+                        "notes":  "Needs warm food and a safe place for tonight.",
+                        "lat":  16.506,
+                        "lng":  80.648,
+                        "createdAt":  "2026-12-17T16:42:00.000Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-17T10:00:00.000Z",
+                                             "by":  "Citizen report"
+                                         },
+                                         {
+                                             "status":  "Resolved",
+                                             "at":  "2026-12-18T11:00:00.000Z",
+                                             "by":  "NGO volunteer"
+                                         }
+                                     ]
+                    },
+                    {
+                        "id":  "WC-1049",
+                        "person":  "Anita, 34",
+                        "location":  "Railway Station East Entrance",
+                        "area":  "Railway Station East Entrance",
+                        "city":  "Vijayawada",
+                        "need":  "Blanket",
+                        "urgency":  "High",
+                        "status":  "Help On Way",
+                        "assignedTo":  "Uday Foundation",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "Priya S. (citizen)",
+                        "photo":  "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800\u0026q=80",
+                        "notes":  "Needs blanket urgently. Shivering, sitting near footpath since evening. Please reach before 11 PM.",
+                        "lat":  16.516,
+                        "lng":  80.621,
+                        "createdAt":  "2026-12-18T17:49:00.000Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-17T10:00:00.000Z",
+                                             "by":  "Citizen report"
+                                         },
+                                         {
+                                             "status":  "Help On Way",
+                                             "at":  "2026-12-18T11:00:00.000Z",
+                                             "by":  "NGO volunteer"
+                                         }
+                                     ]
+                    },
+                    {
+                        "id":  "WC-1050",
+                        "person":  "Old couple, 70+",
+                        "location":  "Governorpet, MG Road",
+                        "area":  "Governorpet",
+                        "city":  "Vijayawada",
+                        "need":  "Medical",
+                        "urgency":  "Medium",
+                        "status":  "New",
+                        "assignedTo":  "Unassigned",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "Anonymous citizen",
+                        "photo":  "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800\u0026q=80",
+                        "notes":  "Needs warm food and a safe place for tonight.",
+                        "lat":  16.508,
+                        "lng":  80.638,
+                        "createdAt":  "2026-12-19T10:56:00.000Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-17T10:00:00.000Z",
+                                             "by":  "Citizen report"
+                                         },
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-18T11:00:00.000Z",
+                                             "by":  "NGO volunteer"
+                                         }
+                                     ]
+                    },
+                    {
+                        "id":  "WC-1051",
+                        "person":  "Man sleeping on footpath",
+                        "location":  "New Delhi Railway Station, Paharganj side",
+                        "area":  "New Delhi Railway Station",
+                        "city":  "Delhi",
+                        "need":  "Food",
+                        "urgency":  "Urgent",
+                        "status":  "Resolved",
+                        "assignedTo":  "Seva Bharathi",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "Priya S. (citizen)",
+                        "photo":  "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800\u0026q=80",
+                        "notes":  "Needs warm food and a safe place for tonight.",
+                        "lat":  28.643,
+                        "lng":  77.219,
+                        "createdAt":  "2026-12-17T11:03:00.000Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-17T10:00:00.000Z",
+                                             "by":  "Citizen report"
+                                         },
+                                         {
+                                             "status":  "Resolved",
+                                             "at":  "2026-12-18T11:00:00.000Z",
+                                             "by":  "NGO volunteer"
+                                         }
+                                     ]
+                    },
+                    {
+                        "id":  "WC-1052",
+                        "person":  "Savitri, 75",
+                        "location":  "AIIMS Flyover, near Safdarjung",
+                        "area":  "AIIMS Flyover",
+                        "city":  "Delhi",
+                        "need":  "Blanket",
+                        "urgency":  "High",
+                        "status":  "Claimed",
+                        "assignedTo":  "Warm Hands NGO",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "Anonymous citizen",
+                        "photo":  "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800\u0026q=80",
+                        "notes":  "Needs blanket urgently. Shivering, sitting near footpath since evening. Please reach before 11 PM.",
+                        "lat":  28.567,
+                        "lng":  77.209,
+                        "createdAt":  "2026-12-18T12:10:00.000Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-17T10:00:00.000Z",
+                                             "by":  "Citizen report"
+                                         },
+                                         {
+                                             "status":  "Claimed",
+                                             "at":  "2026-12-18T11:00:00.000Z",
+                                             "by":  "NGO volunteer"
+                                         }
+                                     ]
+                    },
+                    {
+                        "id":  "WC-1053",
+                        "person":  "Young boy with mother",
+                        "location":  "Connaught Place, Block F",
+                        "area":  "Connaught Place",
+                        "city":  "Delhi",
+                        "need":  "Shelter",
+                        "urgency":  "Medium",
+                        "status":  "New",
+                        "assignedTo":  "Unassigned",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "Priya S. (citizen)",
+                        "photo":  "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800\u0026q=80",
+                        "notes":  "Needs warm food and a safe place for tonight.",
+                        "lat":  28.631,
+                        "lng":  77.216,
+                        "createdAt":  "2026-12-19T13:17:00.000Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-17T10:00:00.000Z",
+                                             "by":  "Citizen report"
+                                         },
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-18T11:00:00.000Z",
+                                             "by":  "NGO volunteer"
+                                         }
+                                     ]
+                    },
+                    {
+                        "id":  "WC-1054",
+                        "person":  "Mohammed, 52",
+                        "location":  "L.B. Nagar, near Metro Pillar 101",
+                        "area":  "L.B. Nagar",
+                        "city":  "Hyderabad",
+                        "need":  "Food",
+                        "urgency":  "Urgent",
+                        "status":  "Help On Way",
+                        "assignedTo":  "Hope Foundation",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "Anonymous citizen",
+                        "photo":  "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800\u0026q=80",
+                        "notes":  "Needs warm food and a safe place for tonight.",
+                        "lat":  17.345,
+                        "lng":  78.552,
+                        "createdAt":  "2026-12-17T14:24:00.000Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-17T10:00:00.000Z",
+                                             "by":  "Citizen report"
+                                         },
+                                         {
+                                             "status":  "Help On Way",
+                                             "at":  "2026-12-18T11:00:00.000Z",
+                                             "by":  "NGO volunteer"
+                                         }
+                                     ]
+                    },
+                    {
+                        "id":  "WC-1055",
+                        "person":  "Elderly woman, 66",
+                        "location":  "Kukatpally, near Forum Mall",
+                        "area":  "Kukatpally",
+                        "city":  "Hyderabad",
+                        "need":  "Blanket",
+                        "urgency":  "High",
+                        "status":  "Resolved",
+                        "assignedTo":  "Seva Bharathi",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "Priya S. (citizen)",
+                        "photo":  "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800\u0026q=80",
+                        "notes":  "Needs blanket urgently. Shivering, sitting near footpath since evening. Please reach before 11 PM.",
+                        "lat":  17.484,
+                        "lng":  78.387,
+                        "createdAt":  "2026-12-18T15:31:00.000Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-17T10:00:00.000Z",
+                                             "by":  "Citizen report"
+                                         },
+                                         {
+                                             "status":  "Resolved",
+                                             "at":  "2026-12-18T11:00:00.000Z",
+                                             "by":  "NGO volunteer"
+                                         }
+                                     ]
+                    },
+                    {
+                        "id":  "WC-1056",
+                        "person":  "Construction worker, 38",
+                        "location":  "Eluru Road, near Benz Circle",
+                        "area":  "Eluru Road",
+                        "city":  "Vijayawada",
+                        "need":  "Medical",
+                        "urgency":  "Medium",
+                        "status":  "New",
+                        "assignedTo":  "Unassigned",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "Anonymous citizen",
+                        "photo":  "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800\u0026q=80",
+                        "notes":  "Needs warm food and a safe place for tonight.",
+                        "lat":  16.512,
+                        "lng":  80.635,
+                        "createdAt":  "2026-12-19T16:38:00.000Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-17T10:00:00.000Z",
+                                             "by":  "Citizen report"
+                                         },
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-18T11:00:00.000Z",
+                                             "by":  "NGO volunteer"
+                                         }
+                                     ]
+                    },
+                    {
+                        "id":  "WC-1057",
+                        "person":  "Man near auto stand",
+                        "location":  "Kashmere Gate ISBT, Gate 4",
+                        "area":  "Kashmere Gate ISBT",
+                        "city":  "Delhi",
+                        "need":  "Blanket",
+                        "urgency":  "Urgent",
+                        "status":  "Claimed",
+                        "assignedTo":  "Uday Foundation",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "Priya S. (citizen)",
+                        "photo":  "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800\u0026q=80",
+                        "notes":  "Needs blanket urgently. Shivering, sitting near footpath since evening. Please reach before 11 PM.",
+                        "lat":  28.667,
+                        "lng":  77.228,
+                        "createdAt":  "2026-12-17T17:45:00.000Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-17T10:00:00.000Z",
+                                             "by":  "Citizen report"
+                                         },
+                                         {
+                                             "status":  "Claimed",
+                                             "at":  "2026-12-18T11:00:00.000Z",
+                                             "by":  "NGO volunteer"
+                                         }
+                                     ]
+                    },
+                    {
+                        "id":  "WC-1058",
+                        "person":  "Parvati, 70",
+                        "location":  "Begumpet, near Airport Road",
+                        "area":  "Begumpet",
+                        "city":  "Hyderabad",
+                        "need":  "Food",
+                        "urgency":  "High",
+                        "status":  "Resolved",
+                        "assignedTo":  "Hope Foundation",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "Anonymous citizen",
+                        "photo":  "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800\u0026q=80",
+                        "notes":  "Needs warm food and a safe place for tonight.",
+                        "lat":  17.443,
+                        "lng":  78.461,
+                        "createdAt":  "2026-12-18T10:52:00.000Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-17T10:00:00.000Z",
+                                             "by":  "Citizen report"
+                                         },
+                                         {
+                                             "status":  "Resolved",
+                                             "at":  "2026-12-18T11:00:00.000Z",
+                                             "by":  "NGO volunteer"
+                                         }
+                                     ]
+                    },
+                    {
+                        "id":  "WC-1059",
+                        "person":  "Raju, 45",
+                        "location":  "Lajpat Nagar, Central Market",
+                        "area":  "Lajpat Nagar",
+                        "city":  "Delhi",
+                        "need":  "Shelter",
+                        "urgency":  "Medium",
+                        "status":  "New",
+                        "assignedTo":  "Unassigned",
+                        "phoneMasked":  "+91 98XXX XXXXX",
+                        "reporter":  "Priya S. (citizen)",
+                        "photo":  "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800\u0026q=80",
+                        "notes":  "Needs warm food and a safe place for tonight.",
+                        "lat":  28.568,
+                        "lng":  77.243,
+                        "createdAt":  "2026-12-19T11:59:00.000Z",
+                        "timeline":  [
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-17T10:00:00.000Z",
+                                             "by":  "Citizen report"
+                                         },
+                                         {
+                                             "status":  "New",
+                                             "at":  "2026-12-18T11:00:00.000Z",
+                                             "by":  "NGO volunteer"
+                                         }
+                                     ]
+                    }
+                ],
+    "shelters":  [
+                     {
+                         "id":  "SH-01",
+                         "name":  "KPHB Night Shelter",
+                         "city":  "Hyderabad",
+                         "area":  "KPHB Colony",
+                         "address":  "Road No. 1, KPHB Colony, Hyderabad",
+                         "capacity":  60,
+                         "filled":  42,
+                         "status":  "Open",
+                         "timings":  "7 PM - 7 AM",
+                         "phone":  "+91 40 2300 1122",
+                         "lat":  17.493,
+                         "lng":  78.391,
+                         "type":  "Shelter",
+                         "photo":  "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800\u0026q=80"
+                     },
+                     {
+                         "id":  "SH-02",
+                         "name":  "Ameerpet Warm Hall",
+                         "city":  "Hyderabad",
+                         "area":  "Ameerpet",
+                         "address":  "Near Metro Station, Ameerpet",
+                         "capacity":  40,
+                         "filled":  31,
+                         "status":  "Open",
+                         "timings":  "6 PM - 8 AM",
+                         "phone":  "+91 40 2345 7788",
+                         "lat":  17.437,
+                         "lng":  78.448,
+                         "type":  "Shelter",
+                         "photo":  "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=800\u0026q=80"
+                     },
+                     {
+                         "id":  "SH-03",
+                         "name":  "Secunderabad Railway Shelter",
+                         "city":  "Hyderabad",
+                         "area":  "Secunderabad",
+                         "address":  "Station Road, Secunderabad",
+                         "capacity":  80,
+                         "filled":  58,
+                         "status":  "Open",
+                         "timings":  "24 hrs",
+                         "phone":  "+91 40 2781 2233",
+                         "lat":  17.433,
+                         "lng":  78.5,
+                         "type":  "Shelter",
+                         "photo":  "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=800\u0026q=80"
+                     },
+                     {
+                         "id":  "SH-04",
+                         "name":  "Benz Circle Blanket Drive",
+                         "city":  "Vijayawada",
+                         "area":  "Benz Circle",
+                         "address":  "PVP Square Parking, Benz Circle",
+                         "capacity":  120,
+                         "filled":  86,
+                         "status":  "Open",
+                         "timings":  "6 PM - 10 PM",
+                         "phone":  "+91 866 242 1100",
+                         "lat":  16.506,
+                         "lng":  80.648,
+                         "type":  "Blanket Drive",
+                         "photo":  "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=800\u0026q=80"
+                     },
+                     {
+                         "id":  "SH-05",
+                         "name":  "Governorpet Food Point",
+                         "city":  "Vijayawada",
+                         "area":  "Governorpet",
+                         "address":  "MG Road, Governorpet",
+                         "capacity":  200,
+                         "filled":  142,
+                         "status":  "Open",
+                         "timings":  "7 PM - 9:30 PM",
+                         "phone":  "+91 866 257 8899",
+                         "lat":  16.508,
+                         "lng":  80.638,
+                         "type":  "Warm Food",
+                         "photo":  "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800\u0026q=80"
+                     },
+                     {
+                         "id":  "SH-06",
+                         "name":  "Paharganj Night Shelter",
+                         "city":  "Delhi",
+                         "area":  "Paharganj",
+                         "address":  "Near New Delhi Railway Station",
+                         "capacity":  100,
+                         "filled":  74,
+                         "status":  "Open",
+                         "timings":  "24 hrs",
+                         "phone":  "+91 11 2358 9900",
+                         "lat":  28.643,
+                         "lng":  77.219,
+                         "type":  "Shelter",
+                         "photo":  "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800\u0026q=80"
+                     },
+                     {
+                         "id":  "SH-07",
+                         "name":  "Connaught Place Warm Point",
+                         "city":  "Delhi",
+                         "area":  "Connaught Place",
+                         "address":  "Block F, Inner Circle",
+                         "capacity":  90,
+                         "filled":  45,
+                         "status":  "Open",
+                         "timings":  "6 PM - 11 PM",
+                         "phone":  "+91 11 2334 5566",
+                         "lat":  28.631,
+                         "lng":  77.216,
+                         "type":  "Blanket Drive",
+                         "photo":  "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=800\u0026q=80"
+                     },
+                     {
+                         "id":  "SH-08",
+                         "name":  "Dilsukhnagar Community Hall",
+                         "city":  "Hyderabad",
+                         "area":  "Dilsukhnagar",
+                         "address":  "Near Bus Stop, Dilsukhnagar",
+                         "capacity":  50,
+                         "filled":  38,
+                         "status":  "Open",
+                         "timings":  "7 PM - 7 AM",
+                         "phone":  "+91 40 2406 3344",
+                         "lat":  17.368,
+                         "lng":  78.524,
+                         "type":  "Shelter",
+                         "photo":  "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=800\u0026q=80"
+                     },
+                     {
+                         "id":  "SH-09",
+                         "name":  "Madhapur Food Seva",
+                         "city":  "Hyderabad",
+                         "area":  "Madhapur",
+                         "address":  "Ayyappa Society Road",
+                         "capacity":  150,
+                         "filled":  98,
+                         "status":  "Open",
+                         "timings":  "7:30 PM - 9:30 PM",
+                         "phone":  "+91 40 4855 2211",
+                         "lat":  17.448,
+                         "lng":  78.391,
+                         "type":  "Warm Food",
+                         "photo":  "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800\u0026q=80"
+                     },
+                     {
+                         "id":  "SH-10",
+                         "name":  "Kashmere Gate Shelter",
+                         "city":  "Delhi",
+                         "area":  "Kashmere Gate",
+                         "address":  "ISBT Complex, Kashmere Gate",
+                         "capacity":  120,
+                         "filled":  92,
+                         "status":  "Open",
+                         "timings":  "24 hrs",
+                         "phone":  "+91 11 2396 7788",
+                         "lat":  28.667,
+                         "lng":  77.228,
+                         "type":  "Shelter",
+                         "photo":  "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800\u0026q=80"
+                     },
+                     {
+                         "id":  "SH-11",
+                         "name":  "Lajpat Nagar Blanket Point",
+                         "city":  "Delhi",
+                         "area":  "Lajpat Nagar",
+                         "address":  "Central Market, Lajpat Nagar",
+                         "capacity":  80,
+                         "filled":  29,
+                         "status":  "Open",
+                         "timings":  "6 PM - 10 PM",
+                         "phone":  "+91 11 2983 4455",
+                         "lat":  28.568,
+                         "lng":  77.243,
+                         "type":  "Blanket Drive",
+                         "photo":  "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=800\u0026q=80"
+                     },
+                     {
+                         "id":  "SH-12",
+                         "name":  "Vijayawada Station Shelter",
+                         "city":  "Vijayawada",
+                         "area":  "Railway Station",
+                         "address":  "East Entrance, Vijayawada Station",
+                         "capacity":  70,
+                         "filled":  51,
+                         "status":  "Open",
+                         "timings":  "24 hrs",
+                         "phone":  "+91 866 257 1122",
+                         "lat":  16.516,
+                         "lng":  80.621,
+                         "type":  "Shelter",
+                         "photo":  "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=800\u0026q=80"
+                     },
+                     {
+                         "id":  "SH-13",
+                         "name":  "KPHB Food Point",
+                         "city":  "Hyderabad",
+                         "area":  "KPHB",
+                         "address":  "Near Metro Pillar 742, KPHB Colony",
+                         "capacity":  180,
+                         "filled":  112,
+                         "status":  "Open",
+                         "timings":  "7 PM - 10 PM",
+                         "phone":  "+91 90000 00013",
+                         "lat":  17.493,
+                         "lng":  78.391,
+                         "type":  "Warm Food",
+                         "photo":  "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800\u0026q=80"
+                     },
+                     {
+                         "id":  "SH-14",
+                         "name":  "Ameerpet Food Seva",
+                         "city":  "Hyderabad",
+                         "area":  "Ameerpet",
+                         "address":  "Near Metro Station, Ameerpet",
+                         "capacity":  160,
+                         "filled":  84,
+                         "status":  "Open",
+                         "timings":  "7 PM - 10 PM",
+                         "phone":  "+91 90000 00014",
+                         "lat":  17.437,
+                         "lng":  78.448,
+                         "type":  "Warm Food",
+                         "photo":  "https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800\u0026q=80"
+                     },
+                     {
+                         "id":  "SH-15",
+                         "name":  "Benz Circle Food Seva",
+                         "city":  "Vijayawada",
+                         "area":  "Benz Circle",
+                         "address":  "Eluru Road, near Benz Circle",
+                         "capacity":  170,
+                         "filled":  96,
+                         "status":  "Open",
+                         "timings":  "7 PM - 10 PM",
+                         "phone":  "+91 90000 00015",
+                         "lat":  16.506,
+                         "lng":  80.648,
+                         "type":  "Warm Food",
+                         "photo":  "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800\u0026q=80"
+                     },
+                     {
+                         "id":  "SH-16",
+                         "name":  "Vijayawada Station Food Point",
+                         "city":  "Vijayawada",
+                         "area":  "Railway Station",
+                         "address":  "Outside Vijayawada Railway Station",
+                         "capacity":  200,
+                         "filled":  131,
+                         "status":  "Open",
+                         "timings":  "6:30 PM - 10:30 PM",
+                         "phone":  "+91 90000 00016",
+                         "lat":  16.518,
+                         "lng":  80.619,
+                         "type":  "Warm Food",
+                         "photo":  "https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800\u0026q=80"
+                     },
+                     {
+                         "id":  "SH-17",
+                         "name":  "Paharganj Food Point",
+                         "city":  "Delhi",
+                         "area":  "Paharganj",
+                         "address":  "Main Bazaar Road, Paharganj",
+                         "capacity":  190,
+                         "filled":  124,
+                         "status":  "Open",
+                         "timings":  "7 PM - 10 PM",
+                         "phone":  "+91 90000 00017",
+                         "lat":  28.644,
+                         "lng":  77.216,
+                         "type":  "Warm Food",
+                         "photo":  "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800\u0026q=80"
+                     },
+                     {
+                         "id":  "SH-18",
+                         "name":  "Kashmere Gate Food Seva",
+                         "city":  "Delhi",
+                         "area":  "Kashmere Gate",
+                         "address":  "Near ISBT, Kashmere Gate",
+                         "capacity":  210,
+                         "filled":  147,
+                         "status":  "Open",
+                         "timings":  "6:30 PM - 10:30 PM",
+                         "phone":  "+91 90000 00018",
+                         "lat":  28.667,
+                         "lng":  77.228,
+                         "type":  "Warm Food",
+                         "photo":  "https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800\u0026q=80"
+                     },
+                     {
+                         "id":  "SH-19",
+                         "name":  "Lajpat Nagar Food Point",
+                         "city":  "Delhi",
+                         "area":  "Lajpat Nagar",
+                         "address":  "Central Market, Lajpat Nagar",
+                         "capacity":  150,
+                         "filled":  73,
+                         "status":  "Open",
+                         "timings":  "7 PM - 10 PM",
+                         "phone":  "+91 90000 00019",
+                         "lat":  28.567,
+                         "lng":  77.243,
+                         "type":  "Warm Food",
+                         "photo":  "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800\u0026q=80"
+                     }
+                 ],
+    "ngos":  [
+                 {
+                     "name":  "Hope Foundation",
+                     "city":  "Hyderabad",
+                     "volunteers":  18,
+                     "resolved":  42,
+                     "contact":  "Meera Reddy"
+                 },
+                 {
+                     "name":  "Seva Bharathi",
+                     "city":  "Hyderabad",
+                     "volunteers":  22,
+                     "resolved":  38,
+                     "contact":  "Kiran Kumar"
+                 },
+                 {
+                     "name":  "Warm Hands NGO",
+                     "city":  "Vijayawada",
+                     "volunteers":  12,
+                     "resolved":  27,
+                     "contact":  "Anitha V."
+                 },
+                 {
+                     "name":  "Uday Foundation",
+                     "city":  "Delhi",
+                     "volunteers":  25,
+                     "resolved":  51,
+                     "contact":  "Arjun Mehta"
+                 },
+                 {
+                     "name":  "Seva Sangam",
+                     "city":  "Delhi",
+                     "volunteers":  15,
+                     "resolved":  19,
+                     "contact":  "Neha Sharma"
+                 },
+                 {
+                     "name":  "Manam Foundation",
+                     "city":  "Hyderabad",
+                     "volunteers":  9,
+                     "resolved":  14,
+                     "contact":  "Sai Teja"
+                 },
+                 {
+                     "name":  "Karuna Trust",
+                     "city":  "Vijayawada",
+                     "volunteers":  11,
+                     "resolved":  22,
+                     "contact":  "Padma Rao"
+                 },
+                 {
+                     "name":  "Delhi Cares",
+                     "city":  "Delhi",
+                     "volunteers":  20,
+                     "resolved":  33,
+                     "contact":  "Vikram Singh"
+                 }
+             ],
+    "checkins":  [
+                     {
+                         "name":  "Lakshmi Amma, 71",
+                         "area":  "KPHB, Hyderabad",
+                         "family":  "Daughter — Sunitha",
+                         "status":  "Missed today",
+                         "lastCheckin":  "Yesterday, 8:04 PM",
+                         "phone":  "+91 98XXX XXXXX"
+                     },
+                     {
+                         "name":  "Venkata Rao, 68",
+                         "area":  "Benz Circle, Vijayawada",
+                         "family":  "Son — Ramesh",
+                         "status":  "Checked in",
+                         "lastCheckin":  "Today, 7:58 AM",
+                         "phone":  "+91 98XXX XXXXX"
+                     },
+                     {
+                         "name":  "Kamala Devi, 74",
+                         "area":  "Lajpat Nagar, Delhi",
+                         "family":  "Grandson — Aditya",
+                         "status":  "Checked in",
+                         "lastCheckin":  "Today, 8:12 AM",
+                         "phone":  "+91 98XXX XXXXX"
+                     }
+                 ],
+    "lastSnsAlert":  {
+                         "at":  "2026-12-16T17:51:08.301Z",
+                         "message":  "New Medical report WC-1062 in Vijayawada via Sahay (web). SNS sent to NGO volunteers."
+                     },
+    "reminders":  [
+                      {
+                          "id":  "RM-100",
+                          "type":  "medicine",
+                          "time":  "9 ki",
+                          "personName":  "Amma",
+                          "language":  "te",
+                          "createdAt":  "2026-12-16T17:50:53.537Z"
+                      }
+                  ]
 }

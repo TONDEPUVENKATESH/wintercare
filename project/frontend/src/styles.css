@@ -130,3 +130,6 @@ td{padding:15px 10px;border-bottom:1px solid var(--line);vertical-align:top}.cli
 /* AWS PROOF UPDATE 2 */
 .aws-check{list-style:none;padding:0;margin:10px 0}
 .aws-check li{padding:10px 12px;border-radius:12px;margin:8px 0;background:rgba(245,214,123,.14);line-height:1.5}
+/* 【entity-AWS¦canonical_name=AWS】 TAG FIX */
+.【entity-aws¦canonical_name=AWS】-tag{display:block;width:fit-content;margin-top:12px}
+.arch-arrow{margin:0 2px}

@@ -17,7 +17,8 @@ export async function handleMessage({userId='guest',channel='web',text='',langua
   let lang=language||userLang.get(userId)||detectLang(text);
   if(language) userLang.set(userId,language);
   else userLang.set(userId,lang);
-  const t=(text||'').trim();
+  let t=(text||'').trim(); const scriptTe=/[\u0C00-\u0C7F]/.test(t);
+  t=t.replace(/అమీర్‌పేట్|అమీర్పేట్/g,'Ameerpet').replace(/కూకట్పల్లి/g,'Kukatpally').replace(/విజయవాడ/g,'Vijayawada').replace(/ఢిల్లీ/g,'Delhi').replace(/మాధాపూర్/g,'Madhapur').replace(/దిల్సుఖ్నగర్/g,'Dilsukhnagar').replace(/సికింద్రాబాద్/g,'Secunderabad').replace(/దుప్పటి|కంబళి/g,'blanket').replace(/భోజనం|అన్నం/g,'food').replace(/షెల్టర్/g,'shelter').replace(/వైద్యం|మందు/g,'medical').replace(/కావాలి/g,'kavali').replace(/నాకు/g,'naaku').replace(/సహాయం/g,'help');
   const lower=t.toLowerCase();
   // /commands
   if(lower.startsWith('/language')||lower==='language') return {lang, reply: lang==='te'?'Bhasha marchadaniki: /language te / hi / en ani type cheyandi.':'Choose language: type /language te, hi, en, ta, kn, ml, bn, mr', cards:[], quickReplies: LANGS[lang]?.chips||LANGS.en.chips};
@@ -125,7 +126,9 @@ export async function handleMessage({userId='guest',channel='web',text='',langua
     const need=detectNeed(t);
     const shelters=tools.search_shelters({area,need}); S(userId).lastShelters=shelters; S(userId).lastArea=area;
     const weather=tools.get_weather_alert({area});
-    return {lang, reply:R(lang).shelterFound+` Tonight in ${area}: ${weather.tempC}°C${weather.coldWave?' — Cold wave!':''}`, cards:[{type:'shelters',shelters}], weather};
+    const rep=/kavali|chahiye|i need/.test(lower)?tools.create_report({need,area,description:t,urgency:detectUrgency(t),language:lang,channel}):null;
+    const doneMsg=rep?(scriptTe?`సరే, మీ కోసం రిపోర్ట్ సృష్టించాను. ID: ${rep.id}. ${area}లో NGOకి అలర్ట్ పంపాను. వాలంటీర్ త్వరలో వస్తారు. `:R(lang).reportDone(rep.id,need,area)+' '):'';
+    return {lang, reply:doneMsg+R(lang).shelterFound+(scriptTe?` ఈరోజు ${area}లో ${weather.tempC}°C ఉంది${weather.coldWave?' — చలి తీవ్రంగా ఉంది!':''}`:` Tonight in ${area}: ${weather.tempC}°C${weather.coldWave?' — Cold wave!':''}`), cards:[{type:'shelters',shelters}], weather, report:rep};
   }
   // Report - need + area present
   if(/రిపోర్ట్|సహాయం|रिपोर्ट|मदद|அறிக்கை|ವರದಿ|റിപ്പോർട്ട്|রিপোর্ট|report|madad|help|thand|cold|buddha|old man|aadmi|man|amma|person|kavali|chahiye|venum|beku|venam|chai/.test(lower)){
@@ -142,6 +145,7 @@ export async function handleMessage({userId='guest',channel='web',text='',langua
   if(/hi|hello|hey|namaste|vanakkam|namaskar/.test(lower)) return {lang, reply: LANGS[lang]?.welcome||LANGS.en.welcome, cards:[]};
   return {lang, reply: LANGS[lang]?.welcome||LANGS.en.welcome, cards:[], quickReplies: LANGS[lang]?.chips||LANGS.en.chips};
 }
+
 
 
 

@@ -328,3 +328,10 @@ select option{background:#FFFDF4;color:#2C3A2E}
 .side a,.side-link{color:#E4EBD8}
 [data-theme="light"] .side a,[data-theme="light"] .side-link{color:#435442}
 [data-theme="light"] .side .logo{color:#2C3A2E}
+/* FOOTER FINAL FIX */
+html[data-theme="light"] .foot{background:linear-gradient(180deg,#FFFDF4,#EFF5DF)!important;color:#2C3A2E!important}
+html[data-theme="light"] .foot .logo,html[data-theme="light"] .foot b{color:#2C3A2E!important}
+html[data-theme="light"] .foot a,html[data-theme="light"] .foot p,html[data-theme="light"] .foot span,html[data-theme="light"] .foot small,html[data-theme="light"] .foot-base{color:#435442!important}
+html:not([data-theme="light"]) .foot{background:linear-gradient(180deg,#263A2C,#1F2D23)!important;color:#F6F3E4!important}
+html:not([data-theme="light"]) .foot .logo,html:not([data-theme="light"]) .foot b{color:#F6F3E4!important}
+html:not([data-theme="light"]) .foot a,html:not([data-theme="light"]) .foot p,html:not([data-theme="light"]) .foot span,html:not([data-theme="light"]) .foot small,html:not([data-theme="light"]) .foot-base{color:#D5DEC8!important}

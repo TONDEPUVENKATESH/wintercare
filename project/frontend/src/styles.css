@@ -168,3 +168,13 @@ body{background:radial-gradient(900px 500px at 15% -5%,rgba(212,175,55,.22),tran
 .tag-fallback{background:#713F12!important;color:#FDE68A!important}
 .tag-ready{background:rgba(212,175,55,.22)!important;color:var(--gold)!important}
 [data-theme="light"] .card{box-shadow:0 18px 40px rgba(120,90,20,.13)}
+
+/* HERO LIKE PHOTO */
+.hero{grid-template-columns:1.02fr .98fr;gap:54px;padding:44px 0 26px;align-items:center}
+.hero-title{font-size:clamp(46px,5.2vw,74px)!important;line-height:1.02!important;letter-spacing:-.035em;color:var(--ink)}
+.hero-sub{font-size:19px;line-height:1.65;max-width:560px}
+.hero-card{border-radius:30px;border:1px solid rgba(201,162,39,.35)}
+.hero-card img{height:540px}
+.top{padding:16px 34px}
+.logo{font-size:30px}
+@media(max-width:1000px){.hero{grid-template-columns:1fr}.hero-card img{height:380px}}

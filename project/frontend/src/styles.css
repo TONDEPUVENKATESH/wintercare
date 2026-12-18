@@ -127,3 +127,6 @@ td{padding:15px 10px;border-bottom:1px solid var(--line);vertical-align:top}.cli
 .arch-chip{padding:9px 13px;border-radius:99px;background:rgba(245,214,123,.25);font-weight:700}
 .arch-arrow{font-weight:800;opacity:.55}
 @media(max-width:640px){.aws-status{flex-direction:column;align-items:flex-start}}
+/* AWS PROOF UPDATE 2 */
+.aws-check{list-style:none;padding:0;margin:10px 0}
+.aws-check li{padding:10px 12px;border-radius:12px;margin:8px 0;background:rgba(245,214,123,.14);line-height:1.5}

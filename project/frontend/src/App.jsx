@@ -181,10 +181,10 @@ function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState('')
  <button className="btn btn-orange" onClick={()=>act(sel.id,'Resolved')}>Mark Resolved ✓</button></div>
  <small>Status updates save live. Refresh shows the new status.</small></div>}
  </main></div>}
-function AwsProof(){const [h,setH]=useState(null); const [err,setErr]=useState(''); const [at,setAt]=useState(''); const [st,setSt]=useState({});
+function AwsProof(){const {lang}=React.useContext(LangCtx); const [svc,setSvc]=useState([]); const [h,setH]=useState(null); const [err,setErr]=useState(''); const [at,setAt]=useState(''); const [st,setSt]=useState({});
  const check=()=>{setH(null);setErr(''); const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),4000);
   fetch('http://localhost:4000/api/health',{signal:ctl.signal}).then(r=>r.json()).then(d=>{clearTimeout(t);setH(d);setAt(new Date().toLocaleTimeString())}).catch(()=>{clearTimeout(t);setErr('Backend offline — start: cd project/backend && npm run dev');setAt(new Date().toLocaleTimeString())})};
- useEffect(()=>{check();fetch('http://localhost:4000/api/stats').then(r=>r.json()).then(setSt).catch(()=>{})},[]);
+ useEffect(()=>{check();fetch('http://localhost:4000/api/aws-proof').then(r=>r.json()).then(d=>setSvc(d.services||[])).catch(()=>{});fetch('http://localhost:4000/api/stats').then(r=>r.json()).then(setSt).catch(()=>{})},[]);
  const rows=[['🌐 Frontend','S3 + CloudFront','wintercare-frontend bucket, fast delivery in 3 cities'],
  ['⚡ Backend','Lambda + API Gateway','wintercare-api, report submit + dashboard actions'],
  ['🗄 Database','DynamoDB','Reports, Shelters, Users tables'],
@@ -212,7 +212,7 @@ function AwsProof(){const [h,setH]=useState(null); const [err,setErr]=useState('
   <div className="card stat"><div className="kpi">{st.sheltersOpen??'—'}</div><b>Shelters open</b><small>Blankets, food & beds</small></div>
   <div className="card stat"><div className="kpi">{st.activeVolunteers??'—'}</div><b>Active volunteers</b><small>Ready to respond</small></div>
  </section>
- <div className="card" style={{marginTop:16}}><h3>Deployment checklist</h3>
+ <h2 className="serif sec">Live service check</h2><section className="grid3">{svc.map(s=><div key={s.name} className="card aws-card"><b>{s.name}</b><small style={{display:'block',marginTop:6}}>{s.sample}</small><span className={'aws-tag '+(s.status==='Live'?'tag-live':s.status.includes('fallback')?'tag-fallback':'tag-ready')}>{s.status}</span></div>)}</section>{svc.length===0&&<p>⏳ Checking services… backend start cheyandi.</p>}<div className="card" style={{marginTop:16}}><h3>Deployment checklist</h3>
  <ul className="aws-check">
   <li>✅ <b>Done:</b> Full app working — Home, Report GPS, Shelters near-me, NGO Dashboard, Sahay 8 languages</li>
   <li>✅ <b>Done:</b> Backend API + JSON fallback, demo never fails</li>
@@ -233,6 +233,7 @@ export default function App(){useEffect(()=>{document.documentElement.dataset.th
  <Route path="/shelters" element={<Shelters/>}/><Route path="/dashboard" element={<Dashboard/>}/>
  <Route path="/aws-proof" element={<AwsProof/>}/><Route path="*" element={<Home/>}/>
  </Routes><SahayChat/></LangCtx.Provider>}
+
 
 
 

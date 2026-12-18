@@ -111,3 +111,9 @@ td{padding:15px 10px;border-bottom:1px solid var(--line);vertical-align:top}.cli
 .cta-band{border-radius:26px;box-shadow:0 20px 45px rgba(5,23,15,.2)}
 .dot{animation:pulse 1.4s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+/* REPORT UPGRADE */
+.form-card{margin:24px auto;border-radius:24px;padding:30px;box-shadow:0 20px 48px rgba(5,23,15,.14)}
+.form-card input,.form-card textarea{width:100%;padding:13px 15px;border-radius:13px;margin:6px 0 14px;font-size:15px}
+.form-card .chip{padding:10px 16px;border-radius:99px;cursor:pointer}
+.success{max-width:640px;margin:48px auto;text-align:center;border-radius:26px;padding:40px 32px}
+.success .row{justify-content:center}

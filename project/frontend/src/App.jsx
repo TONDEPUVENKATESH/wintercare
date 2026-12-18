@@ -62,9 +62,9 @@ function Home(){const [s,setS]=useState({}); const [reps,setR]=useState([]); con
 function Report(){const nav=useNavigate(); const loc=useLocation();
  const qNeed=new URLSearchParams(loc.search).get('need')||'Blanket';
  const [f,setF]=useState({person:'',location:'KPHB Colony, near Metro Pillar 742',city:'Hyderabad',need:qNeed,urgency:'High',notes:''});
- const [done,setDone]=useState(null); const [busy,setBusy]=useState(false);
+ const [done,setDone]=useState(null); const [busy,setBusy]=useState(false); const [gpsMsg,setGps]=useState(''); const useGps=()=>{if(!navigator.geolocation){setGps('GPS not supported');return} setGps('📍 Location teeskuntunna...'); navigator.geolocation.getCurrentPosition(p=>{const la=+p.coords.latitude.toFixed(6),ln=+p.coords.longitude.toFixed(6); setF(v=>({...v,lat:la,lng:ln,location:'GPS: '+la+', '+ln})); setGps('✅ Accurate location set: '+la+', '+ln)},()=>setGps('⚠ Location permission ivvandi'),{enableHighAccuracy:true,timeout:10000})};
  const submit=async e=>{e.preventDefault(); setBusy(true);
-  try{const r=await api('/reports',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...f,lat:17.493,lng:78.391})}); setDone(r)}
+  try{const r=await api('/reports',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...f,lat:f.lat||17.493,lng:f.lng||78.391})}); setDone(r)}
   catch{alert('Backend not running. Start: cd project/backend && npm run dev')} setBusy(false)};
  if(done) return <><Top/><div className="wrap"><div className="card success"><div className="success-ic">✓</div>
   <h2 className="serif">Thank you. Report {done.id} is live.</h2>
@@ -80,7 +80,7 @@ function Report(){const nav=useNavigate(); const loc=useLocation();
  <label>Who needs help?</label>
  <input value={f.person} onChange={e=>setF({...f,person:e.target.value})} placeholder="e.g. Elderly man near footpath, approx 60 yrs"/>
  <label>Where? Be specific</label>
- <input value={f.location} onChange={e=>setF({...f,location:e.target.value})} required/>
+ <input value={f.location} onChange={e=>setF({...f,location:e.target.value})} required/><div className="row" style={{margin:'8px 0'}}><button type="button" className="btn btn-ghost" onClick={useGps}>📍 Use my accurate GPS location</button>{gpsMsg&&<small>{gpsMsg}</small>}</div>
  <label>City</label>
  <div className="chips">{['Hyderabad','Vijayawada','Delhi'].map(c=><button type="button" key={c} className={'chip'+(f.city===c?' chip-on':'')} onClick={()=>setF({...f,city:c})}>{c}</button>)}</div>
  <label>Urgency</label>
@@ -199,6 +199,7 @@ export default function App(){return <><ScrollTop/><Routes>
  <Route path="/shelters" element={<Shelters/>}/><Route path="/dashboard" element={<Dashboard/>}/>
  <Route path="/aws-proof" element={<AwsProof/>}/><Route path="*" element={<Home/>}/>
  </Routes><SahayChat/></>}
+
 
 
 

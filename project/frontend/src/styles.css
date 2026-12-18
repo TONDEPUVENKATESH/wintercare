@@ -92,3 +92,22 @@ td{padding:15px 10px;border-bottom:1px solid var(--line);vertical-align:top}.cli
 .layout .table-card{border-radius:20px;overflow:auto}
 .layout .detail{border-radius:22px;padding:24px;margin-top:20px}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static;height:auto}.layout .main{padding:18px}}
+/* HOME UPGRADE */
+.hero{animation:rise .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-card{border-radius:26px;overflow:hidden;box-shadow:0 24px 55px rgba(5,23,15,.22)}
+.stat,.need-card,.step,.shelter-card,.city-card{transition:.22s}
+.stat:hover,.need-card:hover,.step:hover,.shelter-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(5,23,15,.16)}
+.need-card{border-radius:20px}
+.need-ic{font-size:34px}
+.step{border-radius:20px}
+.list-card{border-radius:20px;overflow:hidden}
+.list-row{transition:.18s}
+.list-row:hover{background:rgba(245,214,123,.16);padding-left:22px}
+.shelter-card{border-radius:22px;overflow:hidden}
+.city-card{border-radius:22px;overflow:hidden}
+.city-card:hover img{transform:scale(1.05)}
+.city-card img{transition:.35s}
+.cta-band{border-radius:26px;box-shadow:0 20px 45px rgba(5,23,15,.2)}
+.dot{animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}

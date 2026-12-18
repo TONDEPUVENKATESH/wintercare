@@ -15,10 +15,10 @@ const photoFor=s=>PHOTOS[Math.abs([...String(s.id||s.name)].reduce((a,c)=>a+c.ch
 function ago(d){const s=(Date.now()-new Date(d))/1000; if(s<3600) return Math.max(1,Math.round(s/60))+' mins ago'; if(s<86400) return Math.round(s/3600)+' hrs ago'; if(s<172800) return 'Yesterday'; return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
 function Top(){const loc=useLocation(); const {lang,setLang}=React.useContext(LangCtx); const [theme,setTheme]=useState(()=>localStorage.getItem('wc-theme')||'light'); useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem('wc-theme',theme)},[theme]); const on=p=>loc.pathname===p?'nav-on':'';
  return <><div className="alert-strip">🌡️ Cold wave tonight — KPHB 11°C • Delhi 9°C • Vijayawada 14°C &nbsp;•&nbsp; <Link to="/shelters">Find a warm place →</Link></div>
- <header className="top"><Link className="logo" to="/"><span className="logo-ic">❄️</span>Winter<span>Care</span></Link>
+ <header className="top"><Link className="logo" to="/">Winter<span>Care</span></Link>
  <nav className="nav"><Link className={on('/report')} to="/report">{t(lang,'reportHelp')}</Link><Link className={on('/shelters')} to="/shelters">{t(lang,'findShelter')}</Link><Link className={on('/dashboard')} to="/dashboard">{t(lang,'dashboard')}</Link><Link className={on('/aws-proof')} to="/aws-proof">{t(lang,'awsProof')}</Link></nav>
  <div className="row"><LanguageSwitcher lang={lang} setLang={setLang}/><button className="theme-btn" onClick={()=>setTheme(theme==='dark'?'light':'dark')}>{theme==='dark'?'☀️ Light':'🌙 Dark'}</button><Link className="btn btn-orange" to="/report">{t(lang,'reportSomeone')}</Link></div></header></>}
-function Foot(){return <footer className="foot"><div className="wrap foot-in"><div><div className="logo"><span className="logo-ic">❄️</span>Winter<span>Care</span></div><p>Winter help, in your language, in 30 seconds.</p></div>
+function Foot(){return <footer className="foot"><div className="wrap foot-in"><div><div className="logo">Winter<span>Care</span></div><p>Winter help, in your language, in 30 seconds.</p></div>
  <div><b>Help</b><Link to="/report">Report help</Link><Link to="/shelters">Find shelter</Link><Link to="/dashboard">NGO login</Link></div>
  <div><b>Cities</b><span>Hyderabad</span><span>Vijayawada</span><span>Delhi</span></div>
  <div><b>Emergency</b><span>Ambulance: 108</span><span>Emergency: 112</span><span>Sahay: chat below ↓</span></div></div>
@@ -132,7 +132,7 @@ function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState('')
   <label>Password</label><input type="password" value={pw} onChange={e=>setPw(e.target.value)}/>
   <button className="btn btn-lg" style={{marginTop:16}}>Login as NGO</button></form>
   <small>ngo@wintercare.in / demo123 • In production: AWS Cognito</small></div></div><Foot/></>;
- if(sel) return <div className="layout"><aside className="side"><Link className="logo" to="/"><span className="logo-ic">❄️</span>Winter<span>Care</span></Link><p><small>Hope Foundation • Hyderabad</small></p><button className="side-link" onClick={()=>setSel(null)}>← Back to reports</button><Link to="/shelters">🏠 Shelters</Link><Link to="/aws-proof">☁ AWS Proof</Link><button className="btn btn-ghost" onClick={()=>{setSel(null);setU(null)}}>Logout</button></aside>
+ if(sel) return <div className="layout"><aside className="side"><Link className="logo" to="/">Winter<span>Care</span></Link><p><small>Hope Foundation • Hyderabad</small></p><button className="side-link" onClick={()=>setSel(null)}>← Back to reports</button><Link to="/shelters">🏠 Shelters</Link><Link to="/aws-proof">☁ AWS Proof</Link><button className="btn btn-ghost" onClick={()=>{setSel(null);setU(null)}}>Logout</button></aside>
  <main className="main"><button className="btn btn-ghost" onClick={()=>setSel(null)}>← Back</button>
  <div className="card detail"><h2 className="serif">{sel.id} — {sel.person}</h2>
  <p>{sel.location} • {sel.city} • {sel.need} • {sel.urgency} • <span className={'pill '+sel.status}>{sel.status}</span></p>
@@ -146,7 +146,7 @@ function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState('')
  let filt=list.filter(r=>(!status||r.status===status)&&(!need||r.need===need)&&(!city||r.city===city)&&(r.location+r.id+r.need+r.person).toLowerCase().includes(q.toLowerCase()));
  filt=[...filt].sort((a,b)=>urgentFirst?((rank[a.urgency]??3)-(rank[b.urgency]??3)||b.createdAt.localeCompare(a.createdAt)):b.createdAt.localeCompare(a.createdAt));
  const unclaimed=list.filter(r=>r.status==='New').length;
- return <div className="layout"><aside className="side"><Link className="logo" to="/"><span className="logo-ic">❄️</span>Winter<span>Care</span></Link>
+ return <div className="layout"><aside className="side"><Link className="logo" to="/">Winter<span>Care</span></Link>
  <p><small>Hope Foundation • Hyderabad</small></p>
  <button className="side-link active" onClick={()=>window.scrollTo({top:0,behavior:'smooth'})}>📊 Overview</button><button className="side-link" onClick={()=>{setSt('');setNeed('');setQ('');document.getElementById('reports-table')?.scrollIntoView({behavior:'smooth'})}}>📍 Reports ({list.length})</button>
  <Link to="/shelters">🏠 Shelters</Link><Link to="/report">➕ New report</Link><Link to="/aws-proof">☁️ AWS Proof</Link>
@@ -233,6 +233,7 @@ export default function App(){useEffect(()=>{document.documentElement.dataset.th
  <Route path="/shelters" element={<Shelters/>}/><Route path="/dashboard" element={<Dashboard/>}/>
  <Route path="/aws-proof" element={<AwsProof/>}/><Route path="*" element={<Home/>}/>
  </Routes><SahayChat/></LangCtx.Provider>}
+
 
 
 

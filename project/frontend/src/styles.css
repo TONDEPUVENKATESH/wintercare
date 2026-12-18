@@ -1,4 +1,4 @@
-
+﻿
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap');
 :root{--bg:#071F15;--panel:#0B2E1F;--card:#0E3524;--line:#1E4D36;--ink:#F7F1E3;--muted:#CFC7B4;--gold:#E5C558;--gold2:#C9A227;--green:#22C55E;--orange:#F97316;--shadow:0 18px 45px rgba(0,0,0,.35)}
 [data-theme="light"]{--bg:#FAF6EE;--panel:#FFFDF7;--card:#FFFFFF;--line:#E7DCC8;--ink:#1C1917;--muted:#6B6257;--gold:#B8860B;--gold2:#C9A227;--shadow:0 14px 35px rgba(60,45,10,.10)}
@@ -130,6 +130,5 @@ td{padding:15px 10px;border-bottom:1px solid var(--line);vertical-align:top}.cli
 /* AWS PROOF UPDATE 2 */
 .aws-check{list-style:none;padding:0;margin:10px 0}
 .aws-check li{padding:10px 12px;border-radius:12px;margin:8px 0;background:rgba(245,214,123,.14);line-height:1.5}
-/* 【entity-AWS¦canonical_name=AWS】 TAG FIX */
-.【entity-aws¦canonical_name=AWS】-tag{display:block;width:fit-content;margin-top:12px}
 .arch-arrow{margin:0 2px}
+.aws-tag{display:block;width:fit-content;margin-top:12px}

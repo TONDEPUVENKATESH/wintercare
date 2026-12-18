@@ -128,7 +128,17 @@ function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState('')
   <label>Password</label><input type="password" value={pw} onChange={e=>setPw(e.target.value)}/>
   <button className="btn btn-lg" style={{marginTop:16}}>Login as NGO</button></form>
   <small>ngo@wintercare.in / demo123 • In production: AWS Cognito</small></div></div><Foot/></>;
- const rank={Urgent:0,High:1,Medium:2};
+ if(sel) return <div className="layout"><aside className="side"><Link className="logo" to="/">Winter<span>Care</span></Link><p><small>Hope Foundation • Hyderabad</small></p><button className="side-link" onClick={()=>setSel(null)}>← Back to reports</button><Link to="/shelters">🏠 Shelters</Link><Link to="/aws-proof">☁ AWS Proof</Link><button className="btn btn-ghost" onClick={()=>{setSel(null);setU(null)}}>Logout</button></aside>
+ <main className="main"><button className="btn btn-ghost" onClick={()=>setSel(null)}>← Back</button>
+ <div className="card detail"><h2 className="serif">{sel.id} — {sel.person}</h2>
+ <p>{sel.location} • {sel.city} • {sel.need} • {sel.urgency} • <span className={'pill '+sel.status}>{sel.status}</span></p>
+ {sel.photo&&<img src={sel.photo} alt="" className="detail-img"/>}
+ <p><b>Timeline:</b> {[...new Map((sel.timeline||[]).map(t=>[t.status,t])).values()].map(t=>t.status+' — '+ago(t.at)).join(' → ')}</p>
+ <div className="row"><button className="btn" onClick={()=>act(sel.id,'claim')}>Claim report</button>
+ <button className="btn btn-ghost" onClick={()=>act(sel.id,'Help On Way')}>Mark Help On Way</button>
+ <button className="btn btn-orange" onClick={()=>act(sel.id,'Resolved')}>Mark Resolved ✓</button>
+ <a className="btn btn-ghost" target="_blank" rel="noreferrer" href={'https://www.google.com/maps/dir/?api=1&destination='+sel.lat+','+sel.lng}>📍 Directions</a></div>
+ <small>Status updates save live.</small></div></main></div>; const rank={Urgent:0,High:1,Medium:2};
  let filt=list.filter(r=>(!status||r.status===status)&&(!need||r.need===need)&&(r.location+r.id+r.need+r.person).toLowerCase().includes(q.toLowerCase()));
  filt=[...filt].sort((a,b)=>urgentFirst?((rank[a.urgency]??3)-(rank[b.urgency]??3)||b.createdAt.localeCompare(a.createdAt)):b.createdAt.localeCompare(a.createdAt));
  const unclaimed=list.filter(r=>r.status==='New').length;
@@ -146,7 +156,7 @@ function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState('')
   <button className="card stat click" onClick={()=>setSt('Resolved')}><div className="kpi">{list.filter(r=>r.status==='Resolved').length}</div><b>Resolved</b><small>Click: filter</small></button>
   <button className="card stat click" onClick={()=>setSt('New')}><div className="kpi" style={{color:'#EA580C'}}>{unclaimed}</div><b>Unclaimed — act now</b><small>Click: filter</small></button>
   <Link className="card stat click" to="/shelters"><div className="kpi">12</div><b>Shelters open</b><small>Click: view</small></Link></div>
- <div className="card dash-progress"><div className="row" style={{justifyContent:'space-between'}}><b>🎯 Tonight progress</b><small>{list.length?Math.round(list.filter(r=>r.status==='Resolved').length/list.length*100):0}% resolved</small></div><div className="progress"><span style={{width:(list.length?list.filter(r=>r.status==='Resolved').length/list.length*100:0)+'%'}}/></div><div className="row" style={{flexWrap:'wrap'}}>{['Blanket','Food','Shelter','Medical'].map(n=><button key={n} className="chip" onClick={()=>setNeed(need===n?'':n)}>{n}: {list.filter(r=>r.need===n).length}</button>)}</div></div><div className="card dash-progress"><div className="row" style={{justifyContent:'space-between'}}><b>🎯 Tonight progress</b><small>{list.length?Math.round(list.filter(r=>r.status==='Resolved').length/list.length*100):0}% resolved</small></div><div className="progress"><span style={{width:(list.length?list.filter(r=>r.status==='Resolved').length/list.length*100:0)+'%'}}/></div><div className="row" style={{flexWrap:'wrap'}}>{['Blanket','Food','Shelter','Medical'].map(n=><button key={n} className="chip" onClick={()=>setNeed(need===n?'':n)}>{n}: {list.filter(r=>r.need===n).length}</button>)}</div></div><div className="filters"><input placeholder="🔍 Search ID, person, location, need…" value={q} onChange={e=>setQ(e.target.value)}/>
+ <div className="card dash-progress"><div className="row" style={{justifyContent:'space-between'}}><b>🎯 Tonight progress</b><small>{list.length?Math.round(list.filter(r=>r.status==='Resolved').length/list.length*100):0}% resolved</small></div><div className="progress"><span style={{width:(list.length?list.filter(r=>r.status==='Resolved').length/list.length*100:0)+'%'}}/></div><div className="row" style={{flexWrap:'wrap'}}>{['Blanket','Food','Shelter','Medical'].map(n=><button key={n} className="chip" onClick={()=>setNeed(need===n?'':n)}>{n}: {list.filter(r=>r.need===n).length}</button>)}</div></div><div className="filters"><input placeholder="🔍 Search ID, person, location, need…" value={q} onChange={e=>setQ(e.target.value)}/>
  <select value={status} onChange={e=>setSt(e.target.value)}><option value="">All statuses</option><option>New</option><option>Claimed</option><option>Help On Way</option><option>Resolved</option></select>
  <select value={need} onChange={e=>setNeed(e.target.value)}><option value="">All needs</option><option>Blanket</option><option>Food</option><option>Shelter</option><option>Medical</option></select>
  <button className={'chip'+(urgentFirst?' chip-on':'')} onClick={()=>setUF(!urgentFirst)}>🔴 Urgent first</button></div>
@@ -189,6 +199,7 @@ export default function App(){return <><ScrollTop/><Routes>
  <Route path="/shelters" element={<Shelters/>}/><Route path="/dashboard" element={<Dashboard/>}/>
  <Route path="/aws-proof" element={<AwsProof/>}/><Route path="*" element={<Home/>}/>
  </Routes><SahayChat/></>}
+
 
 
 

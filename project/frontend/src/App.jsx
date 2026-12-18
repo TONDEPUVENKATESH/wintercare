@@ -2,6 +2,10 @@
 import {Routes,Route,Link,useNavigate,useLocation} from 'react-router-dom';
 import {MapContainer,TileLayer,Marker,Popup} from 'react-leaflet'; import L from 'leaflet'; import 'leaflet/dist/leaflet.css';
 import SahayChat from './components/SahayChat.jsx';
+import LanguageSwitcher from './components/LanguageSwitcher.jsx';
+import translations from './translations.js';
+const LangCtx=React.createContext({lang:'en',setLang:()=>{}});
+const t=(lang,key)=>translations[lang]?.[key]||translations.en[key]||key;
 const API='http://localhost:4000/api';
 const api=async(p,o)=>{const r=await fetch(API+p,o); return r.json()};
 const icon=new L.Icon({iconUrl:'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',iconSize:[25,41],iconAnchor:[12,41]});
@@ -9,11 +13,11 @@ const NEEDS=[['Blanket','🧣','Warm blanket tonight'],['Food','🍲','Hot meal 
 const PHOTOS=["https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=900&q=80", "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&q=80", "https://images.unsplash.com/photo-1593113598332-cd288d649433?w=900&q=80", "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=900&q=80", "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=900&q=80", "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=900&q=80", "https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=900&q=80", "https://images.unsplash.com/photo-1524069290683-0457abfe42c3?w=900&q=80", "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=900&q=80", "https://images.unsplash.com/photo-1542810634-71277d95dcbb?w=900&q=80", "https://images.unsplash.com/photo-1594708767771-a7502209ff51?w=900&q=80", "https://images.unsplash.com/photo-1609220136736-443140cffec6?w=900&q=80"];
 const photoFor=s=>PHOTOS[Math.abs([...String(s.id||s.name)].reduce((a,c)=>a+c.charCodeAt(0),0))%PHOTOS.length];
 function ago(d){const s=(Date.now()-new Date(d))/1000; if(s<3600) return Math.max(1,Math.round(s/60))+' mins ago'; if(s<86400) return Math.round(s/3600)+' hrs ago'; if(s<172800) return 'Yesterday'; return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
-function Top(){const loc=useLocation(); const [theme,setTheme]=useState(()=>localStorage.getItem('wc-theme')||'dark'); useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem('wc-theme',theme)},[theme]); const on=p=>loc.pathname===p?'nav-on':'';
+function Top(){const loc=useLocation(); const {lang,setLang}=React.useContext(LangCtx); const [theme,setTheme]=useState(()=>localStorage.getItem('wc-theme')||'dark'); useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem('wc-theme',theme)},[theme]); const on=p=>loc.pathname===p?'nav-on':'';
  return <><div className="alert-strip">🌡️ Cold wave tonight — KPHB 11°C • Delhi 9°C • Vijayawada 14°C &nbsp;•&nbsp; <Link to="/shelters">Find a warm place →</Link></div>
  <header className="top"><Link className="logo" to="/">Winter<span>Care</span></Link>
- <nav className="nav"><Link className={on('/report')} to="/report">Report Help</Link><Link className={on('/shelters')} to="/shelters">Find Shelter</Link><Link className={on('/dashboard')} to="/dashboard">NGO Dashboard</Link><Link className={on('/aws-proof')} to="/aws-proof">AWS Proof</Link></nav>
- <div className="row"><button className="theme-btn" onClick={()=>setTheme(theme==='dark'?'light':'dark')}>{theme==='dark'?'☀️ Light':'🌙 Dark'}</button><Link className="btn btn-orange" to="/report">Report someone in need →</Link></div></header></>}
+ <nav className="nav"><Link className={on('/report')} to="/report">{t(lang,'reportHelp')}</Link><Link className={on('/shelters')} to="/shelters">{t(lang,'findShelter')}</Link><Link className={on('/dashboard')} to="/dashboard">{t(lang,'dashboard')}</Link><Link className={on('/aws-proof')} to="/aws-proof">{t(lang,'awsProof')}</Link></nav>
+ <div className="row"><LanguageSwitcher lang={lang} setLang={setLang}/><button className="theme-btn" onClick={()=>setTheme(theme==='dark'?'light':'dark')}>{theme==='dark'?'☀️ Light':'🌙 Dark'}</button><Link className="btn btn-orange" to="/report">{t(lang,'reportSomeone')}</Link></div></header></>}
 function Foot(){return <footer className="foot"><div className="wrap foot-in"><div><div className="logo">Winter<span>Care</span></div><p>Winter help, in your language, in 30 seconds.</p></div>
  <div><b>Help</b><Link to="/report">Report help</Link><Link to="/shelters">Find shelter</Link><Link to="/dashboard">NGO login</Link></div>
  <div><b>Cities</b><span>Hyderabad</span><span>Vijayawada</span><span>Delhi</span></div>
@@ -224,11 +228,12 @@ function AwsProof(){const [h,setH]=useState(null); const [err,setErr]=useState('
   <div className="card aws-card"><b>Jayadhar</b><div className="aws-name">Sahay + Docs</div><small>SNS, Bedrock, documentation</small></div>
  </section>
  </div><Foot/></>}function ScrollTop(){const loc=useLocation(); useEffect(()=>{window.scrollTo(0,0)},[loc.pathname]); return null}
-export default function App(){useEffect(()=>{document.documentElement.dataset.theme=localStorage.getItem('wc-theme')||'dark'},[]);return <><ScrollTop/><Routes>
+export default function App(){useEffect(()=>{document.documentElement.dataset.theme=localStorage.getItem('wc-theme')||'dark'},[]);const [lang,setLang]=useState(()=>localStorage.getItem('wc-lang')||'en'); useEffect(()=>{localStorage.setItem('wc-lang',lang)},[lang]); return <LangCtx.Provider value={{lang,setLang}}><ScrollTop/><Routes>
  <Route path="/" element={<Home/>}/><Route path="/report" element={<Report/>}/>
  <Route path="/shelters" element={<Shelters/>}/><Route path="/dashboard" element={<Dashboard/>}/>
  <Route path="/aws-proof" element={<AwsProof/>}/><Route path="*" element={<Home/>}/>
- </Routes><SahayChat/></>}
+ </Routes><SahayChat/></LangCtx.Provider>}
+
 
 
 

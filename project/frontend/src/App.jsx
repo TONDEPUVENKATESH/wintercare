@@ -177,28 +177,38 @@ function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState('')
  <button className="btn btn-orange" onClick={()=>act(sel.id,'Resolved')}>Mark Resolved ✓</button></div>
  <small>Status updates save live. Refresh shows the new status.</small></div>}
  </main></div>}
-function AwsProof(){const [h,setH]=useState({}); useEffect(()=>{api('/health').then(setH).catch(()=>{})},[]);
- const rows=[['🌐 Frontend','S3 + CloudFront','wintercare-frontend → CloudFront distribution'],
- ['⚡ Backend','Lambda + API Gateway','wintercare-api'],
- ['🗄️ Database','DynamoDB','Reports, Shelters, Users tables'],
+function AwsProof(){const [h,setH]=useState(null); const [err,setErr]=useState(''); const [at,setAt]=useState('');
+ const check=()=>{setH(null);setErr(''); const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),4000);
+  fetch('http://localhost:4000/api/health',{signal:ctl.signal}).then(r=>r.json()).then(d=>{clearTimeout(t);setH(d);setAt(new Date().toLocaleTimeString())}).catch(()=>{clearTimeout(t);setErr('Backend offline — start: cd project/backend && npm run dev');setAt(new Date().toLocaleTimeString())})};
+ useEffect(check,[]);
+ const rows=[['🌐 Frontend','S3 + CloudFront','wintercare-frontend bucket, fast delivery in 3 cities'],
+ ['⚡ Backend','Lambda + API Gateway','wintercare-api, report submit + dashboard actions'],
+ ['🗄 Database','DynamoDB','Reports, Shelters, Users tables'],
  ['📸 Photos','S3','wintercare-report-photos, presigned upload'],
- ['📩 Alerts','SNS','wintercare-new-report-alerts'],
- ['🔐 NGO Login','Cognito','wintercare-ngo-pool'],
- ['🤖 Sahay AI','Bedrock + Translate','8 languages, voice + WhatsApp + Telegram']];
- return <><Top/><div className="wrap"><h1 className="serif">AWS Proof — for judges</h1>
- <p className="hero-sub">Production connects to real AWS. Locally the same names run on JSON fallback so the demo never fails.</p>
- <div className="card" style={{marginBottom:16}}><b>Backend status:</b> {h.ok?'✅ Live — '+h.service:'⏳ Checking…'}
- {h.lastSnsAlert&&<><br/><small>Last SNS alert: {h.lastSnsAlert.message}</small></>}</div>
- <section className="grid3">{rows.map(([t,a,d])=><div key={t} className="card aws-card"><b>{t}</b><div className="aws-name">{a}</div><small>{d}</small></div>)}</section>
- <div className="card" style={{marginTop:16}}><h3>Architecture</h3>
- <p className="arch">Browser → CloudFront → S3 frontend → API Gateway → Lambda → DynamoDB / S3 / SNS → Cognito for NGOs → Bedrock for Sahay</p></div>
- </div><Foot/></>}
-function ScrollTop(){const loc=useLocation(); useEffect(()=>{window.scrollTo(0,0)},[loc.pathname]); return null}
+ ['📩 Alerts','SNS','wintercare-new-report-alerts to nearby NGOs'],
+ ['🔐 NGO Login','Cognito','wintercare-ngo-pool, only verified NGOs'],
+ ['🤖 Sahay AI','Bedrock + Translate','8 languages, sweet voice, same-language replies'],
+ ['📍 Location','GPS + Maps','Accurate lat/lng, one-tap directions to shelter']];
+ const flow=['📱 Citizen report','🌐 CloudFront','⚡ API Gateway','λ Lambda','🗄 DynamoDB','📩 SNS alert','🏠 NGO dashboard','✅ Resolved'];
+ return <><Top/><div className="wrap"><p className="eyebrow">WINTER HACKS • TEAM QUANTUM X</p>
+ <h1 className="serif">AWS Proof — for judges</h1>
+ <p className="hero-sub">Architecture ready for AWS deployment. Local demo runs the same flow on JSON fallback, so the demo never fails.</p>
+ <div className="card aws-status"><div><b>Backend status:</b> {h?'✅ Live — '+(h.service||'wintercare-api'):err?'⚠ '+err:'⏳ Checking…'}
+ {at&&<><br/><small>Last checked: {at}</small></>}
+ {h&&h.lastSnsAlert&&<><br/><small>Last SNS alert: {h.lastSnsAlert.message}</small></>}</div>
+ <button className="btn btn-ghost" onClick={check}>↻ Refresh status</button></div>
+ <section className="grid3">{rows.map(([t,a2,d])=><div key={t} className="card aws-card"><b>{t}</b><div className="aws-name">{a2}</div><small>{d}</small><span className="aws-tag">Architecture ready</span></div>)}</section>
+ <div className="card" style={{marginTop:16}}><h3>How one report travels</h3>
+ <div className="arch-flow">{flow.map((x,i)=><span key={x}><span className="arch-chip">{x}</span>{i<flow.length-1&&<span className="arch-arrow">→</span>}</span>)}</div>
+ <p><small>Report in 30 seconds → NGO alerted → volunteer claims → help reaches → resolved. Sahay helps in the citizen's own language at every step.</small></p></div>
+ </div><Foot/></>}function ScrollTop(){const loc=useLocation(); useEffect(()=>{window.scrollTo(0,0)},[loc.pathname]); return null}
 export default function App(){return <><ScrollTop/><Routes>
  <Route path="/" element={<Home/>}/><Route path="/report" element={<Report/>}/>
  <Route path="/shelters" element={<Shelters/>}/><Route path="/dashboard" element={<Dashboard/>}/>
  <Route path="/aws-proof" element={<AwsProof/>}/><Route path="*" element={<Home/>}/>
  </Routes><SahayChat/></>}
+
+
 
 
 

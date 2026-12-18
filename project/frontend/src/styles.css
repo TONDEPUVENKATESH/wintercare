@@ -132,3 +132,11 @@ td{padding:15px 10px;border-bottom:1px solid var(--line);vertical-align:top}.cli
 .aws-check li{padding:10px 12px;border-radius:12px;margin:8px 0;background:rgba(245,214,123,.14);line-height:1.5}
 .arch-arrow{margin:0 2px}
 .aws-tag{display:block;width:fit-content;margin-top:12px}
+/* DASHBOARD LIGHT THEME FIX */
+[data-theme="light"] .side{background:#FFFDF7;color:#1C1917}
+[data-theme="light"] .side .logo{color:#1C1917}
+[data-theme="light"] .side a,[data-theme="light"] .side-link{color:#44403C}
+[data-theme="light"] .side a:hover,[data-theme="light"] .side-link:hover{background:#F3EAD3;color:#14532D}
+[data-theme="light"] .side a.active,[data-theme="light"] .side-link.active{background:#14532D;color:#fff}
+[data-theme="light"] .side-alert{background:#FAF3DF;color:#1C1917}
+[data-theme="light"] .layout{background:#FAF6EE}

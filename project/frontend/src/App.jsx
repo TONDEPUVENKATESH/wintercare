@@ -224,11 +224,12 @@ function AwsProof(){const [h,setH]=useState(null); const [err,setErr]=useState('
   <div className="card aws-card"><b>Jayadhar</b><div className="aws-name">Sahay + Docs</div><small>SNS, Bedrock, documentation</small></div>
  </section>
  </div><Foot/></>}function ScrollTop(){const loc=useLocation(); useEffect(()=>{window.scrollTo(0,0)},[loc.pathname]); return null}
-export default function App(){return <><ScrollTop/><Routes>
+export default function App(){useEffect(()=>{document.documentElement.dataset.theme=localStorage.getItem('wc-theme')||'dark'},[]);return <><ScrollTop/><Routes>
  <Route path="/" element={<Home/>}/><Route path="/report" element={<Report/>}/>
  <Route path="/shelters" element={<Shelters/>}/><Route path="/dashboard" element={<Dashboard/>}/>
  <Route path="/aws-proof" element={<AwsProof/>}/><Route path="*" element={<Home/>}/>
  </Routes><SahayChat/></>}
+
 
 
 

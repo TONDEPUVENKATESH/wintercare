@@ -14,9 +14,9 @@ const session=new Map();
 function S(id){if(!session.has(id))session.set(id,{});return session.get(id)}
 function R(lang){ return REPLIES[lang]||REPLIES.en; }
 export async function handleMessage({userId='guest',channel='web',text='',language='',location=null,imageUrl='',audioUrl=''}={}){
-  let lang=language||userLang.get(userId)||detectLang(text);
-  if(language) userLang.set(userId,language);
-  else userLang.set(userId,lang);
+  const detected=detectLang(text); let lang=detected!=='en'?detected:(language||userLang.get(userId)||detected);
+  userLang.set(userId,lang);
+  
   let t=(text||'').trim(); const scriptTe=/[\u0C00-\u0C7F]/.test(t);
   t=t.replace(/అమీర్‌పేట్|అమీర్పేట్/g,'Ameerpet').replace(/కూకట్పల్లి/g,'Kukatpally').replace(/విజయవాడ/g,'Vijayawada').replace(/ఢిల్లీ/g,'Delhi').replace(/మాధాపూర్/g,'Madhapur').replace(/దిల్సుఖ్నగర్/g,'Dilsukhnagar').replace(/సికింద్రాబాద్/g,'Secunderabad').replace(/దుప్పటి|కంబళి/g,'blanket').replace(/భోజనం|అన్నం/g,'food').replace(/షెల్టర్/g,'shelter').replace(/వైద్యం|మందు/g,'medical').replace(/కావాలి/g,'kavali').replace(/నాకు/g,'naaku').replace(/సహాయం/g,'help');
   const lower=t.toLowerCase();
@@ -145,6 +145,7 @@ export async function handleMessage({userId='guest',channel='web',text='',langua
   if(/hi|hello|hey|namaste|vanakkam|namaskar/.test(lower)) return {lang, reply: LANGS[lang]?.welcome||LANGS.en.welcome, cards:[]};
   return {lang, reply: LANGS[lang]?.welcome||LANGS.en.welcome, cards:[], quickReplies: LANGS[lang]?.chips||LANGS.en.chips};
 }
+
 
 
 

@@ -1,9 +1,9 @@
-import translations from './translations.js';
-import React,{useEffect,useState} from 'react'; import {Routes,Route,Link,useNavigate,useParams} from 'react-router-dom';
-import Chatbot from './components/Chatbot.jsx';
-import LanguageSwitcher from './components/LanguageSwitcher.jsx';
-import {MapContainer,TileLayer,Marker,Popup} from 'react-leaflet'; import L from 'leaflet';
-const API='http://localhost:4000/api'; const api=async(p,o)=>{const r=await fetch(API+p,o); return r.json()};
+import translations from './translations.js';import React,{useEffect,useState} from 'react';
+import {Routes,Route,Link,useNavigate,useLocation} from 'react-router-dom';
+import {MapContainer,TileLayer,Marker,Popup} from 'react-leaflet'; import L from 'leaflet'; import 'leaflet/dist/leaflet.css';
+import SahayChat from './components/SahayChat.jsx';
+const API='http://localhost:4000/api';
+const api=async(p,o)=>{const r=await fetch(API+p,o); return r.json()};
 const icon=new L.Icon({iconUrl:'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',iconSize:[25,41],iconAnchor:[12,41]});
 const t = (lang, key) =>
   translations[lang]?.[key] || translations.en[key] || key;
@@ -62,23 +62,43 @@ function Dashboard({ lang, setLang }){const [list,setL]=useState([]); const [q,s
  <div className="card" style={{marginTop:14,padding:0,overflow:'auto'}}><table><thead><tr><th>Report ID</th><th>Person / Location</th><th>Need</th><th>Urgency</th><th>Status</th><th>Assigned NGO</th><th>Time</th><th>Action</th></tr></thead><tbody>{filt.map(r=><tr key={r.id}><td><b>{r.id}</b></td><td>{r.person}<br/><small>{r.location}</small></td><td>{r.need}</td><td>{r.urgency}</td><td><span className={"pill "+r.status}>{r.status}</span></td><td>{r.assignedTo}</td><td>{new Date(r.createdAt).toLocaleString('en-IN')}</td><td><button className="btn" onClick={()=>setSel(r)}>Open →</button></td></tr>)}</tbody></table></div>
  {sel&&<div className="card" style={{marginTop:16}}><h3>{sel.id} — {sel.person}</h3><p>{sel.location} • {sel.city} • {sel.need} • {sel.urgency}</p><img src={sel.photo} style={{width:320,borderRadius:8}}/><p><b>Timeline:</b> {sel.timeline?.map(t=>`${t.status} — ${new Date(t.at).toLocaleString('en-IN')}`).join(' → ')}</p><div style={{display:'flex',gap:8}}><button className="btn" onClick={()=>act(sel.id,'claim')}>Claim report</button><button className="btn btn-ghost" onClick={()=>act(sel.id,'Help On Way')}>Mark Help On Way</button><button className="btn btn-orange" onClick={()=>act(sel.id,'Resolved')}>Mark Resolved</button></div><p style={{fontSize:12}}>Status updates save live. Refresh shows the new status in the table.</p></div>}
  </main></div>}
-function AwsProof({ lang, setLang }){const [h,setH]=useState({}); useEffect(()=>{api('/health').then(setH)},[]); return <><Top lang={lang} setLang={setLang}/><div className="wrap"><h1 className="serif">AWS Proof — for judges</h1><p>This page is shown in the demo video. In production these connect to real AWS; locally they run on the JSON fallback with the same table / bucket names.</p><div className="card"><table><tbody><tr><td><b>Frontend</b></td><td>S3 + CloudFront — wintercare-frontend (S3) → CloudFront distribution</td></tr><tr><td><b>Backend</b></td><td>AWS Lambda + API Gateway — wintercare-api</td></tr><tr><td><b>DynamoDB</b></td><td>Reports, Shelters, Users</td></tr><tr><td><b>S3 Photos</b></td><td>wintercare-report-photos — presigned upload</td></tr><tr><td><b>SNS</b></td><td>wintercare-new-report-alerts</td></tr><tr><td><b>Cognito</b></td><td>wintercare-ngo-pool — NGO login</td></tr><tr><td><b>Last SNS alert</b></td><td>{h.lastSnsAlert?.message} • {h.lastSnsAlert?.at}</td></tr></tbody></table></div><div className="card" style={{marginTop:14}}><h3>Architecture</h3><p>Browser → CloudFront → S3 (frontend) → API Gateway → Lambda → DynamoDB / S3 / SNS → Cognito auth for NGOs. See <code>/aws/architecture.md</code> for Mermaid diagram.</p></div></div></>}
+function AwsProof(){const [h,setH]=useState(null); const [err,setErr]=useState(''); const [at,setAt]=useState('');
+ const check=()=>{setH(null);setErr(''); const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),4000);
+  fetch('http://localhost:4000/api/health',{signal:ctl.signal}).then(r=>r.json()).then(d=>{clearTimeout(t);setH(d);setAt(new Date().toLocaleTimeString())}).catch(()=>{clearTimeout(t);setErr('Backend offline — start: cd project/backend && npm run dev');setAt(new Date().toLocaleTimeString())})};
+ useEffect(check,[]);
+ const rows=[['🌐 Frontend','S3 + CloudFront','wintercare-frontend bucket, fast delivery in 3 cities'],
+ ['⚡ Backend','Lambda + API Gateway','wintercare-api, report submit + dashboard actions'],
+ ['🗄 Database','DynamoDB','Reports, Shelters, Users tables'],
+ ['📸 Photos','S3','wintercare-report-photos, presigned upload'],
+ ['📩 Alerts','SNS','wintercare-new-report-alerts to nearby NGOs'],
+ ['🔐 NGO Login','Cognito','wintercare-ngo-pool, only verified NGOs'],
+ ['🤖 Sahay AI','Bedrock + Translate','8 languages, sweet voice, same-language replies'],
+ ['📍 Location','GPS + Maps','Accurate lat/lng, one-tap directions to shelter']];
+ const flow=['📱 Citizen report','🌐 CloudFront','⚡ API Gateway','λ Lambda','🗄 DynamoDB','📩 SNS alert','🏠 NGO dashboard','✅ Resolved'];
+ return <><Top/><div className="wrap"><p className="eyebrow">WINTER HACKS • TEAM QUANTUM X</p>
+ <h1 className="serif">AWS Proof — for judges</h1>
+ <p className="hero-sub">Architecture ready for AWS deployment. Local demo runs the same flow on JSON fallback, so the demo never fails.</p>
+ <div className="card aws-status"><div><b>Backend status:</b> {h?'✅ Live — '+(h.service||'wintercare-api'):err?'⚠ '+err:'⏳ Checking…'}
+ {at&&<><br/><small>Last checked: {at}</small></>}
+ {h&&h.lastSnsAlert&&<><br/><small>Last SNS alert: {h.lastSnsAlert.message}</small></>}</div>
+ <button className="btn btn-ghost" onClick={check}>↻ Refresh status</button></div>
+ <section className="grid3">{rows.map(([t,a2,d])=><div key={t} className="card aws-card"><b>{t}</b><div className="aws-name">{a2}</div><small>{d}</small><span className="aws-tag">Architecture ready</span></div>)}</section>
+ <div className="card" style={{marginTop:16}}><h3>How one report travels</h3>
+ <div className="arch-flow">{flow.map((x,i)=><span key={x}><span className="arch-chip">{x}</span>{i<flow.length-1&&<span className="arch-arrow">→</span>}</span>)}</div>
+ <p><small>Report in 30 seconds → NGO alerted → volunteer claims → help reaches → resolved. Sahay helps in the citizen's own language at every step.</small></p></div>
+ </div><Foot/></>}function ScrollTop(){const loc=useLocation(); useEffect(()=>{window.scrollTo(0,0)},[loc.pathname]); return null}
+export default function App(){return <><ScrollTop/><Routes>
+ <Route path="/" element={<Home/>}/><Route path="/report" element={<Report/>}/>
+ <Route path="/shelters" element={<Shelters/>}/><Route path="/dashboard" element={<Dashboard/>}/>
+ <Route path="/aws-proof" element={<AwsProof/>}/><Route path="*" element={<Home/>}/>
+ </Routes><SahayChat/></>}
 
-export default function App() {
-  const [lang, setLang] = React.useState('en');
 
-  return (
-    <>
-      <Routes>
-        <Route path="/" element={<Home lang={lang} setLang={setLang}/>}/>
-        <Route path="/report" element={<Report lang={lang} setLang={setLang}/>}/>
-        <Route path="/shelters" element={<Shelters lang={lang} setLang={setLang}/>}/>
-        <Route path="/dashboard" element={<Dashboard lang={lang} setLang={setLang}/>}/>
-        <Route path="/aws-proof" element={<AwsProof lang={lang} setLang={setLang}/>}/>
-        <Route path="*" element={<Home lang={lang} setLang={setLang}/>}/>
-      </Routes>
 
-      <Chatbot lang={lang}/>
-    </>
-  );
-}
+
+
+
+
+
+
+

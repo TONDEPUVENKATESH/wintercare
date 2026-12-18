@@ -1,8 +1,16 @@
-
+﻿
 import express from 'express'; import cors from 'cors'; import fs from 'fs';
 import path from 'path'; import { fileURLToPath } from 'url';
 const __dirname=path.dirname(fileURLToPath(import.meta.url));
 const app=express(); app.use(cors()); app.use(express.json({limit:'10mb'}));
+// ===== SECURITY PACK =====
+app.disable('x-powered-by');
+app.use((req,res,next)=>{res.set({'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','X-XSS-Protection':'1; mode=block','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'"});next()});
+const hits=new Map();
+app.use((req,res,next)=>{const ip=req.ip||'x';const nowMs=Date.now();const isLogin=req.path==='/api/auth/login';const limit=isLogin?10:180;const win=isLogin?600000:60000;const key=ip+(isLogin?':login':'');const arr=(hits.get(key)||[]).filter(t=>nowMs-t<win);arr.push(nowMs);hits.set(key,arr);if(arr.length>limit)return res.status(429).json({error:'Too many requests. Please wait and try again.'});next()});
+const clean=v=>typeof v==='string'?v.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<[^>]*>/g,'').slice(0,2000):Array.isArray(v)?v.map(clean):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,val])=>[k,clean(val)])):v;
+app.use((req,res,next)=>{if(req.body)req.body=clean(req.body);next()});
+// ===== END SECURITY PACK =====
 const DB=path.join(__dirname,'data.json');
 let db=JSON.parse(fs.readFileSync(DB,'utf-8'));
 const save=()=>fs.writeFileSync(DB, JSON.stringify(db,null,2));
@@ -43,3 +51,4 @@ app.post('/webhooks/telegram', async (req,res)=>{ const {telegramWebhook}=await 
 app.get('/api/aws-proof', async (req,res)=>{ res.json({services:[{name:'Amazon Bedrock (Claude/Nova)',status:process.env.AWS_ACCESS_KEY_ID?'Live':'Mock',lastCall:new Date().toISOString(),sample:'Sahay brain + tool calling'},{name:'Amazon Translate',status:'Mock',sample:'Telugu report -> English for NGO'},{name:'Amazon Rekognition',status:'Mock',sample:'person, outdoor, night, faces blurred'},{name:'Amazon Comprehend',status:'Mock',sample:'shivering -> HIGH urgency'},{name:'Amazon Polly',status:'Web Speech fallback',sample:'Speak reply in Telugu/Hindi'},{name:'Amazon Transcribe',status:'Web Speech fallback',sample:'Voice -> text te-IN/hi-IN'},{name:'Amazon Location',status:'Mock',sample:'KPHB -> 17.493,78.391, nearest shelter'},{name:'Amazon SNS',status:'Mock',sample:'SMS alert on HIGH urgency'},{name:'Amazon SES',status:'Mock',sample:'Daily NGO summary email'},{name:'Amazon Lex',status:'JSON export in aws/lex-bot.json',sample:'Voice intents'},{name:'DynamoDB',status:'JSON fallback locally',sample:'Reports, Shelters, Users, Chats, Reminders'}], note:'Set AWS keys in .env to switch Mock -> Live. Demo never fails.'}); });
 app.get('/api/chat-inbox', (req,res)=>res.json(db.tickets||[]));
 app.listen(4000,()=>console.log('WinterCare API on http://localhost:4000'));
+

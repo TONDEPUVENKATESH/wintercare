@@ -130,7 +130,7 @@ function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState('')
   <small>ngo@wintercare.in / demo123 • In production: AWS Cognito</small></div></div><Foot/></>;
  const rank={Urgent:0,High:1,Medium:2};
  let filt=list.filter(r=>(!status||r.status===status)&&(!need||r.need===need)&&(r.location+r.id+r.need+r.person).toLowerCase().includes(q.toLowerCase()));
- if(urgentFirst) filt=[...filt].sort((a,b)=>(rank[a.urgency]??3)-(rank[b.urgency]??3));
+ filt=[...filt].sort((a,b)=>urgentFirst?((rank[a.urgency]??3)-(rank[b.urgency]??3)||b.createdAt.localeCompare(a.createdAt)):b.createdAt.localeCompare(a.createdAt));
  const unclaimed=list.filter(r=>r.status==='New').length;
  return <div className="layout"><aside className="side"><Link className="logo" to="/">Winter<span>Care</span></Link>
  <p><small>Hope Foundation • Hyderabad</small></p>
@@ -189,4 +189,5 @@ export default function App(){return <><ScrollTop/><Routes>
  <Route path="/shelters" element={<Shelters/>}/><Route path="/dashboard" element={<Dashboard/>}/>
  <Route path="/aws-proof" element={<AwsProof/>}/><Route path="*" element={<Home/>}/>
  </Routes><SahayChat/></>}
+
 

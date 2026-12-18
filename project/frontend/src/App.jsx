@@ -116,7 +116,7 @@ function Dashboard(){const [list,setL]=useState([]); const [q,setQ]=useState('')
  const [need,setNeed]=useState(''); const [urgentFirst,setUF]=useState(true);
  const [sel,setSel]=useState(null); const [user,setU]=useState(null);
  const [email,setE]=useState('ngo@wintercare.in'); const [pw,setPw]=useState('demo123');
- const load=()=>api('/reports').then(setL).catch(()=>{}); useEffect(load,[]);
+ const load=()=>api('/reports').then(setL).catch(()=>{}); useEffect(()=>{load()},[]);
  const login=async e=>{e.preventDefault(); const r=await api('/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pw})});
   if(r.ok) setU(r.user); else alert(r.error||'Login failed')};
  const act=async(id,action)=>{if(action==='claim') await api('/reports/'+id+'/claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ngo:'Hope Foundation'})});
@@ -183,7 +183,8 @@ function AwsProof(){const [h,setH]=useState({}); useEffect(()=>{api('/health').t
  <div className="card" style={{marginTop:16}}><h3>Architecture</h3>
  <p className="arch">Browser → CloudFront → S3 frontend → API Gateway → Lambda → DynamoDB / S3 / SNS → Cognito for NGOs → Bedrock for Sahay</p></div>
  </div><Foot/></>}
-export default function App(){return <><Routes>
+function ScrollTop(){const loc=useLocation(); useEffect(()=>{window.scrollTo(0,0)},[loc.pathname]); return null}
+export default function App(){return <><ScrollTop/><Routes>
  <Route path="/" element={<Home/>}/><Route path="/report" element={<Report/>}/>
  <Route path="/shelters" element={<Shelters/>}/><Route path="/dashboard" element={<Dashboard/>}/>
  <Route path="/aws-proof" element={<AwsProof/>}/><Route path="*" element={<Home/>}/>

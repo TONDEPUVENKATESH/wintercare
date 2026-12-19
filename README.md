@@ -9,7 +9,7 @@ Demo flow: Home → Report Help → NGO Dashboard (Claim → Help On Way → Res
 | Member | Role | Branch |
 |---|---|---|
 | Tondepu Venkatesh | Team Lead, Sahay Bot + Backend + AWS | venkatesh/backend |
-| Abhinav Chary | Frontend, Translations + Mobile | abhinav/frontend |
+| Peddigari Abhinav | Frontend, Translations + Mobile | abhinav/frontend |
 | Pampari Nagaraju | NGO Dashboard + Maps | nagaraju/dashboard |
 | Jayadhar | Docs + Testing | jayadhar/docs-testing |
 

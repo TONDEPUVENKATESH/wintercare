@@ -13,7 +13,7 @@ import LanguageSwitcher from "./components/LanguageSwitcher.jsx";
 import translations from "./translations.js";
 const LangCtx = React.createContext({ lang: "en", setLang: () => {} });
 const t = (lang, key) => translations[lang]?.[key] || translations.en[key] || key;
-const API = "http://localhost:4000/api";
+const API = import.meta.env.VITE_API_URL || "http://localhost:4000/api";
 const api = async (p, o) => {
   const r = await fetch(API + p, o);
   return r.json();
@@ -629,18 +629,14 @@ function Shelters() {
               {t}
             </button>
           ))}
+          <button className="chip" style={{background:"#EA580C",color:"#fff",fontWeight:800}} onClick={nearMe}>📍 Near me — nearest first</button>
         </div>
         <p>
           <small>
             {filt.length} places • {pos ? "sorted by nearest to you" : "sorted by most places left"}
           </small>
         </p>
-        <div className="row">
-          <button className="btn btn-orange" onClick={nearMe}>
-            📍 Near me — nearest first
-          </button>
-          {pos && <small>✅ Location set</small>}
-        </div>
+        {pos && <p><small>✅ Location set, nearest first</small></p>}
         <div className="grid3">
           {filt.map((s) => (
             <div key={s.id} className="card shelter-card">
@@ -675,12 +671,13 @@ function Shelters() {
                 >
                   Directions →
                 </a>
+                <button className="btn btn-ghost" onClick={()=>{const u="https://www.google.com/maps/dir/?api=1&destination="+s.lat+","+s.lng; if(navigator.share) navigator.share({title:s.name,text:s.name+" - "+s.address,url:u}); else {navigator.clipboard?.writeText(u); alert("Location link copied");}}}>Share</button>
               </div>
             </div>
           ))}
         </div>
         {filt.length === 0 && (
-          <div className="card">No places match. Try another city or clear search.</div>
+          <div className="card">No places match. <button className="btn" onClick={()=>{setQ("");setCity("All");setType("All");}}>Clear filters</button></div>
         )}
         <div className="card" style={{ marginTop: 20 }}>
           <h3>Map</h3>
@@ -1213,7 +1210,7 @@ function AwsProof() {
     setErr("");
     const ctl = new AbortController();
     const t = setTimeout(() => ctl.abort(), 4000);
-    fetch("http://localhost:4000/api/health", { signal: ctl.signal })
+    fetch(API + "/health", { signal: ctl.signal })
       .then((r) => r.json())
       .then((d) => {
         clearTimeout(t);
@@ -1228,11 +1225,11 @@ function AwsProof() {
   };
   useEffect(() => {
     check();
-    fetch("http://localhost:4000/api/aws-proof")
+    fetch(API + "/aws-proof")
       .then((r) => r.json())
       .then((d) => setSvc(d.services || []))
       .catch(() => {});
-    fetch("http://localhost:4000/api/stats")
+    fetch(API + "/stats")
       .then((r) => r.json())
       .then(setSt)
       .catch(() => {});
@@ -1501,7 +1498,7 @@ export default function App() {
         <Route path="/team" element={<Team />} />
         <Route path="*" element={<Home />} />
       </Routes>
-      <SahayChat />
+      <button aria-label="Back to top" onClick={()=>window.scrollTo({top:0,behavior:"smooth"})} style={{position:"fixed",left:16,bottom:16,zIndex:60,width:44,height:44,borderRadius:"50%",border:0,background:"#16324F",color:"#fff",fontWeight:800,cursor:"pointer"}}>↑</button><SahayChat/>
     </LangCtx.Provider>
   );
 }

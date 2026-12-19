@@ -106,7 +106,7 @@ export default function SahayChat() {
     setInp("");
     setTyping(true);
     try {
-      const r = await fetch("http://localhost:4000/api/sahay/chat", {
+      const r = await fetch((import.meta.env.VITE_API_URL || "http://localhost:4000/api") + "/sahay/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ userId: userId.current, text, language: useLang }),

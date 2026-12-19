@@ -9,7 +9,7 @@ const t=(lang,key)=>translations[lang]?.[key]||translations.en[key]||key;
 const API='http://localhost:4000/api';
 const api=async(p,o)=>{const r=await fetch(API+p,o); return r.json()};
 const icon=new L.Icon({iconUrl:'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',iconSize:[25,41],iconAnchor:[12,41]});
- const statusColors = {
+const statusColors = {
   'New': '#dc2626',
   'Claimed': '#f97316',
   'Help On Way': '#2563eb',
@@ -38,11 +38,11 @@ function Top(){const loc=useLocation(); const {lang,setLang}=React.useContext(La
  <header className="top"><Link className="logo" to="/">Winter<span>Care</span></Link>
  <nav className="nav"><Link className={on('/report')} to="/report">{t(lang,'reportHelp')}</Link><Link className={on('/shelters')} to="/shelters">{t(lang,'findShelter')}</Link><Link className={on('/dashboard')} to="/dashboard">{t(lang,'dashboard')}</Link><Link className={on('/aws-proof')} to="/aws-proof">{t(lang,'awsProof')}</Link></nav>
  <div className="row"><LanguageSwitcher lang={lang} setLang={setLang}/><button className="theme-btn" onClick={()=>setTheme(theme==='dark'?'light':'dark')}>{theme==='dark'?'☀️ Light':'🌙 Dark'}</button><Link className="btn btn-orange" to="/report">{t(lang,'reportSomeone')}</Link></div></header></>}
-function Foot(){return <footer className="foot"><div className="wrap foot-in"><div><div className="logo">Winter<span>Care</span></div><p>Winter help, in your language, in 30 seconds.</p></div>
+function Foot(){return <footer className="foot"><div className="wrap foot-in"><div><Link className="logo" to="/">Winter<span>Care</span></Link><p>Winter help, in your language, in 30 seconds.</p></div>
  <div><b>Help</b><Link to="/report">Report help</Link><Link to="/shelters">Find shelter</Link><Link to="/dashboard">NGO login</Link></div>
- <div><b>Cities</b><span>Hyderabad</span><span>Vijayawada</span><span>Delhi</span></div>
- <div><b>Emergency</b><span>Ambulance: 108</span><span>Emergency: 112</span><span>Sahay: chat below ↓</span></div></div>
- <div className="foot-base">Winter Hacks 2026 • Team Quantum X • Built on AWS</div></footer>}
+ <div><b>Cities</b><Link to="/shelters?city=Hyderabad">Hyderabad</Link><Link to="/shelters?city=Vijayawada">Vijayawada</Link><Link to="/shelters?city=Delhi">Delhi</Link></div>
+ <div><b>Emergency</b><a href="tel:108">Ambulance: 108</a><a href="tel:112">Emergency: 112</a><a href="#" onClick={e=>{e.preventDefault();window.dispatchEvent(new Event('open-sahay'))}}>Sahay: chat below ↓</a></div></div>
+ <div className="foot-base">Winter Hacks 2026 • <Link to="/team">Team Quantum X</Link> • <Link to="/aws-proof">Built on AWS</Link></div></footer>}
 function Beds({s}){const left=s.capacity-s.filled, pct=Math.round(s.filled/s.capacity*100);
  return <><div className="beds-row"><b>{left} places left</b><small>{s.filled}/{s.capacity} filled</small></div>
  <div className="bar"><div style={{width:pct+'%',background:left<=5?'#EA580C':'#14532D'}}/></div></>}
@@ -267,7 +267,7 @@ function AwsProof(){const {lang}=React.useContext(LangCtx); const [svc,setSvc]=u
  ['🤖 Sahay AI','Bedrock + Translate','8 languages, sweet voice, same-language replies'],
  ['📍 Location','GPS + Maps','Accurate lat/lng, one-tap directions to shelter']];
  const flow=['📱 Citizen report','🌐 CloudFront','⚡ API Gateway','λ Lambda','🗄 DynamoDB','📩 SNS alert','🏠 NGO dashboard','✅ Resolved'];
- return <><Top lang={lang} setLang={setLang}/><div className="wrap"><p className="eyebrow">WINTER HACKS • TEAM QUANTUM X</p>
+ return <><Top/><div className="wrap"><p className="eyebrow">WINTER HACKS • TEAM QUANTUM X</p>
  <h1 className="serif">AWS Proof — for judges</h1>
  <p className="hero-sub">Architecture ready for AWS deployment. Local demo runs the same flow on JSON fallback, so the demo never fails.</p>
  <div className="card aws-status"><div><b>Backend status:</b> {h?'✅ Live — '+(h.service||'wintercare-api'):err?'⚠ '+err:'⏳ Checking…'}
@@ -278,39 +278,100 @@ function AwsProof(){const {lang}=React.useContext(LangCtx); const [svc,setSvc]=u
  <div className="card" style={{marginTop:16}}><h3>How one report travels</h3>
  <div className="arch-flow">{flow.map((x,i)=><span key={x}><span className="arch-chip">{x}</span>{i<flow.length-1&&<span className="arch-arrow">→</span>}</span>)}</div>
  <p><small>Report in 30 seconds → NGO alerted → volunteer claims → help reaches → resolved. Sahay helps in the citizen's own language at every step.</small></p></div>
- </div></>}
+ <h2 className="serif sec">Live demo numbers</h2>
+ <section className="grid4">
+  <div className="card stat"><div className="kpi">{st.reportsToday??'—'}</div><b>{t(lang,'reportsToday')}</b><small>Across 3 cities</small></div>
+  <div className="card stat"><div className="kpi">{st.resolved??'—'}</div><b>{t(lang,'peopleHelped')}</b><small>Resolved by NGOs</small></div>
+  <div className="card stat"><div className="kpi">{st.sheltersOpen??'—'}</div><b>Shelters open</b><small>Blankets, food & beds</small></div>
+  <div className="card stat"><div className="kpi">{st.activeVolunteers??'—'}</div><b>Active volunteers</b><small>Ready to respond</small></div>
+ </section>
+
+ <h2 className="serif sec">Live service check</h2>
+ <section className="grid3">
+  {svc.map(s=><div key={s.name} className="card aws-card">
+   <b>{s.name}</b>
+   <small style={{display:'block',marginTop:6}}>{s.sample}</small>
+   <span className={'aws-tag '+(s.status==='Live'?'tag-live':s.status.includes('fallback')?'tag-fallback':'tag-ready')}>{s.status}</span>
+  </div>)}
+ </section>
+ {svc.length===0&&<p>⏳ Checking services… backend start cheyandi.</p>}
+
+ <div className="card" style={{marginTop:16}}>
+  <h3>Deployment checklist</h3>
+  <ul className="aws-check">
+   <li>✅ <b>Done:</b> Full app working — Home, Report GPS, Shelters near-me, NGO Dashboard, Sahay 8 languages</li>
+   <li>✅ <b>Done:</b> Backend API + JSON fallback, demo never fails</li>
+   <li>🟡 <b>Ready to deploy:</b> S3 + CloudFront frontend, Lambda + API Gateway backend</li>
+   <li>🟡 <b>Ready to deploy:</b> DynamoDB tables, SNS alerts, Cognito NGO login, Bedrock Sahay</li>
+   <li>⏳ <b>Waiting:</b> AWS credits / workshop account from Winter Hacks organizers</li>
+  </ul>
+ </div>
+
+ <h2 className="serif sec">Team Quantum X</h2>
+ <section className="grid4">
+  <div className="card aws-card"><b>Venkatesh</b><div className="aws-name">Backend + AWS</div><small>API, security, EC2/Lambda plan</small></div>
+  <div className="card aws-card"><b>Abhinav</b><div className="aws-name">Frontend</div><small>UI, S3 + CloudFront</small></div>
+  <div className="card aws-card"><b>Nagaraju</b><div className="aws-name">Dashboard</div><small>NGO dashboard, DynamoDB</small></div>
+  <div className="card aws-card"><b>Jayadhar</b><div className="aws-name">Sahay + Docs</div><small>SNS, Bedrock, documentation</small></div>
+ </section>
+ </div><Foot/></>}
+
+function Team(){
+ const m=[
+  ['Venkatesh Tondepu','Team Lead • Sahay Bot + Backend','🧑‍💻'],
+  ['Abhinav','Frontend • Translations + Mobile','🎨'],
+  ['Nagaraju','NGO Dashboard + Maps','📊'],
+  ['Jayadhar','Docs + Testing','🧪']
+ ];
+ return <><Top/><main className="wrap" style={{paddingTop:36,paddingBottom:50}}>
+  <p className="eyebrow">WINTER HACKS 2026</p>
+  <h1 className="hero-title">Team Quantum X</h1>
+  <p className="hero-sub">WinterCare — winter help, in your language, in 30 seconds.</p>
+  <div className="grid4" style={{marginTop:28}}>
+   {m.map(x=><div className="card" key={x[0]}>
+    <div style={{fontSize:44}}>{x[2]}</div>
+    <h3>{x[0]}</h3>
+    <p>{x[1]}</p>
+   </div>)}
+  </div>
+ </main><Foot/></>
+}
 
 function ScrollTop() {
-  const loc = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [loc.pathname]);
-  return null;
+ const loc=useLocation();
+ useEffect(()=>{
+  window.scrollTo(0,0);
+ },[loc.pathname]);
+ return null;
 }
 
 export default function App() {
-  const [lang, setLang] = useState(() => localStorage.getItem('wc-lang') || 'en');
+ const [lang,setLang]=useState(()=>localStorage.getItem('wc-lang')||'en');
 
-  useEffect(() => {
-    localStorage.setItem('wc-lang', lang);
-  }, [lang]);
+ useEffect(()=>{
+  localStorage.setItem('wc-lang',lang);
+ },[lang]);
 
-  return (
-    <LangCtx.Provider value={{ lang, setLang }}>
-      <ScrollTop />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/report" element={<Report />} />
-        <Route path="/shelters" element={<Shelters />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/aws-proof" element={<AwsProof />} />
-        <Route path="*" element={<Home />} />
-      </Routes>
-      <SahayChat />
-    </LangCtx.Provider>
-  );
+ useEffect(()=>{
+  document.documentElement.dataset.theme=localStorage.getItem('wc-theme')||'light';
+ },[]);
+
+ return (
+  <LangCtx.Provider value={{lang,setLang}}>
+   <ScrollTop/>
+   <Routes>
+    <Route path="/" element={<Home/>}/>
+    <Route path="/report" element={<Report/>}/>
+    <Route path="/shelters" element={<Shelters/>}/>
+    <Route path="/dashboard" element={<Dashboard/>}/>
+    <Route path="/aws-proof" element={<AwsProof/>}/>
+    <Route path="/team" element={<Team/>}/>
+    <Route path="*" element={<Home/>}/>
+   </Routes>
+   <SahayChat/>
+  </LangCtx.Provider>
+ );
 }
-
 
 
 

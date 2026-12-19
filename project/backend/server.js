@@ -104,6 +104,8 @@ app.get("/api/reports/:id", (req, res) => {
 });
 app.post("/api/reports", (req, res) => {
   const b = req.body || {};
+  if (!b.need || !(b.area || b.location)) return res.status(400).json({ error: 'need and area/location required' });
+  if (!['Blanket','Food','Shelter','Medical'].includes(b.need)) return res.status(400).json({ error: 'invalid need' });
   const id = "WC-" + (1042 + db.reports.length);
   const report = {
     id,

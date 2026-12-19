@@ -38,11 +38,11 @@ function Top(){const loc=useLocation(); const {lang,setLang}=React.useContext(La
  <header className="top"><Link className="logo" to="/">Winter<span>Care</span></Link>
  <nav className="nav"><Link className={on('/report')} to="/report">{t(lang,'reportHelp')}</Link><Link className={on('/shelters')} to="/shelters">{t(lang,'findShelter')}</Link><Link className={on('/dashboard')} to="/dashboard">{t(lang,'dashboard')}</Link><Link className={on('/aws-proof')} to="/aws-proof">{t(lang,'awsProof')}</Link></nav>
  <div className="row"><LanguageSwitcher lang={lang} setLang={setLang}/><button className="theme-btn" onClick={()=>setTheme(theme==='dark'?'light':'dark')}>{theme==='dark'?'☀️ Light':'🌙 Dark'}</button><Link className="btn btn-orange" to="/report">{t(lang,'reportSomeone')}</Link></div></header></>}
-function Foot(){return <footer className="foot"><div className="wrap foot-in"><div><div className="logo">Winter<span>Care</span></div><p>Winter help, in your language, in 30 seconds.</p></div>
+function Foot(){return <footer className="foot"><div className="wrap foot-in"><div><Link className="logo" to="/">Winter<span>Care</span></Link><p>Winter help, in your language, in 30 seconds.</p></div>
  <div><b>Help</b><Link to="/report">Report help</Link><Link to="/shelters">Find shelter</Link><Link to="/dashboard">NGO login</Link></div>
- <div><b>Cities</b><span>Hyderabad</span><span>Vijayawada</span><span>Delhi</span></div>
- <div><b>Emergency</b><span>Ambulance: 108</span><span>Emergency: 112</span><span>Sahay: chat below ↓</span></div></div>
- <div className="foot-base">Winter Hacks 2026 • Team Quantum X • Built on AWS</div></footer>}
+ <div><b>Cities</b><Link to="/shelters?city=Hyderabad">Hyderabad</Link><Link to="/shelters?city=Vijayawada">Vijayawada</Link><Link to="/shelters?city=Delhi">Delhi</Link></div>
+ <div><b>Emergency</b><a href="tel:108">Ambulance: 108</a><a href="tel:112">Emergency: 112</a><a href="#" onClick={e=>{e.preventDefault();window.dispatchEvent(new Event('open-sahay'))}}>Sahay: chat below ↓</a></div></div>
+ <div className="foot-base">Winter Hacks 2026 • Team Quantum X • <Link to="/aws-proof">Built on AWS</Link></div></footer>}
 function Beds({s}){const left=s.capacity-s.filled, pct=Math.round(s.filled/s.capacity*100);
  return <><div className="beds-row"><b>{left} places left</b><small>{s.filled}/{s.capacity} filled</small></div>
  <div className="bar"><div style={{width:pct+'%',background:left<=5?'#EA580C':'#14532D'}}/></div></>}

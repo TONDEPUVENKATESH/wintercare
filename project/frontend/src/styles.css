@@ -2847,3 +2847,15 @@ html:not([data-theme="light"]) .foot {
 /* Clickable cities in eyebrow */
 .eyebrow a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .eyebrow a:hover { color: #EA580C; }
+
+/* Team Quantum X premium */
+.team-hero{text-align:center;padding:44px 20px;border-radius:28px;color:#fff;background:linear-gradient(135deg,#0B2E1F,#14532D 45%,#EA580C);box-shadow:0 24px 60px rgba(20,83,45,.35);margin-bottom:28px}
+.team-hero .eyebrow{color:#FDE68A}.team-hero .eyebrow a{color:#fff}
+.team-hero h1{font-size:clamp(38px,6vw,64px);margin:8px 0}
+.team-hero p{opacity:.92;max-width:640px;margin:0 auto}
+.team-card{text-align:center;padding:28px 20px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(250,247,242,.65));border:1px solid rgba(234,88,12,.25);box-shadow:0 16px 40px rgba(22,50,79,.12);transition:.25s}
+.team-card:hover{transform:translateY(-6px);box-shadow:0 26px 55px rgba(234,88,12,.28)}
+.team-avatar{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:28px;color:#fff;background:conic-gradient(from 210deg,#14532D,#22C55E,#EA580C,#F59E0B,#14532D);border:4px solid #fff;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.team-role{display:inline-block;padding:5px 12px;border-radius:999px;background:#14532D;color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em}
+.team-branch{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:999px;background:#FFF7ED;color:#9A3412;font-size:12px;font-weight:700;border:1px solid #FDBA74}
+[data-theme="dark"] .team-card{background:linear-gradient(160deg,#1E293B,#111827);color:#F8FAFC}

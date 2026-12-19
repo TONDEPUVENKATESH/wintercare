@@ -1429,18 +1429,18 @@ function Team() {
     <>
       <Top />
       <main className="wrap" style={{ paddingTop: 36, paddingBottom: 50 }}>
-        <p className="eyebrow">WINTER HACKS 2026 • <Link to="/shelters?city=Hyderabad">HYDERABAD</Link> • <Link to="/shelters?city=Vijayawada">VIJAYAWADA</Link> • <Link to="/shelters?city=Delhi">DELHI</Link></p>
+        <div className="team-hero"><p className="eyebrow">WINTER HACKS 2026 • <Link to="/shelters?city=Hyderabad">HYDERABAD</Link> • <Link to="/shelters?city=Vijayawada">VIJAYAWADA</Link> • <Link to="/shelters?city=Delhi">DELHI</Link></p>
         <h1 className="hero-title">Team Quantum X</h1>
-        <p className="hero-sub">WinterCare — winter help, in your language, in 30 seconds. Four members, one goal: nobody sleeps cold tonight.</p>
+        <p className="hero-sub">WinterCare — winter help, in your language, in 30 seconds. Four members, one goal: nobody sleeps cold tonight.</p></div>
         <div className="grid4" style={{ marginTop: 28 }}>
           {m.map((x) => (
-            <div className="card" key={x[0]} style={{ textAlign: "center", padding: 24 }}>
-              <div style={{ width: 72, height: 72, margin: "0 auto 12px", borderRadius: "50%", display: "grid", placeItems: "center", fontWeight: 800, fontSize: 24, color: "#fff", background: "linear-gradient(135deg,#14532D,#EA580C)" }}>{x[4]}</div>
+            <div className="team-card" key={x[0]}>
+              <div className="team-avatar">{x[4]}</div>
               <h3 style={{ margin: "4px 0" }}>{x[0]}</h3>
-              <p style={{ margin: "2px 0", fontWeight: 700 }}>{x[1]}</p>
+              <span className="team-role">{x[1]}</span>
               <p style={{ margin: "2px 0" }}>{x[2]}</p>
               <p style={{ fontSize: 13, opacity: 0.85 }}>{x[5]}</p>
-              <span className="chip">{x[3]}</span>
+              <span className="team-branch">{x[3]}</span>
             </div>
           ))}
         </div>

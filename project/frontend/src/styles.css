@@ -2936,3 +2936,26 @@ footer{background:linear-gradient(135deg,#0B2E1F,#16324F) !important;color:#F8FA
 footer a{color:#FDE68A !important}footer a:hover{color:#fff !important;text-decoration:underline}
 .alert-strip{background:linear-gradient(90deg,#7C2D12,#EA580C,#14532D) !important;color:#fff !important}
 .alert-strip a{color:#fff !important;font-weight:800}
+
+/* Restore old cold wave color, remove cursor light, more animations */
+.alert-strip{background:linear-gradient(90deg,#16324f,#2e5a84 55%,#8a6d1f) !important;color:#fbf6ea !important}
+.alert-strip a{color:#f3d98b !important;font-weight:800}
+.spotlight::after{display:none !important}
+.spotlight:hover{box-shadow:0 24px 55px rgba(22,50,79,.22) !important}
+.spotlight:hover img{filter:none !important;transform:translateY(-14px) scale(1.08) !important}
+@keyframes wcShine{from{left:-80%}to{left:130%}}
+@keyframes wcBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes wcSlide{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes wcGlow{0%,100%{box-shadow:0 0 0 0 rgba(234,88,12,.45)}50%{box-shadow:0 0 0 9px rgba(234,88,12,0)}}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg)}
+.btn:hover::after{animation:wcShine .7s ease}
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:10%;right:90%;bottom:2px;height:3px;border-radius:99px;background:#EA580C;transition:right .25s}
+.nav a:hover::after,.nav a.nav-on::after{right:10%}
+.hero-live{animation:wcSlide .8s .3s ease both}
+.kpi{animation:wcFloat 3.5s ease-in-out infinite}
+.chip-on{animation:wcGlow 1.8s infinite}
+.sahay-fab,.chat-fab{animation:wcBounce 2s ease-in-out infinite}
+.logo span{animation:wcBlink 3s ease-in-out infinite}
+.card,.shelter-card{transition:transform .28s,box-shadow .28s,border-color .28s !important}

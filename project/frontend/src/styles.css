@@ -3069,3 +3069,9 @@ html:not([data-theme="light"]) .logo{color:#fbf6ea !important}
 
 /* Care 3 colors clear */
 .logo span{display:inline-block !important;background:linear-gradient(90deg,#EA580C,#16A34A,#2563EB,#EA580C) !important;background-size:300% 100% !important;-webkit-background-clip:text !important;background-clip:text !important;-webkit-text-fill-color:transparent !important;color:transparent !important;animation:wcCare1s 1s linear infinite !important}
+
+/* Final WinterCare colors */
+.logo{color:#16324F !important}
+html:not([data-theme="light"]) .logo{color:#FFFFFF !important}
+.logo span{color:#EA580C !important;-webkit-text-fill-color:#EA580C !important;background:none !important;animation:none !important}
+html:not([data-theme="light"]) .logo span{color:#FDBA74 !important;-webkit-text-fill-color:#FDBA74 !important}

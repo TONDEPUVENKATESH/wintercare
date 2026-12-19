@@ -518,3 +518,8 @@ html,body{overflow-x:clip!important;max-width:100vw!important}
 /* LOGO ONE LINE FINAL */
 .logo{display:inline-flex!important;flex-wrap:nowrap!important;white-space:nowrap!important;width:max-content!important}
 .logo span{display:inline!important;white-space:nowrap!important}
+
+/* LOGO ONE LINE - BLOCK */
+.logo{display:inline-block!important;white-space:nowrap!important;width:auto!important}
+.logo span{display:inline!important}
+.side .logo{font-size:26px!important}

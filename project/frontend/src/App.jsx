@@ -572,7 +572,7 @@ function Report() {
 // ----- Shelters -----
 function Shelters() {
   const [list, setL] = useState([]);
-  const [city, setCity] = useState("All");
+  const [city, setCity] = useState(() => new URLSearchParams(location.search).get("city") || "All");
   const [type, setType] = useState("All");
   const [q, setQ] = useState("");
   const [pos, setPos] = useState(null);
@@ -581,7 +581,7 @@ function Shelters() {
   const nearMe = () =>
     navigator.geolocation?.getCurrentPosition(
       (p) => setPos([p.coords.latitude, p.coords.longitude]),
-      () => alert("Location permission ivvandi"),
+      () => alert("Location permission ivvandi / Please allow location. Phone lo http aithe popup radu, localhost leda https lo try cheyyandi."),
       { enableHighAccuracy: true },
     );
   useEffect(() => {

@@ -2843,3 +2843,7 @@ html:not([data-theme="light"]) .foot {
     font-size: 13px !important;
   }
 }
+
+/* Clickable cities in eyebrow */
+.eyebrow a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.eyebrow a:hover { color: #EA580C; }

@@ -217,7 +217,7 @@ function Home() {
       <div className="wrap">
         <section className="hero">
           <div>
-            <p className="eyebrow">WINTER HACKS • HYDERABAD • VIJAYAWADA • DELHI</p>
+            <p className="eyebrow">WINTER HACKS • <Link to="/shelters?city=Hyderabad">HYDERABAD</Link> • <Link to="/shelters?city=Vijayawada">VIJAYAWADA</Link> • <Link to="/shelters?city=Delhi">DELHI</Link></p>
             <h1 className="serif hero-title">
               {lang === "en" ? (
                 <>
@@ -1423,26 +1423,56 @@ function ScrollTop() {
 // ----- Team -----
 function Team() {
   const m = [
-    ["Venkatesh Tondepu", "Team Lead • Sahay Bot + Backend", "🧑‍💻"],
-    ["Abhinav", "Frontend • Translations + Mobile", "🎨"],
-    ["Nagaraju", "NGO Dashboard + Maps", "📊"],
-    ["Jayadhar", "Docs + Testing", "🧪"],
+    ["Tondepu Venkatesh", "Team Lead", "Sahay Bot + Backend + 【entity-AWS¦canonical_name=AWS】", "venkatesh/backend", "TV", "Sahay multilingual bot, API, security, 【entity-AWS¦canonical_name=AWS】 proof"],
+    ["Peddigari Abhinav", "Frontend", "Translations + Mobile", "abhinav/frontend", "PA", "Language switcher, mobile responsive, UI polish"],
+    ["Pampari Nagaraju", "Dashboard", "NGO Dashboard + Maps", "nagaraju/dashboard", "PN", "NGO dashboard, shelter maps, claim flow"],
+    ["Jayadhar", "Docs + Testing", "Documentation + QA", "jayadhar/docs-testing", "J", "Submission docs, testing, demo flow check"],
   ];
   return (
     <>
       <Top />
       <main className="wrap" style={{ paddingTop: 36, paddingBottom: 50 }}>
-        <p className="eyebrow">WINTER HACKS 2026</p>
+        <p className="eyebrow">WINTER HACKS 2026 • <Link to="/shelters?city=Hyderabad">HYDERABAD</Link> • <Link to="/shelters?city=Vijayawada">VIJAYAWADA</Link> • <Link to="/shelters?city=Delhi">DELHI</Link></p>
         <h1 className="hero-title">Team Quantum X</h1>
-        <p className="hero-sub">WinterCare — winter help, in your language, in 30 seconds.</p>
+        <p className="hero-sub">WinterCare — winter help, in your language, in 30 seconds. Four members, one goal: nobody sleeps cold tonight.</p>
         <div className="grid4" style={{ marginTop: 28 }}>
           {m.map((x) => (
-            <div className="card" key={x[0]}>
-              <div style={{ fontSize: 44 }}>{x[2]}</div>
-              <h3>{x[0]}</h3>
-              <p>{x[1]}</p>
+            <div className="card" key={x[0]} style={{ textAlign: "center", padding: 24 }}>
+              <div style={{ width: 72, height: 72, margin: "0 auto 12px", borderRadius: "50%", display: "grid", placeItems: "center", fontWeight: 800, fontSize: 24, color: "#fff", background: "linear-gradient(135deg,#14532D,#EA580C)" }}>{x[4]}</div>
+              <h3 style={{ margin: "4px 0" }}>{x[0]}</h3>
+              <p style={{ margin: "2px 0", fontWeight: 700 }}>{x[1]}</p>
+              <p style={{ margin: "2px 0" }}>{x[2]}</p>
+              <p style={{ fontSize: 13, opacity: 0.85 }}>{x[5]}</p>
+              <span className="chip">{x[3]}</span>
             </div>
           ))}
+        </div>
+        
+        <div className="grid4" style={{ marginTop: 28, textAlign: "center" }}>
+          {[["4","Members"],["3","Cities"],["8","Languages"],["30 sec","Help flow"]].map((s)=>(
+            <div className="card stat" key={s[1]}><div className="kpi">{s[0]}</div><b>{s[1]}</b></div>
+          ))}
+        </div>
+        <h2 className="serif sec">What we built</h2>
+        <div className="grid3">
+          {[["Sahay Bot","Pure script + roman para, voice in/out, area memory, report create"],["Find Shelter","City filter, near-me, map, Call / Directions, beds left"],["NGO Dashboard","Claim, Help On Way, Resolved, reports and checkins"],["Report Help","Need + area validation, GPS, urgency, photo"],["Security","Headers, rate limit, XSS clean, env login, 0 audit issues"],["Built on 【entity-AWS¦canonical_name=AWS】","Bedrock, Translate, Polly, Location, SNS, DynamoDB plan"]].map((s)=>(
+            <div className="card" key={s[0]}><b>{s[0]}</b><p style={{fontSize:13}}>{s[1]}</p></div>
+          ))}
+        </div>
+        <h2 className="serif sec">Demo flow for judges</h2>
+        <div className="card" style={{padding:20}}>
+          <p><b>1.</b> Home, click Hyderabad / Vijayawada / Delhi</p>
+          <p><b>2.</b> Sahay lo "naaku blanket kavali", area cheppandi, report create</p>
+          <p><b>3.</b> NGO Dashboard login, Claim, Help On Way, Resolved</p>
+          <p><b>4.</b> Shelters near-me, Call / Directions</p>
+          <p><b>5.</b> 【entity-AWS¦canonical_name=AWS】 Proof page, services and team</p>
+        </div>
+        <h2 className="serif sec">Tech stack</h2>
+        <div className="chips">{["React","Vite","Node","Express","Leaflet Maps","Web Speech","【entity-AWS¦canonical_name=AWS】 Bedrock","DynamoDB","SNS","S3 + CloudFront"].map((s)=>(<span className="chip" key={s}>{s}</span>))}</div>
+<div className="row" style={{ marginTop: 28, justifyContent: "center" }}>
+          <Link className="btn btn-orange btn-lg" to="/report">Report someone in need</Link>
+          <Link className="btn btn-ghost btn-lg" to="/aws-proof">Built on AWS</Link>
+          <a className="btn btn-ghost btn-lg" href="https://github.com/TONDEPUVENKATESH/wintercare" target="_blank" rel="noreferrer">GitHub Repo</a>
         </div>
       </main>
       <Foot />

@@ -2859,3 +2859,13 @@ html:not([data-theme="light"]) .foot {
 .team-role{display:inline-block;padding:5px 12px;border-radius:999px;background:#14532D;color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em}
 .team-branch{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:999px;background:#FFF7ED;color:#9A3412;font-size:12px;font-weight:700;border:1px solid #FDBA74}
 [data-theme="dark"] .team-card{background:linear-gradient(160deg,#1E293B,#111827);color:#F8FAFC}
+
+/* Team hero text always visible */
+.team-hero h1,.team-hero .hero-title{color:#fff !important}
+.team-hero p,.team-hero .hero-sub{color:#FFF7ED !important}
+.skill{height:8px;border-radius:999px;background:#E7E0D6;overflow:hidden;margin:6px 0 12px}
+.skill i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#14532D,#EA580C)}
+.tool-card{text-align:center;padding:22px 14px;border-radius:20px;background:linear-gradient(160deg,#fff,#FFF7ED);border:1px solid #FDBA74;box-shadow:0 12px 30px rgba(22,50,79,.10);transition:.25s}
+.tool-card:hover{transform:translateY(-5px) scale(1.02)}
+.tool-card div{font-size:36px}
+[data-theme="dark"] .tool-card{background:linear-gradient(160deg,#1E293B,#111827);color:#F8FAFC}

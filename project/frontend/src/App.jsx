@@ -1456,6 +1456,23 @@ function Team() {
             <div className="card" key={s[0]}><b>{s[0]}</b><p style={{fontSize:13}}>{s[1]}</p></div>
           ))}
         </div>
+        
+        <h2 className="serif sec">Our superpowers</h2>
+        <div className="grid4">
+          {[["Tondepu Venkatesh","Sahay Bot + Backend",95,"API + Security",92],["Peddigari Abhinav","Frontend UI",90,"Translations",88],["Pampari Nagaraju","Dashboard",88,"Maps",85],["Jayadhar","Docs",86,"Testing",90]].map((s)=>(
+            <div className="team-card" key={s[0]}><h3>{s[0]}</h3><small>{s[1]} {s[2]}%</small><div className="skill"><i style={{width:s[2]+"%"}}></i></div><small>{s[3]} {s[4]}%</small><div className="skill"><i style={{width:s[4]+"%"}}></i></div></div>
+          ))}
+        </div>
+        <h2 className="serif sec">Tools we used</h2>
+        <div className="grid4">
+          {[["⚛️","React + Vite","Fast frontend"],["🟢","Node + Express","API backend"],["🤖","Sahay Bot","8 languages, voice"],["🗺️","Leaflet Maps","Shelters + directions"],["☁️","AWS","Bedrock to DynamoDB"],["🔒","Security","Headers, rate limit"],["🐙","GitHub","4 branches, team flow"],["📱","PWA","Install on phone"]].map((s)=>(
+            <div className="tool-card" key={s[1]}><div>{s[0]}</div><b>{s[1]}</b><p style={{fontSize:13}}>{s[2]}</p></div>
+          ))}
+        </div>
+        <div className="team-hero" style={{marginTop:28}}>
+          <h1 style={{fontSize:34}}>Built in Winter Hacks 2026</h1>
+          <p>19 shelters • 3 cities • 8 languages • NGO dashboard • Sahay voice bot • Security audit 0 issues. Team Quantum X, ready to demo.</p>
+        </div>
         <h2 className="serif sec">Demo flow for judges</h2>
         <div className="card" style={{padding:20}}>
           <p><b>1.</b> Home, click Hyderabad / Vijayawada / Delhi</p>

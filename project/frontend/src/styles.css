@@ -2869,3 +2869,43 @@ html:not([data-theme="light"]) .foot {
 .tool-card:hover{transform:translateY(-5px) scale(1.02)}
 .tool-card div{font-size:36px}
 [data-theme="dark"] .tool-card{background:linear-gradient(160deg,#1E293B,#111827);color:#F8FAFC}
+
+/* Move team hero photo up */
+.qx-hero{background-position:center 22% !important}
+.hero img,.qx-card img{object-position:center 22%}
+
+/* Home hero photo move up */
+.hero-card img{object-position:center 18% !important;transform:translateY(-14px) scale(1.06)}
+.hero-card{overflow:hidden}
+
+/* Cold wave + navbar sticky, page up */
+.alert-strip{position:sticky;top:0;z-index:80;padding:7px 12px !important}
+.top{position:sticky;top:34px;z-index:79;margin-top:0 !important}
+.hero{padding-top:18px !important;margin-top:0 !important}
+.wrap{padding-top:10px}
+
+/* Cold wave + navbar sticky, page up */
+.alert-strip{position:sticky;top:0;z-index:80;padding:7px 12px !important}
+.top{position:sticky;top:34px;z-index:79;margin-top:0 !important}
+.hero{padding-top:18px !important;margin-top:0 !important}
+.wrap{padding-top:10px}
+
+/* Animations pack */
+html{scroll-behavior:smooth}
+@keyframes wcUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes wcPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@keyframes wcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hero,.team-hero,.qx-hero{animation:wcUp .7s ease both}
+.card,.team-card,.tool-card,.qx-card{animation:wcUp .6s ease both;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 22px 45px rgba(22,50,79,.16)}
+.btn,.chip{transition:transform .18s,box-shadow .18s,background .18s}
+.btn:hover,.chip:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(234,88,12,.28)}
+.btn:active,.chip:active{transform:scale(.97)}
+.nav a{transition:.2s}.nav a:hover{transform:translateY(-1px)}
+.logo{transition:.2s}.logo:hover{transform:scale(1.03)}
+.dot{animation:wcPulse 1.4s infinite}
+.hero-card img{transition:transform .5s}
+.hero-card:hover img{transform:translateY(-14px) scale(1.1)}
+.shelter-card img{transition:transform .45s}
+.shelter-card:hover img{transform:scale(1.06)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -3066,3 +3066,6 @@ html:not([data-theme="light"]) .logo{color:#fbf6ea !important}
 /* Care visible fix */
 @keyframes wcCareVisible{0%,32%{color:#EA580C}33%,65%{color:#16A34A}66%,100%{color:#2563EB}}
 .logo span{display:inline !important;background:none !important;-webkit-background-clip:initial !important;background-clip:initial !important;-webkit-text-fill-color:currentColor !important;color:#EA580C !important;animation:wcCareVisible 3s linear infinite !important;opacity:1 !important;visibility:visible !important}
+
+/* Care 3 colors clear */
+.logo span{display:inline-block !important;background:linear-gradient(90deg,#EA580C,#16A34A,#2563EB,#EA580C) !important;background-size:300% 100% !important;-webkit-background-clip:text !important;background-clip:text !important;-webkit-text-fill-color:transparent !important;color:transparent !important;animation:wcCare1s 1s linear infinite !important}

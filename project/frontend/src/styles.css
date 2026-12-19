@@ -3014,3 +3014,11 @@ body{background-color:#FAF7F2 !important;color:#17251E}
 [data-theme="dark"] .hero-live{background:#162033 !important;color:#F8FAFC !important}
 [data-theme="dark"] h1,[data-theme="dark"] h2,[data-theme="dark"] h3{color:#FFFFFF !important}
 [data-theme="dark"] p,[data-theme="dark"] small{color:#CBD5E1 !important}
+
+/* Care color changing animation, hero old dark gradient */
+@keyframes wcCare{0%,100%{color:#EA580C}33%{color:#16A34A}66%{color:#B45309}}
+.logo span{animation:wcCare 2.4s ease-in-out infinite !important;font-weight:900}
+[data-theme="dark"] .logo span{animation:wcCareDark 2.4s ease-in-out infinite !important}
+@keyframes wcCareDark{0%,100%{color:#FDBA74}33%{color:#86EFAC}66%{color:#FDE68A}}
+.hero-title{color:transparent !important}
+[data-theme="dark"] .hero-title{background:linear-gradient(92deg,#FFFFFF,#86EFAC,#FDBA74) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}

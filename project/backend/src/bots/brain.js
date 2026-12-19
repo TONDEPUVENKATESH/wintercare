@@ -118,14 +118,14 @@ export async function handleMessage({userId='guest',channel='web',text='',langua
     const area=areaMatch?areaMatch[0]:(ses.lastArea||'KPHB');
     const w=tools.get_weather_alert({area});
     const cw=w.coldWave?(lang==='te'?' Cold wave alert undi!':lang==='hi'?' Cold wave alert hai!':' Cold wave alert!'):'';
-    const reply= lang==='te'?`ఈరోజు $($w.area) లో $($w.tempC)°C ఉంది$($nm).$($cw) చలి ఎక్కువగా ఉంది, బ్లాంకెట్ లేదా షెల్టర్ కావాలా? దగ్గరలో షెల్టర్ చూపించనా?`+'\n\n'+`Ee roju $($w.area) lo $($w.tempC)°C undi. Chali ekkuva undi, blanket leda shelter kavala? Daggarlo shelter chupinchana?`
-      : lang==='hi'?`आज $($w.area) में $($w.tempC)°C है$($nm).$($cw) ठंड ज़्यादा है, कंबल या शेल्टर चाहिए? पास का शेल्टर दिखाऊं?`+'\n\n'+`Aaj $($w.area) me $($w.tempC)°C hai. Thand zyada hai, kambal ya shelter chahiye? Paas ka shelter dikhaun?`
-      : lang==='ta'?`இன்று $($w.area) இல் $($w.tempC)°C உள்ளது.$($cw) குளிர் அதிகம், போர்வை அல்லது தங்குமிடம் வேண்டுமா?`+'\n\n'+`Indru $($w.area) il $($w.tempC)°C ulladhu. Kulir adhigam, porvai alladhu shelter venduma?`
-      : lang==='kn'?`ಇಂದು $($w.area) ನಲ್ಲಿ $($w.tempC)°C ಇದೆ.$($cw) ಚಳಿ ಹೆಚ್ಚು, ಕಂಬಳಿ ಅಥವಾ ಶೆಲ್ಟರ್ ಬೇಕಾ?`+'\n\n'+`Indu $($w.area) nalli $($w.tempC)°C ide. Chali hechchu, kambali athava shelter beka?`
-      : lang==='ml'?`ഇന്ന് $($w.area) ൽ $($w.tempC)°C ആണ്.$($cw) തണുപ്പ് കൂടുതലാണ്, പുതപ്പ് അല്ലെങ്കിൽ ഷെൽട്ടർ വേണോ?`+'\n\n'+`Innu $($w.area) il $($w.tempC)°C aanu. Thanuppu kooduthal aanu, puthappu allenkil shelter veno?`
-      : lang==='bn'?`আজ $($w.area) তে $($w.tempC)°C আছে।$($cw) ঠান্ডা বেশি, কম্বল বা শেল্টার চাই?`+'\n\n'+`Aaj $($w.area) te $($w.tempC)°C ache. Thanda beshi, kombol ba shelter chai?`
-      : lang==='mr'?`आज $($w.area) मध्ये $($w.tempC)°C आहे.$($cw) थंडी जास्त आहे, ब्लँकेट किंवा शेल्टर हवंय का?`+'\n\n'+`Aaj $($w.area) madhe $($w.tempC)°C aahe. Thandi jast aahe, blanket kinva shelter havay ka?`
-      : `Tonight in $($w.area) it's $($w.tempC)°C$($nm).$($cw) $($w.advice||'') Want a blanket or the nearest shelter?`;
+    const reply= lang==='te'?`ఈరోజు ${w.area} లో ${w.tempC}°C ఉంది${nm}.${cw} చలి ఎక్కువగా ఉంది, బ్లాంకెట్ లేదా షెల్టర్ కావాలా? దగ్గరలో షెల్టర్ చూపించనా?`+'\n\n'+`Ee roju ${w.area} lo ${w.tempC}°C undi. Chali ekkuva undi, blanket leda shelter kavala? Daggarlo shelter chupinchana?`
+      : lang==='hi'?`आज ${w.area} में ${w.tempC}°C है${nm}.${cw} ठंड ज़्यादा है, कंबल या शेल्टर चाहिए? पास का शेल्टर दिखाऊं?`+'\n\n'+`Aaj ${w.area} me ${w.tempC}°C hai. Thand zyada hai, kambal ya shelter chahiye? Paas ka shelter dikhaun?`
+      : lang==='ta'?`இன்று ${w.area} இல் ${w.tempC}°C உள்ளது.${cw} குளிர் அதிகம், போர்வை அல்லது தங்குமிடம் வேண்டுமா?`+'\n\n'+`Indru ${w.area} il ${w.tempC}°C ulladhu. Kulir adhigam, porvai alladhu shelter venduma?`
+      : lang==='kn'?`ಇಂದು ${w.area} ನಲ್ಲಿ ${w.tempC}°C ಇದೆ.${cw} ಚಳಿ ಹೆಚ್ಚು, ಕಂಬಳಿ ಅಥವಾ ಶೆಲ್ಟರ್ ಬೇಕಾ?`+'\n\n'+`Indu ${w.area} nalli ${w.tempC}°C ide. Chali hechchu, kambali athava shelter beka?`
+      : lang==='ml'?`ഇന്ന് ${w.area} ൽ ${w.tempC}°C ആണ്.${cw} തണുപ്പ് കൂടുതലാണ്, പുതപ്പ് അല്ലെങ്കിൽ ഷെൽട്ടർ വേണോ?`+'\n\n'+`Innu ${w.area} il ${w.tempC}°C aanu. Thanuppu kooduthal aanu, puthappu allenkil shelter veno?`
+      : lang==='bn'?`আজ ${w.area} তে ${w.tempC}°C আছে।${cw} ঠান্ডা বেশি, কম্বল বা শেল্টার চাই?`+'\n\n'+`Aaj ${w.area} te ${w.tempC}°C ache. Thanda beshi, kombol ba shelter chai?`
+      : lang==='mr'?`आज ${w.area} मध्ये ${w.tempC}°C आहे.${cw} थंडी जास्त आहे, ब्लँकेट किंवा शेल्टर हवंय का?`+'\n\n'+`Aaj ${w.area} madhe ${w.tempC}°C aahe. Thandi jast aahe, blanket kinva shelter havay ka?`
+      : `Tonight in ${w.area} it's ${w.tempC}°C${nm}.${cw} ${w.advice||''} Want a blanket or the nearest shelter?`;
     return {lang, reply, cards:[{type:'weather',weather:w}], weather:w, quickReplies: LANGS[lang]?.chips||LANGS.en.chips};
   }
   // Shelter / food / blanket drive

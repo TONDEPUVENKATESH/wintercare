@@ -3022,3 +3022,8 @@ body{background-color:#FAF7F2 !important;color:#17251E}
 @keyframes wcCareDark{0%,100%{color:#FDBA74}33%{color:#86EFAC}66%{color:#FDE68A}}
 .hero-title{color:transparent !important}
 [data-theme="dark"] .hero-title{background:linear-gradient(92deg,#FFFFFF,#86EFAC,#FDBA74) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}
+
+/* Old WinterCare logo restore */
+.logo{color:#16324f !important}
+html:not([data-theme="light"]) .logo{color:#fbf6ea !important}
+.logo span{background:linear-gradient(90deg,#b8860b,#e3c565) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;animation:wcBlink 3s ease-in-out infinite !important}

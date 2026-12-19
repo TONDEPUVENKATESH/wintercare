@@ -3027,3 +3027,12 @@ body{background-color:#FAF7F2 !important;color:#17251E}
 .logo{color:#16324f !important}
 html:not([data-theme="light"]) .logo{color:#fbf6ea !important}
 .logo span{background:linear-gradient(90deg,#b8860b,#e3c565) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;animation:wcBlink 3s ease-in-out infinite !important}
+
+/* Care animated gradient both themes */
+@keyframes wcCareBg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.logo span{background:linear-gradient(90deg,#b8860b,#e3c565,#22c55e,#f59e0b,#b8860b) !important;background-size:300% 100% !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;animation:wcCareBg 3s ease-in-out infinite !important}
+/* Rotating half green half orange border */
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes wcRotateBorder{to{--a:360deg}}
+.spotlight{overflow:visible !important;position:relative}
+.spotlight::before{content:"";position:absolute;inset:-5px;border-radius:30px;padding:5px;background:conic-gradient(from var(--a),#86efac 0 50%,#fdba74 50% 100%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:wcRotateBorder 4s linear infinite;pointer-events:none;z-index:2}

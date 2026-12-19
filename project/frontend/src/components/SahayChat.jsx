@@ -1,4 +1,4 @@
-﻿
+
 import React,{useState,useRef,useEffect} from 'react';
 import ChatCards from './ChatCards.jsx';
 const LANGS=[['en','English'],['hi','हिंदी'],['te','తెలుగు'],['ta','தமிழ்'],['kn','ಕನ್ನಡ'],['ml','മലയാളം'],['bn','বাংলা'],['mr','मराठी']];
@@ -23,6 +23,7 @@ export default function SahayChat(){
  const userId=useRef(localStorage.getItem('sahay-user')||('web-'+Math.random().toString(36).slice(2,9)));
  useEffect(()=>{localStorage.setItem('sahay-user',userId.current)},[]);
  useEffect(()=>{localStorage.setItem('sahay-lang',lang)},[lang]);
+ useEffect(()=>{const f=()=>setOpen(true);window.addEventListener('open-sahay',f);return ()=>window.removeEventListener('open-sahay',f)},[]);
  useEffect(()=>{scrollRef.current?.scrollTo({top:scrollRef.current.scrollHeight,behavior:'smooth'})},[msgs,typing,open]);
  const speak=(text,l=lang)=>{try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=LOCALE[l]||'en-IN';const vs=window.speechSynthesis.getVoices();const fem=/heera|priya|zira|aria|jenny|sara|veena|lekha|kajal|swara|female|woman|girl/i;const v=vs.find(x=>x.lang&&x.lang.startsWith(u.lang.slice(0,2))&&fem.test(x.name))||vs.find(x=>fem.test(x.name))||vs.find(x=>x.lang&&x.lang.startsWith(u.lang.slice(0,2)));if(v)u.voice=v;u.pitch=1.3;u.rate=.92;window.speechSynthesis.speak(u)}catch(e){}};
  const send=async(q)=>{

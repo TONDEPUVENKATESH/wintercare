@@ -95,7 +95,7 @@ function Top() {
         <Link to="/shelters">Find a warm place →</Link>
       </div>
       <header className="top">
-        <Link className="logo" to="/">
+        <Link className="logo" to="/" onClick={()=>window.scrollTo({top:0,behavior:"smooth"})}>
           Winter<span>Care</span>
         </Link>
         <nav className="nav">
@@ -135,7 +135,7 @@ function Foot() {
     <footer className="foot">
       <div className="wrap foot-in">
         <div>
-          <Link className="logo" to="/">
+          <Link className="logo" to="/" onClick={()=>window.scrollTo({top:0,behavior:"smooth"})}>
             Winter<span>Care</span>
           </Link>
           <p>Winter help, in your language, in 30 seconds.</p>
@@ -802,7 +802,7 @@ function Dashboard() {
     return (
       <div className="layout">
         <aside className="side">
-          <Link className="logo" to="/">
+          <Link className="logo" to="/" onClick={()=>window.scrollTo({top:0,behavior:"smooth"})}>
             Winter<span>Care</span>
           </Link>
           <p>
@@ -885,7 +885,7 @@ function Dashboard() {
   return (
     <div className="layout">
       <aside className="side">
-        <Link className="logo" to="/">
+        <Link className="logo" to="/" onClick={()=>window.scrollTo({top:0,behavior:"smooth"})}>
           Winter<span>Care</span>
         </Link>
         <p>

@@ -3050,3 +3050,8 @@ html:not([data-theme="light"]) .logo{color:#fbf6ea !important}
 .btn:hover::after{animation:wcShine .9s ease}
 .chip{transition:all .22s ease !important}
 .chip:hover{transform:translateY(-2px) !important;box-shadow:0 8px 20px rgba(22,50,79,.14) !important}
+
+/* Logo click fix, Care fast 1s */
+.logo{position:relative;z-index:100;pointer-events:auto !important;cursor:pointer}
+.top{pointer-events:auto}
+.logo span{animation:wcCare1s 1s linear infinite !important}

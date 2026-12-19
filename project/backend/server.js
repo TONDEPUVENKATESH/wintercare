@@ -11,7 +11,7 @@ import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 app.use(cors());
-app.use(express.json({ limit: "10mb" }));
+app.use(express.json({ limit: "1mb" }));
 // ===== SECURITY PACK =====
 app.disable("x-powered-by");
 app.use((req, res, next) => {
@@ -156,7 +156,7 @@ app.get("/api/ngos", (req, res) => res.json(db.ngos));
 app.get("/api/checkins", (req, res) => res.json(db.checkins));
 app.post("/api/auth/login", (req, res) => {
   const { email, password } = req.body || {};
-  if (email === "ngo@wintercare.in" && password === "demo123")
+  if (email === (process.env.NGO_EMAIL || "ngo@wintercare.in") && password === (process.env.NGO_PASSWORD || "demo123"))
     return res.json({
       ok: true,
       user: { name: "Meera Reddy", org: "Hope Foundation", role: "NGO Coordinator", email },

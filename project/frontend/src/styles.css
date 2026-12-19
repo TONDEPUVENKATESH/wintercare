@@ -3040,3 +3040,13 @@ html:not([data-theme="light"]) .logo{color:#fbf6ea !important}
 /* Rotating border align fix */
 .spotlight{overflow:hidden !important}
 .spotlight::before{inset:0 !important;border-radius:26px !important;z-index:3}
+
+/* Final Care 1s color change + posh buttons */
+@keyframes wcCare1s{0%{background-position:0% 50%}25%{background-position:33% 50%}50%{background-position:66% 50%}75%{background-position:100% 50%}100%{background-position:0% 50%}}
+.logo span{animation:wcCare1s 4s linear infinite !important}
+.btn{transition:transform .25s ease,box-shadow .25s ease,filter .25s ease !important;box-shadow:0 8px 22px rgba(234,88,12,.22) !important}
+.btn:hover{transform:translateY(-2px) !important;filter:brightness(1.06);box-shadow:0 14px 32px rgba(234,88,12,.3) !important}
+.btn:active{transform:translateY(0) scale(.98) !important}
+.btn:hover::after{animation:wcShine .9s ease}
+.chip{transition:all .22s ease !important}
+.chip:hover{transform:translateY(-2px) !important;box-shadow:0 8px 20px rgba(22,50,79,.14) !important}

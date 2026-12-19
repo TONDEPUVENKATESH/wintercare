@@ -2974,3 +2974,10 @@ footer a{color:#FDE68A !important}footer a:hover{color:#fff !important;text-deco
 .spotlight{border:4px solid rgba(234,88,12,.65) !important;box-shadow:0 0 0 10px rgba(245,158,11,.22),0 0 55px rgba(234,88,12,.45),0 30px 65px rgba(22,50,79,.3) !important}
 @keyframes wcBorderBlinkBig{0%,100%{border-color:#EA580C;box-shadow:0 0 0 12px rgba(234,88,12,.4),0 0 70px rgba(234,88,12,.95)}50%{border-color:#22C55E;box-shadow:0 0 0 16px rgba(34,197,94,.32),0 0 85px rgba(34,197,94,.95)}}
 .spotlight:hover{animation:wcBorderBlinkBig 1s ease-in-out infinite}
+
+/* Reverse border colors, image up more */
+.spotlight img{object-position:center 0% !important;transform:translateY(-48px) scale(1.16) !important}
+.spotlight:hover img{transform:translateY(-48px) scale(1.2) !important}
+.spotlight{border-color:rgba(34,197,94,.65) !important;box-shadow:0 0 0 10px rgba(34,197,94,.22),0 0 55px rgba(34,197,94,.45),0 30px 65px rgba(22,50,79,.3) !important}
+@keyframes wcBorderReverse{0%,100%{border-color:#22C55E;box-shadow:0 0 0 12px rgba(34,197,94,.4),0 0 70px rgba(34,197,94,.95)}50%{border-color:#EA580C;box-shadow:0 0 0 16px rgba(234,88,12,.32),0 0 85px rgba(234,88,12,.95)}}
+.spotlight:hover{animation:wcBorderReverse 1s ease-in-out infinite}

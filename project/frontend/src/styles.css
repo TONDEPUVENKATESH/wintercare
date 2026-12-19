@@ -2959,3 +2959,11 @@ footer a{color:#FDE68A !important}footer a:hover{color:#fff !important;text-deco
 .sahay-fab,.chat-fab{animation:wcBounce 2s ease-in-out infinite}
 .logo span{animation:wcBlink 3s ease-in-out infinite}
 .card,.shelter-card{transition:transform .28s,box-shadow .28s,border-color .28s !important}
+
+/* Border shade normal, blink on hover */
+.spotlight::after{display:none !important}
+.spotlight img{filter:none !important}
+.spotlight:hover img{filter:none !important}
+.spotlight{border:3px solid rgba(234,88,12,.55) !important;box-shadow:0 0 0 6px rgba(245,158,11,.18),0 24px 55px rgba(22,50,79,.25) !important}
+@keyframes wcBorderBlink{0%,100%{border-color:#EA580C;box-shadow:0 0 0 6px rgba(234,88,12,.35),0 0 35px rgba(234,88,12,.75)}50%{border-color:#22C55E;box-shadow:0 0 0 10px rgba(34,197,94,.28),0 0 45px rgba(34,197,94,.8)}}
+.spotlight:hover{animation:wcBorderBlink 1s ease-in-out infinite}

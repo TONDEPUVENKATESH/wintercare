@@ -1,20 +1,26 @@
+// ============================================
+// WinterCare - LanguageSwitcher.jsx
+// Language dropdown in navbar
+// ============================================
 
-import React from 'react';
+import React from "react";
 
+
+// ----- LanguageSwitcher -----
 export default function LanguageSwitcher({ lang, setLang }) {
   return (
     <select
       value={lang}
-      onChange={e => setLang(e.target.value)}
+      onChange={(e) => setLang(e.target.value)}
       style={{
-        width: '170px',
-        minWidth: '170px',
-        maxWidth: '170px',
-        boxSizing: 'border-box',
-        padding: '8px 10px',
+        width: "170px",
+        minWidth: "170px",
+        maxWidth: "170px",
+        boxSizing: "border-box",
+        padding: "8px 10px",
         borderRadius: 8,
         flexShrink: 0,
-        whiteSpace: 'nowrap'
+        whiteSpace: "nowrap",
       }}
     >
       <option value="en">English</option>

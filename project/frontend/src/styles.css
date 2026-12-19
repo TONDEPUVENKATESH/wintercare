@@ -3062,3 +3062,7 @@ html:not([data-theme="light"]) .logo{color:#fbf6ea !important}
 /* Care one by one color every 1s */
 @keyframes wcCareStep{0%,32%{color:#EA580C;-webkit-text-fill-color:#EA580C}33%,65%{color:#16A34A;-webkit-text-fill-color:#16A34A}66%,100%{color:#2563EB;-webkit-text-fill-color:#2563EB}}
 .logo span{background:none !important;animation:wcCareStep 3s step-end infinite !important}
+
+/* Care visible fix */
+@keyframes wcCareVisible{0%,32%{color:#EA580C}33%,65%{color:#16A34A}66%,100%{color:#2563EB}}
+.logo span{display:inline !important;background:none !important;-webkit-background-clip:initial !important;background-clip:initial !important;-webkit-text-fill-color:currentColor !important;color:#EA580C !important;animation:wcCareVisible 3s linear infinite !important;opacity:1 !important;visibility:visible !important}

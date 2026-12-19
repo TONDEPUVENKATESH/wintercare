@@ -247,7 +247,7 @@ function Home() {
               বাংলা • اردو
             </p>
           </div>
-          <div className="hero-card">
+          <div className="hero-card spotlight" onMouseMove={(e)=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty("--x",((e.clientX-r.left)/r.width*100)+"%");e.currentTarget.style.setProperty("--y",((e.clientY-r.top)/r.height*100)+"%");}}>
             <img
               src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=900&q=80"
               alt="Volunteer giving help"

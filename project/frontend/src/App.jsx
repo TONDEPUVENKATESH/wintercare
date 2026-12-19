@@ -42,7 +42,7 @@ function Foot(){return <footer className="foot"><div className="wrap foot-in"><d
  <div><b>Help</b><Link to="/report">Report help</Link><Link to="/shelters">Find shelter</Link><Link to="/dashboard">NGO login</Link></div>
  <div><b>Cities</b><Link to="/shelters?city=Hyderabad">Hyderabad</Link><Link to="/shelters?city=Vijayawada">Vijayawada</Link><Link to="/shelters?city=Delhi">Delhi</Link></div>
  <div><b>Emergency</b><a href="tel:108">Ambulance: 108</a><a href="tel:112">Emergency: 112</a><a href="#" onClick={e=>{e.preventDefault();window.dispatchEvent(new Event('open-sahay'))}}>Sahay: chat below ↓</a></div></div>
- <div className="foot-base">Winter Hacks 2026 • Team Quantum X • <Link to="/aws-proof">Built on AWS</Link></div></footer>}
+ <div className="foot-base">Winter Hacks 2026 • <Link to="/team">Team Quantum X</Link> • <Link to="/aws-proof">Built on AWS</Link></div></footer>}
 function Beds({s}){const left=s.capacity-s.filled, pct=Math.round(s.filled/s.capacity*100);
  return <><div className="beds-row"><b>{left} places left</b><small>{s.filled}/{s.capacity} filled</small></div>
  <div className="bar"><div style={{width:pct+'%',background:left<=5?'#EA580C':'#14532D'}}/></div></>}
@@ -301,10 +301,11 @@ function AwsProof(){const {lang}=React.useContext(LangCtx); const [svc,setSvc]=u
   <div className="card aws-card"><b>Jayadhar</b><div className="aws-name">Sahay + Docs</div><small>SNS, Bedrock, documentation</small></div>
  </section>
  </div><Foot/></>}function ScrollTop(){const loc=useLocation(); useEffect(()=>{window.scrollTo(0,0)},[loc.pathname]); return null}
+function Team(){const m=[['Venkatesh Tondepu','Team Lead • Sahay Bot + Backend','🧑‍💻'],['Abhinav','Frontend • Translations + Mobile','🎨'],['Nagaraju','NGO Dashboard + Maps','📊'],['Jayadhar','Docs + Testing','🧪']];return <><Head/><main className='wrap' style={{paddingTop:36,paddingBottom:50}}><p className='eyebrow'>WINTER HACKS 2026</p><h1 className='hero-title'>Team Quantum X</h1><p className='hero-sub'>WinterCare — winter help, in your language, in 30 seconds.</p><div className='grid4' style={{marginTop:28}}>{m.map(x=><div className='card' key={x[0]}><div style={{fontSize:44}}>{x[2]}</div><h3>{x[0]}</h3><p>{x[1]}</p></div>)}</div></main><Foot/></>}
 export default function App(){useEffect(()=>{document.documentElement.dataset.theme=localStorage.getItem('wc-theme')||'light'},[]);const [lang,setLang]=useState(()=>localStorage.getItem('wc-lang')||'en'); useEffect(()=>{localStorage.setItem('wc-lang',lang)},[lang]); return <LangCtx.Provider value={{lang,setLang}}><ScrollTop/><Routes>
  <Route path="/" element={<Home/>}/><Route path="/report" element={<Report/>}/>
  <Route path="/shelters" element={<Shelters/>}/><Route path="/dashboard" element={<Dashboard/>}/>
- <Route path="/aws-proof" element={<AwsProof/>}/><Route path="*" element={<Home/>}/>
+ <Route path="/aws-proof" element={<AwsProof/>}/><Route path="/team" element={<Team/>}/><Route path="*" element={<Home/>}/>
  </Routes><SahayChat/></LangCtx.Provider>}
 
 

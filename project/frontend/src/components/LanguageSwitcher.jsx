@@ -9,7 +9,7 @@ import React from "react";
 // ----- LanguageSwitcher -----
 export default function LanguageSwitcher({ lang, setLang }) {
   return (
-    <select
+    <select className="lang-select" className="lang-select"
       value={lang}
       onChange={(e) => setLang(e.target.value)}
       style={{
